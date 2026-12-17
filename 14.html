@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" class="t-green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>14 활동역량 배점별 예상문제 200선</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    color-scheme: light dark;
+    --paper: #F2ECDF;
+    --card: #FFFCF4;
+    --card-2: #F8F2E4;
+    --ink: #1B2430;
+    --ink-2: #46505E;
+    --muted: #6C7480;
+    --navy: #1F3864;
+    --navy-fill: #1F3864;
+    --on-navy: #FFF8E8;
+    --navy-soft: #E4E9F2;
+    --gold: #B18333;
+    --gold-2: #8A6220;
+    --gold-soft: #F0E3C4;
+    --line: #D9CFBA;
+    --line-strong: #BEB096;
+    --correct: #1C6A4B;
+    --correct-bg: #E3F0E7;
+    --correct-line: #8DC2A5;
+    --wrong: #A8382B;
+    --wrong-bg: #FAE6E1;
+    --wrong-line: #DCA296;
+    --shadow: 0 1px 2px rgba(27,36,48,.06), 0 10px 24px -14px rgba(27,36,48,.30);
+    --radius: 14px;
+    --z: 1;
+  }
+  html.t-green { --navy: #1D4E4A; --navy-fill: #1D4E4A; --navy-soft: #DFEEEB; }
+  html.t-brick { --navy: #8A3324; --navy-fill: #8A3324; --navy-soft: #F4E2DB; }
+  html.t-purple { --navy: #4B3A78; --navy-fill: #4B3A78; --navy-soft: #E8E3F3; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10151C;
+      --card: #1A222D;
+      --card-2: #151C26;
+      --ink: #EFE9DA;
+      --ink-2: #BEC5CD;
+      --muted: #8E97A4;
+      --navy: #A9C0EC;
+      --navy-fill: #2B4372;
+      --on-navy: #F7F0DF;
+      --navy-soft: #22314A;
+      --gold: #D9B46A;
+      --gold-2: #E7C988;
+      --gold-soft: #372C18;
+      --line: #303B4A;
+      --line-strong: #46546A;
+      --correct: #84DBB0;
+      --correct-bg: #153327;
+      --correct-line: #2F6B52;
+      --wrong: #FFA392;
+      --wrong-bg: #3F201B;
+      --wrong-line: #7E3A30;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 26px -14px rgba(0,0,0,.75);
+    }
+    html.t-green { --navy: #A9D8D2; --navy-fill: #245C58; --navy-soft: #1E3B39; }
+    html.t-brick { --navy: #F2B4A4; --navy-fill: #7E3427; --navy-soft: #3B231E; }
+    html.t-purple { --navy: #CBBCF2; --navy-fill: #4D3F80; --navy-soft: #2A2442; }
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: 17px;
+    line-height: 1.62;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(31, 56, 100, .035) 31px 32px),
+      var(--paper);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  button { font: inherit; color: inherit; }
+  a { color: var(--navy); }
+  button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  [hidden] { display: none !important; }
+  .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- 접었을 때 남는 한 줄 ---------- */
+  .fold-strip {
+    display: none; position: sticky; top: 0; z-index: 50;
+    background: var(--navy-fill); border-bottom: 2px solid var(--gold); box-shadow: var(--shadow);
+  }
+  .fold-strip button {
+    display: block; width: 100%; height: 44px; padding: 0 12px; border: 0; background: transparent;
+    color: var(--on-navy); font-size: 16px; font-weight: 800; text-align: center; cursor: pointer;
+  }
+  body.folded .fold-strip { display: block; }
+  body.folded .masthead, body.folded .overall, body.folded .modebar, body.folded .tabs { display: none !important; }
+  body.folded .stage { margin-top: 10px; }
+
+  /* ---------- 머리말 ---------- */
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 16px 2px 12px; }
+  .seal {
+    flex: none; width: 58px; height: 58px; display: grid; place-items: center;
+    font-family: 'Hahmlet', 'Batang', serif; font-weight: 900; font-size: 27px; line-height: 1;
+    color: var(--gold-2); background: var(--gold-soft);
+    border: 2px solid var(--gold); border-radius: 11px;
+    box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--gold);
+  }
+  .seal.small { font-size: 16px; }
+  .titles { flex: 1; min-width: 0; }
+  .eyebrow { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: var(--gold-2); word-break: keep-all; }
+  h1 {
+    margin: 0; font-family: 'Hahmlet', 'Batang', serif; font-size: clamp(20px, 5.4vw, 28px);
+    font-weight: 800; line-height: 1.25; color: var(--navy); word-break: keep-all;
+  }
+  .toc-link {
+    flex: none; display: grid; place-items: center; min-width: 52px; min-height: 48px; padding: 4px 8px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card);
+    color: var(--navy); font-size: 14px; font-weight: 800; text-decoration: none; line-height: 1.2; text-align: center;
+  }
+
+  .overall { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 11px 14px 12px; }
+  .overall-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; font-size: 14.5px; color: var(--ink-2); }
+  .overall-top b { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .overall-top .c-ok { color: var(--correct); }
+  .overall-top .c-no { color: var(--wrong); }
+  .overall-rate { font-weight: 800; font-size: 15px; color: var(--gold-2); white-space: nowrap; }
+  .bar { position: relative; height: 9px; margin-top: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { position: absolute; top: 0; bottom: 0; display: block; }
+  .bar .ok { left: 0; background: var(--correct); opacity: .88; }
+  .bar .no { background: var(--wrong); opacity: .82; }
+
+  /* ---------- 고정 막대 (학습/복습 전환 + 상단 접기) ---------- */
+  .modebar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: stretch; gap: 8px;
+    margin: 10px -14px 0; padding: 8px 14px;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
+  .modebar .seg { flex: 1 1 auto; min-width: 0; }
+  .seg-btn {
+    min-height: 46px; padding: 4px 6px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--ink-2); font-size: 15.5px; font-weight: 800; cursor: pointer; line-height: 1.25;
+    word-break: keep-all;
+  }
+  .seg-btn[aria-pressed="true"] { background: var(--navy-fill); color: var(--on-navy); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .seg-btn .cnt { font-variant-numeric: tabular-nums; }
+  .fold-btn {
+    flex: none; width: 58px; min-height: 54px; padding: 4px 2px;
+    border: 1.5px solid var(--gold); border-radius: 12px; background: var(--gold-soft); color: var(--gold-2);
+    font-size: 13px; font-weight: 800; line-height: 1.2; text-align: center; cursor: pointer;
+  }
+
+  /* ---------- 영역 탭 (휴대폰 3열) ---------- */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .tab {
+    min-width: 0; min-height: 60px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--ink); cursor: pointer; text-align: left; line-height: 1.22;
+  }
+  .tab-name { display: block; max-width: 100%; font-size: 14px; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+  .tab-name .no { color: var(--gold-2); margin-right: 3px; }
+  .tab-name .sub { display: inline-block; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 11.5px; font-weight: 800; vertical-align: 1px; }
+  .tab-stat { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tab.active { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .tab.active .tab-name .no { color: var(--gold-soft); }
+  .tab.active .tab-stat { color: var(--on-navy); opacity: .82; }
+
+  /* ---------- 본문 ---------- */
+  .stage { margin-top: 12px; min-width: 0; zoom: var(--z); }
+  .area-intro { margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .area-intro summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; font-weight: 800; color: var(--navy); font-size: 15.5px; }
+  .area-intro summary::-webkit-details-marker { display: none; }
+  .area-intro summary .more { margin-left: auto; flex: none; font-size: 13px; color: var(--gold-2); }
+  .area-intro .ai-body { padding: 0 14px 12px; font-size: 15px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .area-intro ul { margin: 8px 0 0; padding-left: 18px; }
+  .area-intro li { margin: 4px 0; }
+  .area-intro li strong { color: var(--ink); }
+
+  .qcard {
+    position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow); padding: 18px 15px 16px; scroll-margin-top: 70px;
+  }
+  .qcard + .qcard { margin-top: 12px; }
+  .qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--navy-fill) 0 68%, var(--gold) 68% 100%); }
+  .qmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+  .chip-area { background: var(--navy-soft); color: var(--navy); border: 1px solid var(--line); }
+  .chip-type { background: var(--gold-soft); color: var(--gold-2); border: 1px solid var(--gold); }
+  .chip-sec { background: var(--card-2); color: var(--ink-2); border: 1px solid var(--line); font-weight: 700; }
+  .chip-wrong { background: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong-line); }
+  .chip-grad { background: var(--correct-bg); color: var(--correct); border: 1px solid var(--correct-line); }
+  .qtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .qcount { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qcount b { color: var(--navy); font-size: 17px; }
+  .star-btn {
+    flex: none; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px;
+    background: var(--card); color: var(--muted); font-size: 14.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .star-btn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-2); }
+  .qtext { margin: 12px 0 0; font-size: 20px; font-weight: 800; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .passage { margin: 12px 0 0; padding: 11px 13px; background: var(--card-2); border: 1px dashed var(--line-strong); border-left: 4px solid var(--gold); border-radius: 10px; font-size: 16.5px; line-height: 1.62; }
+  .passage-title { margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .passage p { margin: 2px 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .choices { display: grid; gap: 10px; margin-top: 14px; }
+  .choices.ox { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice {
+    position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 58px; padding: 10px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    text-align: left; font-size: 17px; line-height: 1.48; cursor: pointer; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .choice:disabled { cursor: default; }
+  .choice-num { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); font-size: 16px; font-weight: 800; }
+  .choice-text { flex: 1; min-width: 0; }
+  .cmark { flex: none; padding: 3px 8px 4px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; color: #FFFDF8; }
+  .cmark.ok { background: var(--correct); }
+  .cmark.no { background: var(--wrong); }
+  .choice.correct { background: var(--correct-bg); border-color: var(--correct-line); box-shadow: inset 0 0 0 1px var(--correct-line); }
+  .choice.correct .choice-num { background: var(--correct); border-color: var(--correct); color: #FFFDF8; }
+  .choice.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .choice.wrong .choice-num { background: var(--wrong); border-color: var(--wrong); color: #FFFDF8; }
+  .choice.ox-btn { flex-direction: column; justify-content: center; gap: 0; min-height: 88px; padding: 10px 8px; text-align: center; }
+  .ox-art { font-family: 'Hahmlet', 'Batang', serif; font-size: 38px; font-weight: 800; line-height: 1.05; color: var(--navy); }
+  .ox-sub { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .choice.ox-btn.correct .ox-art, .choice.ox-btn.correct .ox-sub { color: var(--correct); }
+  .choice.ox-btn.wrong .ox-art, .choice.ox-btn.wrong .ox-sub { color: var(--wrong); }
+  .choice.ox-btn .cmark { position: absolute; top: 6px; right: 6px; }
+  @media (prefers-color-scheme: dark) {
+    .cmark.ok, .choice.correct .choice-num { color: #0E2419; }
+    .cmark.no, .choice.wrong .choice-num { color: #2B0E0A; }
+  }
+
+  .feedback { margin-top: 14px; padding: 12px 13px 13px; border-radius: 12px; border: 1.5px solid; scroll-margin-bottom: 110px; }
+  .feedback.ok { background: var(--correct-bg); border-color: var(--correct-line); }
+  .feedback.no { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .fb-title { font-size: 17.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .feedback.ok .fb-title { color: var(--correct); }
+  .feedback.no .fb-title { color: var(--wrong); }
+  .fb-ans { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(70, 80, 94, .35); font-size: 16px; line-height: 1.66; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-label { display: inline-block; margin-right: 4px; padding: 1px 7px 2px; border-radius: 6px; background: var(--navy-fill); color: var(--on-navy); font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .fb-rec { margin-top: 9px; padding: 8px 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+  .fb-rec b { color: var(--navy); }
+  .fb-rec.grad { border-color: var(--correct-line); color: var(--correct); }
+  .retry-btn { margin-top: 10px; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 15.5px; font-weight: 800; cursor: pointer; }
+
+  .endcard { margin-top: 14px; padding: 18px 16px; text-align: center; background: var(--card); border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--ink-2); font-size: 16px; }
+  .endcard h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; color: var(--navy); font-size: 21px; }
+  .endcard .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .endcard .nums div { padding: 8px 4px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); }
+  .endcard .nums b { display: block; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .endcard .nums .ok b { color: var(--correct); }
+  .endcard .nums .no b { color: var(--wrong); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 8px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.3; word-break: keep-all;
+  }
+  .btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .btn.danger { color: var(--wrong); border-color: var(--wrong-line); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.big { width: 100%; min-height: 62px; font-size: 19px; margin-top: 12px; }
+
+  /* ---------- 오답 복습 홈 ---------- */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+  .panel + .panel { margin-top: 12px; }
+  .panel h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; font-size: 19px; color: var(--navy); word-break: keep-all; }
+  .rv-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .rv-sum div { padding: 8px 4px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line); text-align: center; line-height: 1.25; }
+  .rv-sum span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+  .rv-sum b { display: block; margin-top: 2px; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rv-sum .due b { color: var(--wrong); }
+  .rv-sum .grad b { color: var(--correct); }
+  .lbl { margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; color: var(--gold-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .fchip {
+    min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card);
+    color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer; line-height: 1.25; word-break: keep-all; max-width: 100%;
+  }
+  .fchip .n { margin-left: 3px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fchip[aria-pressed="true"] { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .fchip[aria-pressed="true"] .n { color: var(--on-navy); opacity: .85; }
+  .fchip .weak { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--wrong); color: #FFF7F5; font-size: 11.5px; vertical-align: 1px; }
+  .weak-note { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: var(--wrong-bg); border: 1px solid var(--wrong-line); font-size: 15px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .rv-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .rv-row {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 60px; padding: 10px 11px;
+    border: 1px solid var(--line); border-left: 4px solid var(--wrong-line); border-radius: 12px; background: var(--card);
+    text-align: left; cursor: pointer; color: var(--ink);
+  }
+  .rv-row.grad { border-left-color: var(--correct-line); }
+  .rv-n { flex: none; min-width: 46px; padding: 4px 6px; border-radius: 9px; background: var(--wrong-bg); color: var(--wrong); font-size: 15px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+  .rv-n.zero { background: var(--gold-soft); color: var(--gold-2); }
+  .rv-main { flex: 1; min-width: 0; }
+  .rv-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .rv-meta .g { color: var(--correct); }
+  .rv-meta .s { color: var(--gold-2); }
+  .rv-q { margin-top: 2px; font-size: 15.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { padding: 22px 14px; text-align: center; color: var(--ink-2); font-size: 16px; line-height: 1.7; word-break: keep-all; }
+  .empty b { color: var(--navy); }
+  .rv-pos { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14.5px; font-weight: 800; color: var(--ink-2); }
+  .rv-pos .bar { flex: 1; margin: 0; }
+
+  /* ---------- 하단 이동 막대 ---------- */
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 10px calc(9px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 72%, transparent); pointer-events: none; }
+  .navbar-inner {
+    pointer-events: auto; max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch; gap: 7px; padding: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .nav-btn { min-width: 0; min-height: 54px; padding: 6px 6px; border: 1.5px solid var(--line-strong); border-radius: 11px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer; line-height: 1.2; word-break: keep-all; }
+  .nav-btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+  .nav-btn.ghost { visibility: hidden; }
+  .nav-pos { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.22; min-height: 54px; padding: 2px 6px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--card-2); cursor: pointer; }
+  .nav-pos span { max-width: 100%; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-pos strong { font-size: 16.5px; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- 아래에서 올라오는 시트 ---------- */
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(8, 12, 18, .5); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  body.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
+  body.sheet-open { overflow: hidden; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-width: 760px; margin: 0 auto; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 14px calc(18px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--gold); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 44px -22px rgba(10, 15, 22, .55); transform: translateY(105%); visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  body.sheet-open .sheet { transform: translateY(0); visibility: visible; transition: transform .22s ease, visibility 0s; }
+  .sheet-head { position: sticky; top: -6px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 6px; background: var(--paper); }
+  .sheet-head strong { font-family: 'Hahmlet', 'Batang', serif; font-size: 18px; color: var(--navy); min-width: 0; word-break: keep-all; }
+  .sheet-close { flex: none; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .sheet .panel { padding: 12px; box-shadow: none; }
+  .sheet .panel + .panel { margin-top: 10px; }
+  .sheet h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
+  .numgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; justify-items: center; }
+  .bubble { position: relative; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--card); color: var(--ink-2); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .bubble.correct { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .bubble.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .bubble.current { box-shadow: 0 0 0 3px var(--gold); border-color: var(--gold-2); }
+  .bubble sup { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 99px; background: var(--wrong); color: #FFF7F5; font-size: 11px; line-height: 19px; font-weight: 800; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--card); }
+  .dot.correct { background: var(--correct-bg); border-color: var(--correct-line); }
+  .dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .stack { display: grid; gap: 8px; }
+  .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 90; width: max-content; max-width: calc(100% - 32px);
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 16px; border-radius: 12px;
+    background: var(--ink); color: var(--paper); font-size: 15.5px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 목차 ---------- */
+  .setcard { position: relative; overflow: hidden; }
+  .setcard-head { display: flex; align-items: center; gap: 11px; }
+  .setcard .seal { width: 50px; height: 50px; font-size: 22px; }
+  .setcard h2 { margin: 0; font-size: 18px; }
+  .setcard .sc-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); word-break: keep-all; }
+  .sc-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .sc-stats b { color: var(--navy); }
+  .sc-stats .due b { color: var(--wrong); }
+  .sc-stats .grad b { color: var(--correct); }
+  .setcard.soon { opacity: .7; }
+  .soon-tag { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 9px; background: var(--card-2); border: 1px dashed var(--line-strong); color: var(--muted); font-weight: 800; font-size: 14.5px; }
+  .plan { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .plan th, .plan td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
+  .plan th { width: 74px; color: var(--navy); white-space: nowrap; }
+  .tag-rec { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 12.5px; font-weight: 800; }
+
+  /* ---------- 면접 ---------- */
+  .ivcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 15px; scroll-margin-top: 70px; }
+  .ivcard + .ivcard { margin-top: 12px; }
+  .ivcard.ok { border-left: 5px solid var(--correct-line); }
+  .ivcard.re { border-left: 5px solid var(--wrong-line); }
+  .iv-q { margin: 8px 0 0; font-size: 20.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .timer { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--navy-soft); text-align: center; }
+  .timer b { display: block; font-size: 40px; line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .timer span { font-size: 14px; color: var(--ink-2); font-weight: 700; }
+  .iv-ans { margin-top: 12px; padding-top: 4px; border-top: 1px dashed var(--line-strong); }
+  .iv-ans h4 { margin: 12px 0 4px; font-size: 14px; color: var(--gold-2); letter-spacing: .02em; }
+  .iv-ans p, .iv-ans li { margin: 0; font-size: 16.5px; line-height: 1.66; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-ans ol, .iv-ans ul { margin: 0; padding-left: 22px; }
+  .iv-ans li + li { margin-top: 4px; }
+  .iv-sample { padding: 10px 12px; border-radius: 10px; background: var(--card-2); border-left: 4px solid var(--navy-fill); }
+  .iv-avoid li { color: var(--wrong); }
+  .iv-point { padding: 9px 11px; border-radius: 10px; background: var(--correct-bg); border: 1px solid var(--correct-line); }
+  .memo { display: block; width: 100%; min-height: 96px; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+  .iv-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .mark-btn[aria-pressed="true"].okm { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .mark-btn[aria-pressed="true"].rem { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .iv-count { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+  .guide-list { margin: 0; padding-left: 20px; }
+  .guide-list li { margin: 6px 0; font-size: 16.5px; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="fold-strip"><button type="button" data-act="unfold">▼ 상단 펼치기</button></div>
+<div class="app">
+<header class="masthead"><div class="seal">14</div><div class="titles"><p class="eyebrow">배점 맞춤 · 5개 영역 200문항 (O·X와 4지선다)</p><h1>활동역량 배점별 예상문제 200선</h1></div><a class="toc-link" href="index.html">목차</a></header>
+<section class="overall" id="overall"></section>
+<div class="modebar"><div class="seg" id="modeSeg"></div><button type="button" class="fold-btn" data-act="fold">▲ 상단<br>접기</button></div>
+<nav class="tabs" id="tabs"></nav>
+<main class="stage" id="stage"></main>
+</div>
+<nav class="navbar"><div class="navbar-inner"><button type="button" id="navPrev" class="nav-btn"></button><button type="button" id="navPos" class="nav-pos" data-act="sheet"></button><button type="button" id="navNext" class="nav-btn"></button></div></nav>
+<div class="sheet-backdrop" data-act="sheet-close"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"><div class="sheet-head"><strong id="sheetTitle"></strong><button type="button" class="sheet-close" data-act="sheet-close">닫기 ✕</button></div><div id="sheetBody"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>var CFG = {"page":"s14","kind":"quiz","sets":[{"key":"s14","no":"14","short":"활동역량","theme":"green","title":"활동역량 배점별 예상문제 200선","subtitle":"배점 맞춤 · 5개 영역 200문항 (O·X와 4지선다)","areas":[{"id":"speech","no":"1","label":"의사전달","name":"의사전달능력 (10점)","desc":"정확한 정보 전달, 두괄식·간결한 설명, 쉬운 우리말·큰 목소리·천천히 말하기, 전화 응대의 핵심 전달·메모·재확인, 추측 답변 금지와 확인 후 안내, 육하원칙 상황 보고","questions":[{"type":"ox","question":"민원인에게 안내할 때는 결론(핵심)을 먼저 말하고, 그다음 이유나 절차를 설명하는 두괄식 화법이 효과적이다.","choices":["O","X"],"answer":0,"explanation":"바쁜 민원인도 첫 문장에서 핵심을 파악할 수 있어 두괄식 설명이 좋습니다."},{"type":"ox","question":"어르신께 안내할 때는 빨리 끝내려고 평소보다 빠르게 말하는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"어르신께는 천천히 또박또박, 필요하면 한 번 더 말씀드려야 합니다."},{"type":"ox","question":"전화로 안내한 내용은 메모하고, 중요한 날짜·장소·준비물은 끝에 한 번 더 되짚어 확인한다.","choices":["O","X"],"answer":0,"explanation":"전화 응대는 메모와 재확인으로 착오를 줄입니다."},{"type":"ox","question":"모르는 내용을 물어보면 민원인을 기다리게 하지 않기 위해 그럴듯하게 추측해서 바로 답한다.","choices":["O","X"],"answer":1,"explanation":"추측 답변은 잘못된 안내로 이어지므로, 확인한 뒤 정확히 안내해야 합니다."},{"type":"ox","question":"상황을 보고할 때는 누가·언제·어디서·무엇을·왜·어떻게 했는지 육하원칙에 맞춰 전달한다.","choices":["O","X"],"answer":0,"explanation":"육하원칙 보고는 담당자가 상황을 빠르게 파악하게 합니다."},{"type":"ox","question":"민원인에게 기관 내부에서만 쓰는 어려운 행정 용어를 그대로 쓰는 것이 정확한 전달이다.","choices":["O","X"],"answer":1,"explanation":"쉬운 우리말로 풀어 설명해야 민원인이 이해할 수 있습니다."},{"type":"ox","question":"통화 내용이 잘 들리지 않으면 추측하지 말고 '잘 안 들립니다. 한 번 더 말씀해 주세요'라고 정중히 요청한다.","choices":["O","X"],"answer":0,"explanation":"정중한 재확인 요청이 잘못된 전달을 막습니다."},{"type":"ox","question":"동료에게 업무를 인계할 때는 중요한 내용만 대충 말하고 나머지는 알아서 하도록 둔다.","choices":["O","X"],"answer":1,"explanation":"인계할 때는 진행 상황·남은 일·주의 사항을 빠짐없이 정리해 전달해야 합니다."},{"type":"ox","question":"안내가 길어질 때는 필요한 내용을 순서대로 번호를 붙여 짧게 나누어 설명하면 이해하기 쉽다.","choices":["O","X"],"answer":0,"explanation":"번호를 붙인 짧은 설명은 기억하기 쉽습니다."},{"type":"ox","question":"민원인의 질문과 상관없는 내용까지 길게 설명하는 것이 친절한 응대이다.","choices":["O","X"],"answer":1,"explanation":"질문에 필요한 내용만 간결하게 설명하고, 덧붙일 내용은 확인 후 안내합니다."},{"type":"ox","question":"자신이 잘못 안내한 것을 알게 되면 바로 사실대로 밝히고 정정해 안내한다.","choices":["O","X"],"answer":0,"explanation":"숨기지 않고 즉시 정정하는 것이 신뢰를 지키는 길입니다."},{"type":"ox","question":"기관의 서비스 시간이나 장소가 바뀌었을 때는 기존 안내문만 믿고 이전 정보를 그대로 전한다.","choices":["O","X"],"answer":1,"explanation":"최신 공지나 담당자 확인을 거쳐 바뀐 정보를 전달해야 합니다."},{"type":"ox","question":"어르신과 이야기할 때는 상대가 잘 들을 수 있도록 큰 목소리로, 입 모양이 잘 보이게 말한다.","choices":["O","X"],"answer":0,"explanation":"노인성 난청이 있어도 알아듣기 쉽도록 큰 소리로 또렷하게 말합니다."},{"type":"ox","question":"전화를 받았을 때 소속과 이름을 밝히지 않고 바로 용건부터 묻는 것이 빠르고 좋다.","choices":["O","X"],"answer":1,"explanation":"전화를 받으면 소속·직책·이름을 먼저 밝히는 것이 예의입니다."},{"type":"ox","question":"여러 사람이 함께 듣는 장소에서는 개인 정보나 민감한 내용을 말하지 않는다.","choices":["O","X"],"answer":0,"explanation":"민원 대화는 다른 사람이 들을 수 있는 곳에서 피해야 합니다."},{"type":"ox","question":"민원인에게 '안 됩니다'라고만 말하고 이유나 대안은 말하지 않아도 된다.","choices":["O","X"],"answer":1,"explanation":"불가 사유와 가능한 대안, 다시 문의할 곳을 함께 안내해야 합니다."},{"type":"ox","question":"복잡한 절차를 설명할 때는 '먼저 ~하고, 그다음 ~합니다'처럼 순서대로 말하면 이해가 쉽다.","choices":["O","X"],"answer":0,"explanation":"순서를 밝힌 설명은 절차 이해를 돕습니다."},{"type":"ox","question":"중요한 내용을 전달한 뒤에는 상대가 이해했는지 확인하지 않아도 된다.","choices":["O","X"],"answer":1,"explanation":"핵심 내용은 상대가 이해했는지 되물어 확인하는 것이 좋습니다."},{"type":"ox","question":"통화 중 다른 사람이 말을 걸면, '잠시만 기다려 주세요'라고 양해를 구한 뒤 처리한다.","choices":["O","X"],"answer":0,"explanation":"양해를 구하고 통화를 잠시 멈추는 것이 예의입니다."},{"type":"ox","question":"상황 보고는 결론과 상관없이 시간 순서대로 길게 늘어놓는 것이 가장 좋다.","choices":["O","X"],"answer":1,"explanation":"보고는 결론(핵심)을 먼저 말하고 필요한 경위를 덧붙이는 두괄식이 좋습니다."},{"type":"mc","question":"민원인에게 안내할 때 가장 먼저 해야 할 말은?","choices":["결론(핵심)부터 말한다","관련 법 조문을 모두 읽어 준다","본인 경험담을 먼저 이야기한다","다른 민원의 사례부터 설명한다"],"answer":0,"explanation":"두괄식으로 결론을 먼저 말해야 민원인이 핵심을 바로 파악합니다."},{"type":"mc","question":"어르신께 안내하는 말투로 알맞은 것은?","choices":["큰 목소리로 천천히 또박또박 말한다","빨리 말하고 바로 끊는다","행정 용어를 그대로 쓴다","한 번에 많은 내용을 쉬지 않고 말한다"],"answer":0,"explanation":"큰 목소리로 천천히, 짧은 문장으로 나누어 말씀드립니다."},{"type":"mc","question":"전화 응대 순서로 가장 알맞은 것은?","choices":["이름 밝히기 → 결론 없이 잡담","용건 듣기 → 끊기 → 메모","소속·이름 밝히기 → 용건 듣기 → 핵심 안내 → 메모·재확인","핵심만 말하고 재확인 없이 끊기"],"answer":2,"explanation":"소속과 이름을 밝히고, 안내 후 핵심을 메모해 다시 확인합니다."},{"type":"mc","question":"모르는 질문을 받았을 때 알맞은 응대는?","choices":["확인할 수 있는 담당자나 자료를 찾아본 뒤 정확히 안내한다","아는 척 추측해서 답한다","질문을 무시한다","다른 민원인에게 떠넘긴다"],"answer":0,"explanation":"확인 후 안내가 원칙이며, 바로 확인이 어려우면 언제 다시 연락드릴지 알려 드립니다."},{"type":"mc","question":"상황 보고에 들어가야 할 육하원칙이 아닌 것은?","choices":["누가","언제","기분","무엇을"],"answer":2,"explanation":"육하원칙은 누가·언제·어디서·무엇을·왜·어떻게입니다."},{"type":"mc","question":"민원인에게 절차를 설명할 때 이해를 돕는 방법은?","choices":["먼저·그다음 등 순서를 밝혀 짧게 나누어 설명한다","한 문장에 모든 내용을 몰아서 말한다","어려운 한자어를 섞어 설명한다","설명이 끝난 뒤 다시 묻지 말라고 한다"],"answer":0,"explanation":"순서를 밝히고 짧게 나누면 따라가기 쉽습니다."},{"type":"mc","question":"통화 중 잘 안 들릴 때 알맞은 말은?","choices":["아까 말씀하셨잖아요.","죄송하지만 잘 안 들립니다. 한 번 더 말씀해 주세요.","그냥 아무거나 대답한다.","말이 너무 작으시네요."],"answer":1,"explanation":"정중하게 다시 말씀해 달라고 요청해야 오해를 막습니다."},{"type":"mc","question":"동료에게 업무를 인계할 때 꼭 전달할 내용으로 알맞은 것은?","choices":["상관없는 다른 부서 소문","본인만 아는 비밀","개인적인 불평","진행 상황, 남은 일, 주의 사항과 연락처"],"answer":3,"explanation":"인계는 상대가 바로 이어서 일할 수 있게 정리해 전달합니다."},{"type":"mc","question":"잘못 안내한 사실을 알게 되었을 때 가장 알맞은 행동은?","choices":["모르는 척 넘어간다","바로 사실대로 밝히고 정정하여 다시 안내한다","다른 사람 탓으로 돌린다","민원인이 모르면 그냥 둔다"],"answer":1,"explanation":"즉시 정정 안내가 잘못을 키우지 않습니다."},{"type":"mc","question":"'안 됩니다'라고 말해야 할 때 알맞은 응대는?","choices":["자리를 피한다","이유 없이 '안 됩니다'만 반복한다","목소리를 높여 말한다","이유를 쉬운 말로 설명하고 가능한 대안이나 문의처를 안내한다"],"answer":3,"explanation":"불가 사유와 대안을 함께 안내하면 민원 불만을 줄일 수 있습니다."},{"type":"mc","question":"기관의 운영 시간이 바뀌었을 때 가장 먼저 할 일은?","choices":["최신 공지나 담당자에게 바뀐 내용을 확인한다","예전 안내문을 그대로 읽어 준다","기억에 의존해 말한다","민원인끼리 알아서 알게 둔다"],"answer":0,"explanation":"항상 최신 정보를 확인한 뒤 안내해야 잘못된 안내를 막습니다."},{"type":"mc","question":"전화를 받았을 때 첫마디로 알맞은 것은?","choices":["무엇인지 먼저 묻는다","'안녕하세요, ○○시니어클럽 ○○○입니다.'처럼 소속과 이름을 밝힌다","전화를 받자마자 끊는다","다른 사람으로 바꿔 달라고 한다"],"answer":1,"explanation":"소속·이름을 밝히는 것이 기본 예의입니다."},{"type":"mc","question":"여러 사람이 있는 민원실에서 민원인과 대화할 때 주의할 점은?","choices":["다른 민원인 앞에서 사정을 말하게 한다","큰 소리로 개인 정보를 읽어 준다","개인정보나 민감한 상담 내용은 다른 사람이 듣지 않도록 조용한 곳에서 이야기한다","핸드폰을 스피커폰으로 켜 둔다"],"answer":2,"explanation":"민원 상담은 사생활 보호를 위해 조용한 공간에서 합니다."},{"type":"mc","question":"안내한 내용을 메모할 때 가장 알맞은 방법은?","choices":["나중에 기억으로만 처리한다","핵심 없이 들은 말을 전부 빠짐없이 적는다","날짜·시간·장소·준비물·담당자 연락처를 적어 둔다","메모는 하지 않고 바로 잊는다"],"answer":2,"explanation":"핵심 항목을 메모하면 재확인과 후속 처리에 도움이 됩니다."},{"type":"mc","question":"전화 응대를 마칠 때 알맞은 말은?","choices":["말없이 끊는다","'끊을게요.'","'알아서 하세요.'","'더 궁금하신 점 없으세요? 안내드린 내용 다시 한번 확인해 드리겠습니다.'"],"answer":3,"explanation":"마무리 인사와 재확인으로 정확한 전달을 마칩니다."},{"type":"mc","question":"설명을 들은 민원인이 '무슨 말인지 모르겠다'고 할 때 알맞은 대응은?","choices":["같은 말을 더 크게 반복한다","어려운 말을 쉬운 말로 바꾸고, 예를 들어 다시 설명한다","'아까 말씀드렸잖아요'라고 한다","설명을 포기한다"],"answer":1,"explanation":"쉬운 말과 예시로 바꿔 설명하면 이해를 돕습니다."},{"type":"mc","question":"보고할 때 '결론부터 말씀드리면'으로 시작하는 이유는?","choices":["책임을 피하기 위해","말을 길게 하기 위해","듣는 사람이 핵심을 먼저 파악할 수 있기 때문","시간을 끌기 위해"],"answer":2,"explanation":"두괄식 보고는 핵심 전달이 빠릅니다."},{"type":"mc","question":"민원인에게 주소를 안내할 때 알맞은 방법은?","choices":["도로명 숫자만 말하고 끊는다","건물 이름과 주변 기준물을 함께 설명하고, 필요하면 지도를 보여 준다","기억나는 대로 대충 말한다","직접 찾아보라고만 한다"],"answer":1,"explanation":"주변 기준물을 함께 알려주면 찾기 쉽습니다."},{"type":"mc","question":"통화 중 상대가 울먹이거나 말을 잇지 못할 때 알맞은 응대는?","choices":["무시하고 설명을 이어 간다","빨리 말하라고 재촉한다","전화를 끊는다","기다려 드리며 천천히 말씀하셔도 된다고 안내한다"],"answer":3,"explanation":"기다려 주고 차분히 이끌어 주는 것이 좋습니다."},{"type":"mc","question":"동료에게 전달할 내용을 메신저로 보낼 때 알맞은 제목은?","choices":["ㅋㅋ 확인","안녕","제목 없음","[긴급] ○○민원 처리 결과 보고 (12/16)"],"answer":3,"explanation":"날짜와 내용이 드러나는 제목이 빠른 확인을 돕습니다."},{"type":"mc","question":"안내 중 민원인이 화를 낼 때 의사전달 방법으로 알맞은 것은?","choices":["더 큰 목소리로 맞선다","차분한 목소리로 사정을 짧게 정리해 말씀드리고 해결 방법을 제시한다","말을 끊고 지나간다","다른 민원인과 비교한다"],"answer":1,"explanation":"차분한 목소리와 해결 중심 설명이 상황을 가라앉힙니다."},{"type":"mc","question":"숫자나 날짜를 전달할 때 오해를 줄이는 방법은?","choices":["상대가 알아듣든 말든 넘어간다","숫자만 빠르게 말한다","대충 이번 달쯤이라고 말한다","'2027년 1월 2일, 화요일'처럼 년·월·일·요일을 함께 천천히 말한다"],"answer":3,"explanation":"날짜는 년·월·일·요일까지 말하고 필요하면 적어 드립니다."},{"type":"mc","question":"민원인이 두 번 세 번 같은 내용을 물을 때 알맞은 응대는?","choices":["대답하지 않는다","짜증을 내며 이전에 말했다고 한다","같은 내용이라도 차분히 다시 안내하고, 이해했는지 확인한다","다른 사람에게 넘긴다"],"answer":2,"explanation":"반복 질문에도 차분히 응대해야 합니다."},{"type":"mc","question":"기관 안내 방송이나 안내문을 만들 때 알맞은 문장은?","choices":["'첨부 서류를 지참하시기 바랍니다.'처럼 어려운 문장","'신분증을 준비해 주세요.'처럼 짧고 쉬운 문장","길고 복잡한 한 문장","약어만 가득한 문장"],"answer":1,"explanation":"누구나 이해할 수 있는 짧고 쉬운 문장이 좋습니다."},{"type":"mc","question":"전화로 번호를 받았을 때 정확하게 확인하는 방법은?","choices":["받은 번호를 한 자리씩 읽어 주며 다시 확인한다","한 번 들은 대로 적고 확인하지 않는다","기억으로만 처리한다","번호는 확인할 필요 없다"],"answer":0,"explanation":"긴 번호는 읽어 주며 재확인해야 합니다."},{"type":"mc","question":"업무 보고에서 듣는 사람이 가장 궁금해하는 것은?","choices":["상관없는 배경 설명","보고자의 개인 사정","무슨 일이 있었고, 지금 어떻게 되었으며, 무엇이 필요한지","다른 부서의 험담"],"answer":2,"explanation":"현황과 필요한 조치를 중심으로 보고합니다."},{"type":"mc","question":"통화를 잘못 연결받았을 때 알맞은 말은?","choices":["'제가 담당이 아닙니다만, 담당 부서와 연락처를 안내해 드리겠습니다.'","'저한테 전화하지 마세요.'","말없이 끊는다","아무 번호나 알려준다"],"answer":0,"explanation":"담당 부서와 연락처를 정확히 안내해 드립니다."},{"type":"mc","question":"말로만 안내할 때 생길 수 있는 문제를 줄이는 방법은?","choices":["중요한 내용을 적어 드리거나 안내문을 함께 보여 드린다","말로만 빠르게 끝낸다","전화번호를 외우라고 한다","절차를 생략한다"],"answer":0,"explanation":"메모나 안내문을 함께 드리면 잊어버리거나 잘못 알아듣는 일을 줄입니다."},{"type":"mc","question":"행정 용어 '접수'를 어르신께 설명할 때 알맞은 표현은?","choices":["'처리'라고만 한다","'접수'라고만 말한다","'리셉션'이라고 말한다","'서류를 내고 받아 두는 것'이라고 풀어 설명한다"],"answer":3,"explanation":"어려운 행정 용어는 쉬운 말로 풀어 설명합니다."},{"type":"mc","question":"통화 내용을 정리해 담당자에게 전달할 때 빠뜨리면 안 되는 것은?","choices":["통화할 때의 날씨","통화한 민원인의 이름·연락처·요청 사항·통화 시간","본인의 점심 메뉴","민원인의 사적인 소문"],"answer":1,"explanation":"누가 언제 무엇을 요청했는지 정리해 전달해야 후속 처리가 가능합니다."}],"sub":"10점"},{"id":"listen","no":"2","label":"경청","name":"경청능력 (10점)","desc":"끝까지 듣기(말 끊지 않기), 눈맞춤·고개 끄덕임·추임새, 핵심 요약과 재진술, 감정 수용과 방어적 태도 지양, 반복 질문하는 어르신 응대, 요청 사항 정확히 파악하기","questions":[{"type":"ox","question":"상대방이 말하는 동안에는 중간에 끊지 않고 끝까지 듣는다.","choices":["O","X"],"answer":0,"explanation":"끝까지 듣는 것이 경청의 기본입니다."},{"type":"ox","question":"경청은 말을 많이 해 주는 것보다 상대의 말을 끊고 빨리 정리해 주는 것이다.","choices":["O","X"],"answer":1,"explanation":"끊지 않고 끝까지 듣는 태도가 중요합니다."},{"type":"ox","question":"듣는 동안 고개를 끄덕이거나 '네, 그러시군요' 같은 짧은 추임새를 넣으면 말하기가 편해진다.","choices":["O","X"],"answer":0,"explanation":"고개 끄덕임과 짧은 반응은 상대가 안심하고 말하게 합니다."},{"type":"ox","question":"민원인을 응대할 때 눈을 마주치지 않고 모니터만 보는 것이 편하고 좋다.","choices":["O","X"],"answer":1,"explanation":"적절한 눈맞춤은 관심과 존중을 나타냅니다."},{"type":"ox","question":"이야기를 다 들은 뒤 '제가 이해한 게 맞는지 확인하겠습니다'라고 요약해 다시 말씀드린다.","choices":["O","X"],"answer":0,"explanation":"요약과 재진술은 오해를 막습니다."},{"type":"ox","question":"상대가 화를 낸다고 해서 그 말을 무시하거나 가로막는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"화가 난 말에도 먼저 끝까지 들어야 합니다."},{"type":"ox","question":"어르신이 같은 질문을 반복하시면 그때마다 차분히 다시 대답해 드린다.","choices":["O","X"],"answer":0,"explanation":"기억력 저하로 생길 수 있으니 반복 질문에도 차분히 대합니다."},{"type":"ox","question":"자기가 아는 내용이라고 상대의 말을 중간에 끊고 먼저 답하는 것이 능숙한 응대이다.","choices":["O","X"],"answer":1,"explanation":"말을 끊으면 상대가 정말 하려는 말을 놓칩니다."},{"type":"ox","question":"민원인이 '어떻게 해야 할지 모르겠다'고 하면 요청 사항을 하나씩 확인해 정리해 드린다.","choices":["O","X"],"answer":0,"explanation":"무엇을 원하는지 함께 정리하면 해결이 빨라집니다."},{"type":"ox","question":"듣는 동안 '그건 제 잘못이 아닙니다'라고 먼저 변명하는 것이 좋은 반응이다.","choices":["O","X"],"answer":1,"explanation":"방어적 태도는 상대의 말을 듣지 않는 것으로 보입니다."},{"type":"ox","question":"듣는 동안 상대의 말에 감정이 섞여 있으면 '많이 속상하셨겠어요'처럼 감정을 인정해 준다.","choices":["O","X"],"answer":0,"explanation":"감정을 받아 주면 차분히 이야기하게 됩니다."},{"type":"ox","question":"민원인이 말하는 도중에 결론을 미리 정해 놓고 들으면 요청 사항을 정확히 파악할 수 있다.","choices":["O","X"],"answer":1,"explanation":"미리 결론을 정하지 않고 들어야 요청을 정확히 파악합니다."},{"type":"ox","question":"상대의 말투나 표현이 다소 거칠어도 그 안의 요청 사항에 집중해 듣는다.","choices":["O","X"],"answer":0,"explanation":"말투보다 내용에 집중해야 합니다."},{"type":"ox","question":"통화 중 상대가 말하는 동안에는 다른 업무를 하면서 대충 듣는다.","choices":["O","X"],"answer":1,"explanation":"다른 일을 하며 들으면 중요한 내용을 놓칩니다."},{"type":"ox","question":"메모를 하면서 들을 때는 '잠시 메모할 수 있도록 기다려 주세요'라고 양해를 구한다.","choices":["O","X"],"answer":0,"explanation":"양해를 구하고 메모하면 상대도 기다려 줍니다."},{"type":"ox","question":"상대가 말을 마치기 전에 '됐어요'라고 말하며 대화를 끝내는 것이 잘 듣는 것이다.","choices":["O","X"],"answer":1,"explanation":"끝까지 듣지 않고 끝내면 민원이 커질 수 있습니다."},{"type":"ox","question":"요약해 다시 말씀드린 뒤 '틀린 부분이 있으면 말씀해 주세요'라고 확인을 받는다.","choices":["O","X"],"answer":0,"explanation":"재진술 후 확인을 받으면 오해를 줄입니다."},{"type":"ox","question":"어르신이 천천히 말씀하시면 기다리지 않고 말을 마무리해 드리는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"천천히 말씀하셔도 기다려 드려야 합니다."},{"type":"ox","question":"상대가 말하는 동안 맞장구와 눈맞춤으로 계속 듣고 있다는 신호를 보낸다.","choices":["O","X"],"answer":0,"explanation":"비언어적 반응도 경청의 한 부분입니다."},{"type":"ox","question":"듣는 중에 상대가 말한 이름·날짜는 기억만 하고 메모하지 않아도 된다.","choices":["O","X"],"answer":1,"explanation":"이름·날짜·연락처는 정확히 메모해야 합니다."},{"type":"mc","question":"경청의 기본 태도로 가장 알맞은 것은?","choices":["상대가 말을 끝낼 때까지 끊지 않고 듣는다","아는 내용이면 중간에 끼어들어 정리한다","다른 일을 하면서 대충 듣는다","결론을 먼저 정해 놓고 듣는다"],"answer":0,"explanation":"말을 끊지 않고 끝까지 듣는 것이 경청의 출발입니다."},{"type":"mc","question":"상대가 말하는 동안 경청하고 있다는 신호를 보내는 방법이 아닌 것은?","choices":["고개 끄덕임","짧은 추임새 '네'","휴대폰을 보며 다른 곳을 본다","적절한 눈맞춤"],"answer":2,"explanation":"시선을 다른 곳에 두면 듣지 않는 것처럼 보입니다."},{"type":"mc","question":"'제가 이해한 게 맞는지 확인하겠습니다'라고 말하는 이유는?","choices":["상대의 말을 평가하려고","말을 빨리 끝내려고","내 생각을 강조하려고","상대가 한 말을 잘못 이해했을 수 있어서"],"answer":3,"explanation":"요약·재진술은 오해를 막는 좋은 방법입니다."},{"type":"mc","question":"민원인이 화를 내며 말할 때 알맞은 경청 태도는?","choices":["자리를 떠난다","목소리를 높여 맞선다","말을 끊고 규칙을 설명한다","먼저 끝까지 들어 주고, 감정을 인정한 뒤 해결 방법을 함께 찾는다"],"answer":3,"explanation":"감정을 가라앉힌 뒤 대안을 찾아야 합니다."},{"type":"mc","question":"상대의 말을 요약할 때 알맞은 말은?","choices":["'그건 좀 이상한데요.'","'정리해 보면, ○○하시라는 말씀이시죠?'","'알고 있습니다.'","'다른 분께 여쭤보세요.'"],"answer":1,"explanation":"핵심을 짧게 요약해 확인합니다."},{"type":"mc","question":"어르신이 같은 질문을 반복할 때 알맞은 응대는?","choices":["같은 내용이라도 차분히 다시 안내하고 확인해 드린다","'아까 말씀드렸잖아요'라고 말한다","대답을 생략한다","다른 직원에게 넘기고 자리를 피한다"],"answer":0,"explanation":"반복 질문에도 차분하게 응대합니다."},{"type":"mc","question":"듣는 중에 방어적인 태도로 보이는 말은?","choices":["'더 자세히 말씀해 주세요.'","'그건 제가 할 일이 아닙니다.'","'그럴 수 있겠습니다.'","'제가 확인해 보겠습니다.'"],"answer":1,"explanation":"책임을 피하는 듯한 말은 상대를 더 화나게 합니다."},{"type":"mc","question":"민원인이 '어디서부터 말해야 할지 모르겠어요'라고 할 때 알맞은 말은?","choices":["'빨리 말씀해 주세요.'","'천천히 하셔도 괜찮습니다. 어떤 일이 있으셨는지 말씀해 주세요.'","'무슨 말인지 모르겠는데요.'","'종이에 적어 오세요.'"],"answer":1,"explanation":"편하게 말할 수 있도록 기다려 드립니다."},{"type":"mc","question":"전화 응대 중 상대의 말을 잘 알아듣지 못했을 때 알맞은 것은?","choices":["추측해서 답한다","'네네, 알겠습니다.' 하고 넘긴다","'잘 들리지 않으니 끊겠습니다.'","'잘 못 알아들었습니다. 다시 한 번 말씀해 주시겠어요?'"],"answer":3,"explanation":"다시 말씀해 달라고 정중히 부탁합니다."},{"type":"mc","question":"요청 사항을 정확히 파악하기 위해 가장 좋은 방법은?","choices":["민원인이 원하는 것을 자기 말로 정리해 확인한다","민원인의 말을 듣지 않고 자기 판단대로 처리한다","주변 사람의 말만 듣는다","서류만 보고 판단한다"],"answer":0,"explanation":"요약·확인을 통해 진짜 요청을 파악합니다."},{"type":"mc","question":"상대가 말하는 중에 메모가 필요할 때 알맞은 행동은?","choices":["말을 끊고 조용히 메모한다","'잠시만, 메모할 수 있도록 기다려 주시겠어요?'라고 양해를 구한다","메모를 포기하고 잊는다","나중에 다른 사람에게 물어보라고 한다"],"answer":1,"explanation":"양해를 구한 뒤 메모합니다."},{"type":"mc","question":"경청할 때 바람직하지 않은 태도는?","choices":["눈을 맞추며 듣는다","고개를 끄덕이며 듣는다","말이 끝난 뒤 요약해 확인한다","상대의 말을 자주 끊고 본인 이야기를 길게 한다"],"answer":3,"explanation":"말을 끊고 내 이야기만 하면 경청이 아닙니다."},{"type":"mc","question":"민원인이 감정적으로 이야기할 때 먼저 해 줄 말은?","choices":["'다른 민원인도 다 참습니다.'","'그건 규정상 안 됩니다.'","'진정하세요.'라고만 말한다","'많이 답답하셨겠어요.'처럼 감정을 인정하는 말"],"answer":3,"explanation":"감정을 인정해 주면 대화가 차분해집니다."},{"type":"mc","question":"상대의 말을 들은 뒤 '제가 이해한 게 맞는지 확인하겠습니다'라고 말할 때 알맞은 내용은?","choices":["내 의견을 길게 덧붙여서","상대가 한 말의 핵심을 짧게 정리해서","다른 사람 이야기를 섞어서","추측한 내용을 단정해서"],"answer":1,"explanation":"상대의 말을 중심으로 핵심만 요약합니다."},{"type":"mc","question":"어르신과 대화할 때 시선을 맞추기 어려우면 어떻게 하는 것이 좋은가?","choices":["상대를 향해 몸을 두고 고개를 끄덕이며 듣는다","고개를 돌리고 듣는다","눈을 감고 듣는다","뒤돌아서 듣는다"],"answer":0,"explanation":"몸과 고개를 상대에게 향하는 것만으로도 경청의 뜻이 전해집니다."},{"type":"mc","question":"민원인 두 사람이 함께 와서 각자 다르게 말할 때 알맞은 방법은?","choices":["둘 다 무시한다","두 사람의 말을 동시에 받아 적는다","한 사람 말만 듣고 끝낸다","한 사람씩 차분히 말씀해 주시도록 하고, 각각의 요청을 정리해 확인한다"],"answer":3,"explanation":"한 사람씩 듣고 각각 정리해야 합니다."},{"type":"mc","question":"경청 중 상대의 말이 사실과 다르다고 느껴질 때 알맞은 반응은?","choices":["바로 '틀렸습니다'라고 끊는다","끝까지 들은 뒤 확인 절차를 거쳐 정확한 내용을 안내한다","화를 낸다","대답하지 않는다"],"answer":1,"explanation":"끝까지 들은 뒤 사실을 확인해 안내합니다."},{"type":"mc","question":"전화 통화 중 상대가 말을 마쳤는지 애매할 때 알맞은 말은?","choices":["바로 끊는다","'말씀 다 하셨습니까? 제가 안내드려도 될까요?'","말을 끊고 내 할 말만 한다","기다리지 않고 다른 전화를 받는다"],"answer":1,"explanation":"말을 마쳤는지 확인한 뒤 안내합니다."},{"type":"mc","question":"듣는 태도에서 '공감'에 해당하는 말은?","choices":["'제가 알 바 아닙니다.'","'그건 당연히 안 됩니다.'","'그런 상황이면 정말 난감하셨겠어요.'","'왜 그렇게 하셨어요?'"],"answer":2,"explanation":"상대의 처지를 이해한다는 말이 공감입니다."},{"type":"mc","question":"민원인이 말을 바꿔 가며 여러 번 설명할 때 알맞은 대응은?","choices":["가장 마지막 말만 듣고 처리한다","중간중간 정리하며 '지금 말씀하신 것은 ○○이 맞습니까?'라고 확인한다","화를 내며 한 번만 말하라고 한다","다른 사람에게 넘긴다"],"answer":1,"explanation":"중간 확인으로 핵심을 잡아 갑니다."},{"type":"mc","question":"민원인의 요청을 파악할 때 '왜' 그 일을 원하는지 들어야 하는 이유는?","choices":["진짜 문제와 원하는 해결을 파악할 수 있어서","민원인을 시험하려고","시간을 끌려고","책임을 묻으려고"],"answer":0,"explanation":"배경을 알면 알맞은 해결을 찾을 수 있습니다."},{"type":"mc","question":"상대가 말하는 동안 고개만 끄덕이고 대답이 없으면 생길 수 있는 문제는?","choices":["아무 문제 없다","상대가 더 신나서 말한다","상대가 듣고 있는지 확신하지 못할 수 있다","상대가 바로 끝낸다"],"answer":2,"explanation":"짧은 추임새와 말로도 반응을 보여야 합니다."},{"type":"mc","question":"민원인이 말을 하다가 멈추고 한숨을 쉴 때 알맞은 말은?","choices":["'천천히 말씀하셔도 됩니다. 기다리겠습니다.'","'빨리 마무리해 주세요.'","침묵을 지키며 재촉한다","전화를 끊는다"],"answer":0,"explanation":"기다려 드리며 마음을 편하게 합니다."},{"type":"mc","question":"경청 후 해야 할 일로 알맞은 것은?","choices":["내 판단만 말하고 끝낸다","바로 다음 사람을 부른다","메모를 찢어 버린다","내가 이해한 내용을 요약해 상대에게 확인받는다"],"answer":3,"explanation":"요약 확인으로 대화를 마무리합니다."},{"type":"mc","question":"상대의 말 속에서 요청 사항을 찾는 방법으로 알맞은 것은?","choices":["목소리 크기만 본다","상대의 말투만 신경 쓴다","'~해 주세요', '~하고 싶어요' 같은 표현에 주의해 듣는다","말 중간의 잡담만 기억한다"],"answer":2,"explanation":"요청을 나타내는 표현에 귀 기울입니다."},{"type":"mc","question":"민원인이 '다 틀렸어요'라고 말했을 때 경청 태도는?","choices":["무엇이 잘못됐다고 느끼는지 구체적으로 말씀해 달라고 정중히 요청한다","기분 나빠하며 대꾸하지 않는다","그냥 사과만 하고 끝낸다","다른 민원인과 비교한다"],"answer":0,"explanation":"구체적인 불만 사항을 들어야 해결할 수 있습니다."},{"type":"mc","question":"통화 중 상대의 말을 받아 적을 때 알맞은 것은?","choices":["적지 않고 기억에 맡긴다","들은 말을 전부 그대로 받아 적느라 대답을 못 한다","핵심 단어와 숫자를 적고 끝에 다시 읽어 확인한다","메모한 내용을 확인 없이 넘긴다"],"answer":2,"explanation":"핵심만 적고 끝에 재확인합니다."},{"type":"mc","question":"경청 태도가 민원인에게 주는 가장 큰 효과는?","choices":["내 말을 존중받는다는 느낌을 준다","시간이 빨리 간다","돈을 아낄 수 있다","업무가 줄어든다"],"answer":0,"explanation":"존중받는다는 느낌이 신뢰로 이어집니다."},{"type":"mc","question":"민원인이 말하는 내용이 길고 복잡할 때 알맞은 방법은?","choices":["듣지 않고 서류만 본다","중간에 끊고 요약한다","끝까지 들은 뒤 '첫째, 둘째'로 정리해 확인한다","다른 사람에게 넘긴다"],"answer":2,"explanation":"길게 말해도 끊지 않고 듣고 나서 정리합니다."},{"type":"mc","question":"다음 중 '경청'의 뜻으로 가장 알맞은 것은?","choices":["상대의 말을 중간에 끊고 정리하는 것","상대의 말보다 내 말을 많이 하는 것","상대의 말을 주의 깊게 듣고 그 뜻을 이해하는 것","들었지만 잊어버리는 것"],"answer":2,"explanation":"경청은 주의 깊게 듣고 뜻을 이해하는 것입니다."}],"sub":"10점"},{"id":"kind","no":"3","label":"적극성·친절","name":"적극성 및 친절 (5점)","desc":"먼저 다가가 인사하기, 미소·단정한 복장·명찰 착용, 도움이 필요해 보이는 이용자 먼저 살피기, 업무 개선과 빈틈 자발적 챙김, 지각·결근 없는 성실한 태도, 대안 안내","questions":[{"type":"ox","question":"이용자와 눈이 마주치면 먼저 밝게 인사한다.","choices":["O","X"],"answer":0,"explanation":"먼저 하는 인사가 친절의 첫걸음입니다."},{"type":"ox","question":"근무할 때는 편한 복장으로 아무렇게나 입고 명찰은 달지 않아도 된다.","choices":["O","X"],"answer":1,"explanation":"단정한 복장과 명찰 착용은 신뢰를 줍니다."},{"type":"ox","question":"자리에 앉아만 있지 않고, 도움이 필요해 보이는 이용자를 먼저 살피며 다가간다.","choices":["O","X"],"answer":0,"explanation":"먼저 살피는 적극적 태도가 필요합니다."},{"type":"ox","question":"맡은 일이 끝났으면 다른 사람 일은 신경 쓰지 말고 가만히 있는다.","choices":["O","X"],"answer":1,"explanation":"빈틈이나 어려운 곳이 없는지 먼저 챙기는 것이 중요합니다."},{"type":"ox","question":"일을 더 잘하기 위한 개선 의견이 있으면 담당자에게 공손히 말씀드린다.","choices":["O","X"],"answer":0,"explanation":"업무 개선 의견을 제안하는 것도 적극성입니다."},{"type":"ox","question":"조금 늦는 것은 큰 문제가 아니므로 출근 시간보다 조금 늦게 와도 된다.","choices":["O","X"],"answer":1,"explanation":"근무 시간을 지키는 성실한 태도가 기본입니다."},{"type":"ox","question":"이용자가 '안 됩니다'라는 말에 실망하지 않도록 가능한 다른 방법이나 부서를 안내한다.","choices":["O","X"],"answer":0,"explanation":"거절보다 대안 안내가 친절입니다."},{"type":"ox","question":"어르신이 무인발급기를 못 쓸 때는 알아서 하도록 그냥 지켜본다.","choices":["O","X"],"answer":1,"explanation":"어려워 보이면 먼저 도와드릴지 물어봅니다."},{"type":"ox","question":"근무 중에도 바닥의 물기나 위험한 물건이 보이면 바로 치우거나 보고한다.","choices":["O","X"],"answer":0,"explanation":"작은 빈틈을 챙기는 태도가 안전과 친절을 만듭니다."},{"type":"ox","question":"상급자나 수요처 직원이 시키지 않은 일은 절대 하지 않는다.","choices":["O","X"],"answer":1,"explanation":"필요한 일을 스스로 살펴 돕는 적극성이 필요합니다."},{"type":"mc","question":"이용자와 눈이 마주쳤을 때 알맞은 행동은?","choices":["자리를 피한다","모른 척 고개를 돌린다","휴대폰을 본다","밝게 미소 지으며 먼저 인사한다"],"answer":3,"explanation":"먼저 미소로 인사하는 것이 친절의 시작입니다."},{"type":"mc","question":"근무 복장으로 알맞은 것은?","choices":["편한 잠옷 차림","화려한 옷에 명찰 없이","단정하고 깔끔한 복장에 명찰을 단다","모자만 쓰고 온다"],"answer":2,"explanation":"단정한 복장과 명찰은 이용자에게 신뢰를 줍니다."},{"type":"mc","question":"도움이 필요해 보이는 어르신을 보았을 때 알맞은 행동은?","choices":["다른 사람이 돕겠지 하고 지나간다","먼저 다가가 '무엇을 도와드릴까요?'라고 묻는다","큰 소리로 주의를 준다","멀리서 지켜만 본다"],"answer":1,"explanation":"먼저 다가가 도울 일을 묻는 것이 적극성입니다."},{"type":"mc","question":"'그건 저희 일이 아닙니다' 대신 알맞은 응대는?","choices":["'알아서 찾아가세요.'","'제가 담당 부서와 연락처를 안내해 드리겠습니다.'","'그런 건 몰라요.'","'다음에 오세요.'"],"answer":1,"explanation":"거절 대신 대안과 연락처를 안내합니다."},{"type":"mc","question":"업무 중 개선하면 좋을 점을 발견했을 때 알맞은 행동은?","choices":["아무도 모르게 바꿔 버린다","그냥 혼자 불평한다","담당자에게 정중히 의견을 말씀드린다","무시하고 넘어간다"],"answer":2,"explanation":"개선 의견을 담당자와 상의해 제안합니다."},{"type":"mc","question":"지각이나 결근을 해야 할 상황이 되면 가장 먼저 해야 할 일은?","choices":["아무 말 없이 빠진다","가능한 빨리 담당자에게 연락해 사정을 알리고 양해를 구한다","다음 날 와서 말한다","동료에게만 대충 말한다"],"answer":1,"explanation":"미리 연락하고 양해를 구하는 것이 책임 있는 태도입니다."},{"type":"mc","question":"근무 시간 중 적극적인 태도로 알맞은 것은?","choices":["다른 사람 이야기만 한다","휴대폰만 본다","할 일이 끝나면 주변에 도울 일이나 챙길 일이 없는지 살핀다","졸면서 시간을 보낸다"],"answer":2,"explanation":"빈틈을 스스로 챙기는 것이 적극성입니다."},{"type":"mc","question":"시설 바닥에 물이 묻어 있는 것을 보았을 때 알맞은 행동은?","choices":["다칠 수 있으니 바로 치우거나 미끄럼 주의 표시를 하고 담당자에게 알린다","누가 다치겠지 하고 지나간다","물을 더 뿌린다","아무도 없을 때 지나간다"],"answer":0,"explanation":"작은 빈틈도 먼저 챙기는 태도가 중요합니다."},{"type":"mc","question":"친절한 응대에 해당하지 않는 말은?","choices":["'그것도 모르세요?'","'무엇을 도와드릴까요?'","'잠시만 기다려 주세요.'","'제가 확인해 드리겠습니다.'"],"answer":0,"explanation":"상대를 무시하는 말은 친절한 응대가 아닙니다."},{"type":"mc","question":"업무 시간보다 일찍 도착했을 때 알맞은 태도는?","choices":["준비 없이 시계만 본다","늦게 오는 사람을 기다린다","몰래 나간다","준비를 미리 하고, 맡은 일을 점검하며 시작 시간에 맞춰 근무를 시작한다"],"answer":3,"explanation":"미리 준비하고 시간을 지키는 것이 성실한 태도입니다."},{"type":"mc","question":"민원인이 무인민원발급기 사용을 어려워할 때 알맞은 행동은?","choices":["다른 기계를 쓰라고만 한다","그냥 지켜본다","다가가 '도와드릴까요?'라고 묻고 화면 조작을 차분히 안내한다","담당자를 찾아가라고 한다"],"answer":2,"explanation":"먼저 다가가 도와드릴지 묻는 것이 친절입니다."},{"type":"mc","question":"동료가 갑자기 아파 자리를 비울 때 알맞은 태도는?","choices":["일을 다 떠넘긴다","내 일만 하고 모른 척한다","불평을 늘어놓는다","내 일을 마친 뒤 가능한 범위에서 동료 일을 도와준다"],"answer":3,"explanation":"서로 돕는 적극적 태도가 필요합니다."},{"type":"mc","question":"친절한 태도를 기르는 방법으로 알맞지 않은 것은?","choices":["민원인의 말을 대충 듣고 결론만 말한다","밝은 표정과 미소를 유지한다","먼저 인사한다","단정한 복장을 갖춘다"],"answer":0,"explanation":"대충 듣는 태도는 친절과 거리가 멉니다."},{"type":"mc","question":"근무 태도 중 '성실함'에 해당하는 것은?","choices":["눈치를 보며 일을 피한다","맡은 시간을 지키고, 맡은 일을 끝까지 해낸다","자주 지각한다","무단으로 자리를 비운다"],"answer":1,"explanation":"시간을 지키고 맡은 일을 끝까지 하는 것이 성실함입니다."},{"type":"mc","question":"업무 중 빈둥거리기보다 알맞은 태도는?","choices":["다음에 할 일을 미리 준비하고 주변을 살핀다","다른 사람이 시킬 때까지 아무것도 안 한다","휴대폰 게임을 한다","자리를 뜬다"],"answer":0,"explanation":"스스로 할 일을 찾아 준비하는 태도가 적극성입니다."}],"sub":"5점"},{"id":"coop","no":"4","label":"협력·갈등","name":"협력 및 갈등해결 (5점)","desc":"동료와 역할 분담·서로 돕기, 세대·성향이 다른 동료와 소통, 항의·불만 민원인 진정시키기, 담당자·수요처 직원과의 협조, 사실 중심 조율, 감정적 맞대응 금지","questions":[{"type":"ox","question":"동료와 역할을 나눌 때는 서로 할 수 있는 일을 상의해 정하고, 어려우면 기꺼이 돕는다.","choices":["O","X"],"answer":0,"explanation":"역할 분담과 상호 도움은 협력의 기본입니다."},{"type":"ox","question":"나와 생각이 다르거나 나이가 어린 동료의 의견은 들을 필요가 없다.","choices":["O","X"],"answer":1,"explanation":"세대와 성향이 달라도 서로의 의견을 존중해야 합니다."},{"type":"ox","question":"민원인이 흥분해 큰 소리로 항의하면 차분한 말투로 진정시키고, 조용한 곳에서 이야기할 것을 제안한다.","choices":["O","X"],"answer":0,"explanation":"차분한 태도가 감정을 가라앉힙니다."},{"type":"ox","question":"민원인이 화를 내면 기분이 나빠서 똑같이 큰 목소리로 맞대응한다.","choices":["O","X"],"answer":1,"explanation":"감정적 맞대응은 갈등을 키웁니다."},{"type":"ox","question":"동료와 의견이 부딪히면 상대를 비난하기보다 사실과 업무 기준에 따라 이유를 설명한다.","choices":["O","X"],"answer":0,"explanation":"사실과 기준 중심으로 조율해야 합니다."},{"type":"ox","question":"수요처 직원의 지시가 마음에 들지 않으면 무시하고 내 방식대로 한다.","choices":["O","X"],"answer":1,"explanation":"수요처 직원과 원활히 협의해야 업무가 원만합니다."},{"type":"ox","question":"동료에게 도움이 필요해 보이면 먼저 '제가 도와드릴까요?'라고 묻는다.","choices":["O","X"],"answer":0,"explanation":"먼저 돕겠다고 나서는 태도가 협력입니다."},{"type":"ox","question":"동료가 실수했을 때 다른 사람들 앞에서 크게 꾸짖는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"비난보다 사실을 확인하고 조용히 도와주는 것이 좋습니다."},{"type":"ox","question":"불만 민원을 응대할 때는 민원인의 말을 끝까지 듣고 공감한 뒤 해결 방안을 담당자와 상의한다.","choices":["O","X"],"answer":0,"explanation":"경청 후 협의가 해결의 열쇠입니다."},{"type":"ox","question":"업무 지시를 받을 때 이해되지 않으면 나중에 알아서 하겠다고 하고 묻지 않는다.","choices":["O","X"],"answer":1,"explanation":"이해되지 않으면 바로 확인해 오해를 줄여야 합니다."},{"type":"mc","question":"동료와 함께 맡은 일을 할 때 가장 알맞은 태도는?","choices":["상황에 맞게 역할을 나누고, 어려운 일은 서로 도와 함께 처리한다","내가 쉬운 일만 맡는다","동료 일에는 관심 두지 않는다","내 일만 하고 간다"],"answer":0,"explanation":"역할 분담과 상호 도움이 협력의 기본입니다."},{"type":"mc","question":"나와 나이가 많이 다른 동료와 일할 때 알맞은 태도는?","choices":["내 방식만 고집한다","서로 존중하며 말투와 방식을 맞춰 간다","어린 동료를 무시한다","이야기를 하지 않는다"],"answer":1,"explanation":"세대가 달라도 존중과 배려로 소통합니다."},{"type":"mc","question":"민원인이 '책임자 나오라'며 큰 소리로 항의할 때 첫 대응은?","choices":["무시하고 지나간다","똑같이 큰 소리로 맞선다","고개를 숙여 부드럽게 '불편을 드려 죄송합니다. 자리에 앉아 말씀해 주세요.'라고 안내한다","경찰을 부르겠다고 위협한다"],"answer":2,"explanation":"먼저 진정시켜 대화할 수 있는 분위기를 만듭니다."},{"type":"mc","question":"항의하는 민원인을 조용한 곳으로 안내하는 이유는?","choices":["처벌하려고","주변 사람들의 시선을 피하고 차분히 이야기할 수 있도록 해서","시간을 끌려고","다른 민원인에게 보여 주려고"],"answer":1,"explanation":"조용한 공간이 진정과 대화에 도움이 됩니다."},{"type":"mc","question":"동료와 의견이 충돌했을 때 알맞은 방법은?","choices":["못 이긴 척 화를 낸다","상대 의견을 무조건 비난한다","서로의 의견을 끝까지 듣고, 사실과 기준에 따라 해결책을 상의한다","윗사람에게만 떠넘긴다"],"answer":2,"explanation":"사실 중심으로 조율합니다."},{"type":"mc","question":"수요처 직원의 업무 지시를 이해하기 어려울 때 알맞은 행동은?","choices":["대충 알아듣고 처리한다","'확인차 여쭙습니다'라고 정중히 되물어 정확히 이해한다","무시한다","다른 사람에게 불평만 한다"],"answer":1,"explanation":"정중히 확인하면 오해를 줄일 수 있습니다."},{"type":"mc","question":"동료가 실수한 것을 발견했을 때 알맞은 태도는?","choices":["모른 척한다","크게 소리쳐 알린다","인터넷에 올린다","다른 사람 앞에서 꾸짖지 않고, 사실을 확인해 조용히 함께 해결한다"],"answer":3,"explanation":"비난 대신 함께 해결하는 것이 협력입니다."},{"type":"mc","question":"불만 민원인과 대화할 때 피해야 할 말은?","choices":["'불편을 드려 죄송합니다.'","'그건 제 잘못이 아니니까 저한테 따지지 마세요.'","'무엇이 문제였는지 말씀해 주세요.'","'제가 담당자와 상의해 보겠습니다.'"],"answer":1,"explanation":"책임을 회피하는 말은 화를 키웁니다."},{"type":"mc","question":"민원인의 요구가 규정상 들어줄 수 없을 때 알맞은 협력 방법은?","choices":["담당자에게 상의해 가능한 대안이 있는지 확인한 뒤 민원인에게 안내한다","바로 '안 됩니다'라고 말하고 끝낸다","할 수 있다고 거짓말한다","민원인끼리 해결하게 둔다"],"answer":0,"explanation":"담당자와 상의해 대안을 찾습니다."},{"type":"mc","question":"동료와 업무가 겹칠 때 알맞은 소통 방법은?","choices":["동료에게 화를 낸다","혼자 다 해 버린다","'이 부분은 제가 하고, 저 부분은 도와주시겠어요?'처럼 구체적으로 상의한다","서로 눈치만 본다"],"answer":2,"explanation":"구체적으로 나누어 상의하면 갈등을 줄입니다."},{"type":"mc","question":"감정적으로 말하는 동료에게 알맞은 반응은?","choices":["다른 사람에게 험담한다","더 크게 맞받아친다","그 자리를 피한다","일단 끝까지 듣고, 차분해진 뒤 사실을 함께 정리한다"],"answer":3,"explanation":"먼저 듣고 차분히 정리합니다."},{"type":"mc","question":"팀 안에서 갈등이 생겼을 때 가장 좋은 해결 방법은?","choices":["문제의 원인을 사실대로 확인하고 서로의 입장에서 해결 방안을 찾는다","한 사람을 범인으로 지목한다","갈등을 무시한다","편을 갈라 싸운다"],"answer":0,"explanation":"사실 확인과 상호 이해가 해결의 기본입니다."},{"type":"mc","question":"수요처 담당자와 협력할 때 알맞은 태도는?","choices":["업무 내용과 변경 사항을 수시로 소통하고 예의를 지킨다","연락 없이 마음대로 바꾼다","지시를 무시한다","불만을 뒤에서만 말한다"],"answer":0,"explanation":"수시 소통과 예의가 원활한 협조를 만듭니다."},{"type":"mc","question":"민원인이 화를 내며 욕설을 할 때 알맞은 대응은?","choices":["전화를 끊는다","욕설로 맞대응한다","감정에 맞서지 않고 '불편하신 점을 말씀해 주시면 도와드리겠습니다'라고 차분히 안내한다","비웃는다"],"answer":2,"explanation":"감정적 맞대응을 피하고 해결에 집중합니다."},{"type":"mc","question":"협력의 의미로 가장 알맞은 것은?","choices":["항상 내 의견대로 하는 것","내 일만 잘하면 되는 것","남에게 일을 떠넘기는 것","혼자서는 어려운 일을 서로 돕고 힘을 합쳐 해내는 것"],"answer":3,"explanation":"협력은 서로 돕고 힘을 합치는 것입니다."}],"sub":"5점"},{"id":"perform","no":"5","label":"업무수행","name":"업무수행능력 (10점)","desc":"근무시간·출퇴근·일지 작성 등 복무 규율, 수요처 업무 지시 이해와 이행, 안전사고 예방과 비상시 즉시 보고, 개인정보 보호·비밀유지, 기기(무인발급기·키오스크·PC) 기본 보조, 책임감","questions":[{"type":"ox","question":"출근할 때는 정해진 시간에 맞춰 출근하고, 출퇴근 기록을 빠뜨리지 않는다.","choices":["O","X"],"answer":0,"explanation":"복무 규율의 기본은 시간 준수와 기록입니다."},{"type":"ox","question":"일지 작성은 귀찮으므로 기억에 의존해 나중에 한꺼번에 써도 된다.","choices":["O","X"],"answer":1,"explanation":"일지는 근무 중 수시로 사실대로 작성해야 합니다."},{"type":"ox","question":"근무 중 개인적인 볼일을 볼 때는 담당자에게 미리 양해를 구한다.","choices":["O","X"],"answer":0,"explanation":"자리를 비울 때는 양해를 구해야 합니다."},{"type":"ox","question":"업무 중 알게 된 이용자의 개인정보를 친한 동료에게 이야기해도 된다.","choices":["O","X"],"answer":1,"explanation":"개인정보와 비밀은 업무 외에 누설하면 안 됩니다."},{"type":"ox","question":"수요처에서 받은 업무 지시는 내용과 마감을 확인하고, 모르는 것은 바로 물어 정확히 처리한다.","choices":["O","X"],"answer":0,"explanation":"지시 내용을 정확히 확인하는 것이 업무 수행의 첫걸음입니다."},{"type":"ox","question":"안전사고가 났을 때는 혼자 해결하려고 하고 담당자에게는 나중에 보고한다.","choices":["O","X"],"answer":1,"explanation":"비상 상황은 즉시 담당자에게 보고해야 합니다."},{"type":"ox","question":"무인민원발급기나 키오스크 이용을 어려워하는 분에게는 화면 조작을 한 단계씩 설명하며 돕는다.","choices":["O","X"],"answer":0,"explanation":"기본 보조는 차분한 단계별 안내가 좋습니다."},{"type":"ox","question":"맡은 일이 어려우면 중간에 포기하고 다른 일로 바꿔도 된다.","choices":["O","X"],"answer":1,"explanation":"어려우면 도움을 요청하더라도 맡은 일은 끝까지 책임져야 합니다."},{"type":"ox","question":"컴퓨터나 기기의 전원을 끌 때는 작업 중인 자료를 저장한 뒤 정상 절차로 끈다.","choices":["O","X"],"answer":0,"explanation":"기기 고장과 자료 손실을 막기 위한 기본입니다."},{"type":"ox","question":"출근부에 다른 사람이 대신 서명하게 해도 된다.","choices":["O","X"],"answer":1,"explanation":"대리 기록은 부정이며 복무 규율에 어긋납니다."},{"type":"ox","question":"업무 중 미끄러지기 쉬운 곳, 위험한 물건, 고장 난 기기를 보면 바로 담당자에게 알린다.","choices":["O","X"],"answer":0,"explanation":"안전 위험은 발견 즉시 보고합니다."},{"type":"ox","question":"도서관에서 이용자가 조용히 해 달라고 해도 내 업무만 하면 된다.","choices":["O","X"],"answer":1,"explanation":"이용자 불편 사항도 살펴 담당자와 함께 해결합니다."},{"type":"ox","question":"개인정보가 적힌 종이는 정해진 방법으로 파기하고, 책상 위에 방치하지 않는다.","choices":["O","X"],"answer":0,"explanation":"개인정보 문서는 안전하게 파기하고 방치하지 않습니다."},{"type":"ox","question":"업무 일지는 사실과 다르게 시간을 채워 적어도 상관없다.","choices":["O","X"],"answer":1,"explanation":"일지는 사실대로 정확히 적어야 합니다."},{"type":"ox","question":"학교에서 근무할 때 학생의 이름·상담 내용 등은 밖에 말하지 않는다.","choices":["O","X"],"answer":0,"explanation":"학교에서 알게 된 학생 정보는 비밀로 지켜야 합니다."},{"type":"ox","question":"비상 연락처는 평소에 외우지 않아도 되고, 사고가 나면 천천히 찾아도 된다.","choices":["O","X"],"answer":1,"explanation":"비상 연락처와 대피 방법을 미리 알아 두어야 합니다."},{"type":"ox","question":"업무를 마친 뒤에는 주변 정리 정돈과 기기 전원·잠금 상태를 확인한다.","choices":["O","X"],"answer":0,"explanation":"마무리 점검까지가 업무입니다."},{"type":"ox","question":"동료가 맡은 일이 남아 있어도 내 퇴근 시간이 되면 알리지 않고 바로 간다.","choices":["O","X"],"answer":1,"explanation":"인계할 일이 있으면 동료나 담당자에게 알리고 퇴근합니다."},{"type":"ox","question":"개인정보가 담긴 화면은 자리를 비울 때 반드시 잠가 둔다.","choices":["O","X"],"answer":0,"explanation":"화면 잠금은 개인정보 보호의 기본입니다."},{"type":"ox","question":"위험한 상황에서 다치지 않기 위해 혼자 무리해서 처리하고, 주변에 알리지 않는다.","choices":["O","X"],"answer":1,"explanation":"무리하지 말고 즉시 주변에 알리고 안전하게 대처합니다."},{"type":"mc","question":"근무 시작 시간이 오전 9시일 때 알맞은 출근 태도는?","choices":["9시에 집에서 나선다","9시 10분쯤 도착한다","시작 시간 전에 도착해 준비를 마치고 9시에 근무를 시작한다","늦으면 연락 없이 출근한다"],"answer":2,"explanation":"미리 도착해 준비하는 것이 기본입니다."},{"type":"mc","question":"근무 일지를 쓸 때 알맞은 방법은?","choices":["주말에 한꺼번에 적는다","기억나는 대로 대충 적는다","남의 일지를 베낀다","날짜·시간·한 일·특이 사항을 사실대로 적는다"],"answer":3,"explanation":"일지는 사실대로 수시로 기록합니다."},{"type":"mc","question":"근무 중 아파서 쉬어야 할 때 가장 먼저 할 일은?","choices":["담당자에게 연락해 사정을 알리고 양해를 구한다","아무 말 없이 집으로 간다","동료에게만 말하고 간다","다음 날 말한다"],"answer":0,"explanation":"즉시 연락해 양해를 구해야 합니다."},{"type":"mc","question":"수요처 담당자의 업무 지시를 받았을 때 알맞은 행동은?","choices":["알아서 대충 처리한다","지시 내용과 마감 시간을 확인하고, 모르는 점은 바로 질문한다","다른 사람에게 떠넘긴다","지시를 무시한다"],"answer":1,"explanation":"내용과 마감을 확인해 정확히 이행합니다."},{"type":"mc","question":"개인정보 보호를 위한 행동으로 알맞은 것은?","choices":["이용자 정보를 휴대폰으로 찍어 둔다","필요 없는 서류를 그냥 쓰레기통에 버린다","이용자 정보가 담긴 종이는 정해진 방법으로 파기한다","동료와 신상 정보를 이야기한다"],"answer":2,"explanation":"개인정보 문서는 정해진 방법으로 파기합니다."},{"type":"mc","question":"안전사고가 발생했을 때 가장 먼저 할 일은?","choices":["다친 사람의 안전을 확인하고 담당자에게 즉시 보고한다","아무도 모르게 처리한다","사진부터 올린다","일단 자리를 뜬다"],"answer":0,"explanation":"안전 확인 후 즉시 보고가 원칙입니다."},{"type":"mc","question":"무인민원발급기 앞에서 어르신이 어려워하실 때 알맞은 보조 방법은?","choices":["혼자 하시도록 뒤에서 지켜본다","화면을 가리키며 한 단계씩 천천히 설명해 드린다","빨리 누르라고 재촉한다","대신 정보를 입력해 달라고 요구한다"],"answer":1,"explanation":"한 단계씩 차분히 안내하며 돕습니다."},{"type":"mc","question":"PC나 키오스크가 갑자기 멈췄을 때 알맞은 행동은?","choices":["다른 사람 기기를 가져다 쓴다","다시 켜 보자며 전원을 여러 번 내렸다 켰다 한다","그냥 방치한다","무리하게 다시 켜지 말고 담당자에게 알려 확인을 받는다"],"answer":3,"explanation":"기기 이상은 담당자에게 알리고 지시를 받습니다."},{"type":"mc","question":"개인정보가 담긴 문서를 파기하는 방법으로 알맞은 것은?","choices":["집에 가져가 재활용한다","일반 쓰레기 봉투에 그대로 버린다","책상 위에 돌려 놓는다","분쇄하거나 정해진 폐기 절차에 따라 버린다"],"answer":3,"explanation":"정해진 방법으로 안전하게 파기합니다."},{"type":"mc","question":"근무 중 자리를 비워야 할 때 알맞은 행동은?","choices":["동료에게만 말하고 간다","아무에게도 알리지 않고 나간다","담당자에게 미리 말하고 양해를 구한 뒤 비운다","휴대폰만 두고 간다"],"answer":2,"explanation":"자리를 비울 때는 미리 양해를 구합니다."},{"type":"mc","question":"업무 중 다쳤을 때 알맞은 행동은?","choices":["아무에게도 말하지 않는다","참고 계속 업무를 본다","집에 가서 쉰다","일단 안전한 곳으로 이동해 응급 조치를 받고 담당자에게 바로 알린다"],"answer":3,"explanation":"다친 즉시 알리고 적절한 조치를 받습니다."},{"type":"mc","question":"도서관에서 근무할 때 책이 파손되었거나 순서가 틀린 것을 발견하면?","choices":["이용자에게 책임을 묻는다","몰래 버린다","그냥 둔다","담당자에게 알리고 처리 방법을 확인한다"],"answer":3,"explanation":"발견한 문제는 담당자에게 알립니다."},{"type":"mc","question":"복무 규율에 어긋나는 행동은?","choices":["일지를 성실히 쓴다","시간을 지켜 출근한다","근무 시간에 개인 볼일로 자주 자리를 비운다","업무 지시를 확인해 이행한다"],"answer":2,"explanation":"근무 중 잦은 이탈은 복무 규율에 어긋납니다."},{"type":"mc","question":"수요처 직원이 긴급한 일을 부탁할 때 알맞은 태도는?","choices":["대충 하고 넘어간다","무조건 거절한다","내 일만 고집한다","하던 일의 우선순위를 확인하고 담당자와 상의해 처리한다"],"answer":3,"explanation":"우선순위를 확인하고 협의해 처리합니다."},{"type":"mc","question":"개인정보 유출이 의심될 때 알맞은 행동은?","choices":["숨기지 말고 바로 담당자에게 알려 지시를 받는다","혼자 해결하려 한다","아무도 모르면 넘어간다","증거를 지운다"],"answer":0,"explanation":"유출 의심은 즉시 보고해야 피해를 줄입니다."},{"type":"mc","question":"학교 지원 업무에서 학생 안전이 우려될 때 알맞은 행동은?","choices":["상황을 확인하고 담당 교사나 담당자에게 즉시 알린다","혼자 판단해 넘어간다","학생에게만 주의를 준다","아무에게도 말하지 않는다"],"answer":0,"explanation":"안전 문제는 즉시 담당자에게 보고합니다."},{"type":"mc","question":"업무 일지를 제출해야 하는 이유로 알맞은 것은?","choices":["점수를 매기려고","근무 상황과 특이 사항을 기록해 업무 인계와 확인에 쓰기 위해","남을 평가하려고","귀찮음을 줄이려고"],"answer":1,"explanation":"일지는 인계와 근무 확인의 근거가 됩니다."},{"type":"mc","question":"복지시설에서 어르신을 모실 때 안전을 위해 알맞은 행동은?","choices":["뛰어가며 이동한다","어르신이 알아서 피하실 거라 그냥 둔다","걸려 넘어질 수 있는 물건이나 물기를 바로 치운다","위험한 곳을 안내하지 않는다"],"answer":2,"explanation":"작은 위험 요소를 먼저 없앱니다."},{"type":"mc","question":"근무 시간 중 휴대폰 사용으로 알맞은 것은?","choices":["급한 연락 외에는 업무에 지장이 없도록 사용을 자제한다","영상을 크게 틀어 본다","업무 중에도 게임을 한다","통화를 오래 한다"],"answer":0,"explanation":"업무 중 사적 사용은 자제합니다."},{"type":"mc","question":"화재가 발생했을 때 가장 먼저 해야 할 행동은?","choices":["물건을 챙기러 다시 들어간다","비상벨을 울리고 주변에 알리며 안전하게 대피한다","엘리베이터를 타고 내려간다","숨는다"],"answer":1,"explanation":"비상벨을 울리고 안전하게 대피합니다."},{"type":"mc","question":"엘리베이터에 갇혔을 때 알맞은 행동은?","choices":["비상 버튼으로 구조를 요청하고 침착하게 기다린다","문을 억지로 연다","뛰어오르며 문을 두드린다","아무것도 하지 않는다"],"answer":0,"explanation":"비상 버튼으로 구조를 요청하고 기다립니다."},{"type":"mc","question":"기기 사용 후 알맞은 마무리 방법은?","choices":["전원 코드를 바로 뽑는다","그냥 두고 간다","전원을 정상 절차로 끄고, 주변을 정리하고 잠금 상태를 확인한다","다음 사람이 알아서 하게 둔다"],"answer":2,"explanation":"마무리 점검까지가 업무입니다."},{"type":"mc","question":"수요처에서 알게 된 내용 중 다른 사람에게 말하지 말아야 할 것은?","choices":["공개된 안내문","이용자·학생의 개인 정보와 상담 내용","누구나 아는 운영 시간","일반적인 업무 매뉴얼"],"answer":1,"explanation":"개인 정보와 상담 내용은 비밀입니다."},{"type":"mc","question":"맡은 일이 예상보다 어려울 때 알맞은 태도는?","choices":["중간에 포기한다","담당자에게 어려운 점을 말씀드리고 도움을 요청해 끝까지 해낸다","다른 사람에게 몰래 맡긴다","대충 하고 끝낸다"],"answer":1,"explanation":"도움을 요청하더라도 끝까지 책임집니다."},{"type":"mc","question":"대리 출근이나 대리 서명에 대한 설명으로 알맞은 것은?","choices":["아무도 모르면 괜찮다","바쁘면 동료가 대신 서명해도 된다","가족이 대신 출근해도 된다","본인이 아닌 사람이 대신 기록하는 것은 부정으로 허용되지 않는다"],"answer":3,"explanation":"대리 기록은 부정이며 허용되지 않습니다."},{"type":"mc","question":"민원실에서 개인정보가 적힌 서류를 처리한 뒤 알맞은 행동은?","choices":["책상에 올려 둔다","서류를 바로 정리해 잠금 장소에 보관하거나 정해진 방법으로 파기한다","집에 가져간다","복도에 버린다"],"answer":1,"explanation":"처리한 서류는 바로 보관하거나 파기합니다."},{"type":"mc","question":"업무 중 넘어지거나 다칠 위험이 있는 곳을 발견하면?","choices":["아무도 안 다치길 바라며 둔다","주의 표시를 하고 담당자에게 알린다","다른 사람에게만 조심하라고 한다","그냥 지나간다"],"answer":1,"explanation":"위험 요소는 표시하고 보고합니다."},{"type":"mc","question":"업무 지시를 받았을 때 가장 먼저 확인할 것은?","choices":["무엇을, 언제까지, 어떻게 해야 하는지","누가 칭찬해 줄지","다른 사람은 하는지","쉽게 끝낼 수 있는지"],"answer":0,"explanation":"내용·마감·방법을 확인해야 정확히 수행합니다."},{"type":"mc","question":"근무를 마치고 퇴근할 때 알맞은 행동은?","choices":["기계를 켜 둔 채 간다","아무 말 없이 간다","남은 일과 인계 사항을 정리해 담당자나 다음 근무자에게 알리고 퇴근한다","서류를 책상에 펼쳐 둔다"],"answer":2,"explanation":"인계와 정리 후 퇴근합니다."},{"type":"mc","question":"개인정보 보호를 위해 PC에서 지켜야 할 것은?","choices":["자리를 비울 때 화면을 잠그고 비밀번호를 다른 사람에게 알려주지 않는다","비밀번호를 모니터에 붙여 둔다","동료에게 비밀번호를 알려준다","로그인한 채로 자리를 뜬다"],"answer":0,"explanation":"화면 잠금과 비밀번호 관리는 기본입니다."}],"sub":"10점"}]}],"links":{"s11":"11.html","s12":"12.html","s14":"14.html","s15":"15.html","s16":"16.html","index":"index.html"}};</script>
+<script>
+/* 공통 도구: 저장소·오답 노트 규칙·문제 카드·오답 복습 엔진 */
+var NUMS = ['①', '②', '③', '④', '⑤', '⑥'];
+var ZOOMS = [1, 1.15, 1.3];
+var ZOOM_NAMES = ['보통', '크게', '아주 크게'];
+
+var LS = {
+  get: function (k, def) {
+    try { var v = localStorage.getItem(k); if (v == null) return def; var o = JSON.parse(v); return o == null ? def : o; }
+    catch (e) { return def; }
+  },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+function shuffle(n) {
+  var a = []; for (var i = 0; i < n; i++) a.push(i);
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+
+/* ---------- 세트 저장소: 풀이(ans)와 오답 노트(wr) ---------- */
+function SetStore(key) { this.key = key; this.load(); }
+SetStore.prototype.load = function () {
+  this.ans = LS.get('snr27:' + this.key + ':ans', {});
+  this.wr = LS.get('snr27:' + this.key + ':wr', {});
+  if (typeof this.ans !== 'object' || Array.isArray(this.ans)) this.ans = {};
+  if (typeof this.wr !== 'object' || Array.isArray(this.wr)) this.wr = {};
+};
+SetStore.prototype.saveAns = function () { LS.set('snr27:' + this.key + ':ans', this.ans); };
+SetStore.prototype.saveWr = function () { LS.set('snr27:' + this.key + ':wr', this.wr); };
+/* 오답 노트 규칙: 틀리면 n+1·s=0·g=0, 기록이 있고 졸업 전이면 맞힐 때 s+1, s>=2면 졸업 */
+SetStore.prototype.record = function (qid, correct, choice) {
+  var r = this.wr[qid], ev = '';
+  if (!correct) {
+    r = r || { n: 0, s: 0, g: 0, st: 0 };
+    r.n = (r.n || 0) + 1; r.s = 0; r.g = 0; r.p = choice; r.d = today();
+    this.wr[qid] = r; ev = 'wrong';
+  } else if (r && !r.g) {
+    r.s = (r.s || 0) + 1;
+    if (r.s >= 2) { r.g = 1; r.st = 0; ev = 'grad'; } else { ev = 'step'; }
+  }
+  this.saveWr();
+  return ev;
+};
+SetStore.prototype.toggleStar = function (qid) {
+  var r = this.wr[qid] || { n: 0, s: 0, g: 0, st: 0 };
+  r.st = r.st ? 0 : 1;
+  if (r.st && r.g) { r.g = 0; r.s = 0; } /* 졸업한 문제에 ★을 다시 달면 복습할 문제로 돌아온다 */
+  this.wr[qid] = r; this.saveWr();
+  return r.st;
+};
+function isDue(r) { return !!r && !r.g && ((r.n || 0) > 0 || !!r.st); }
+
+/* ---------- 문제 카드 ----------
+   o: { item, disp(보기 순서: 화면칸→원래번호), chosen(원래번호|undefined), ctx('study'|'review'), countHtml, chips, retry, recHtml } */
+function cardHtml(o) {
+  var it = o.item, q = it.q, ox = q.type === 'ox';
+  var disp = o.disp || q.choices.map(function (_, i) { return i; });
+  var answered = o.chosen !== undefined && o.chosen !== null;
+  var rec = it.st.wr[it.qid];
+  var h = '<article class="qcard" data-k="' + esc(it.k) + '">';
+  h += '<div class="qmeta">' + (o.chips || '') + '<span class="chip chip-type">' + (ox ? 'O · X' : '4지선다') + '</span>';
+  if (q.section && o.ctx === 'study') h += '<span class="chip chip-sec">' + esc(q.section) + '</span>';
+  if (rec && rec.n > 0) h += '<span class="chip chip-wrong">지난 오답 ' + rec.n + '회</span>';
+  if (rec && rec.g) h += '<span class="chip chip-grad">졸업</span>';
+  h += '</div>';
+  h += '<div class="qtop"><span class="qcount">' + (o.countHtml || '') + '</span>' +
+    '<button type="button" class="star-btn" data-act="star" data-k="' + esc(it.k) + '" aria-pressed="' + (rec && rec.st ? 'true' : 'false') + '">' +
+    (rec && rec.st ? '★ 헷갈림' : '☆ 헷갈림') + '</button></div>';
+  h += '<p class="qtext">' + esc(q.question) + '</p>';
+  if (q.box) {
+    h += '<div class="passage"><div class="passage-title">' + esc(q.box.title || '자료') + '</div>' +
+      (q.box.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+  }
+  h += '<div class="choices' + (ox ? ' ox' : '') + '">';
+  disp.forEach(function (orig, d) {
+    var cls = 'choice' + (ox ? ' ox-btn' : ''), mark = '';
+    if (answered) {
+      if (orig === q.answer) { cls += ' correct'; mark = '<span class="cmark ok">정답</span>'; }
+      else if (orig === o.chosen) { cls += ' wrong'; mark = '<span class="cmark no">내 답</span>'; }
+    }
+    h += '<button type="button" class="' + cls + '" data-act="choose" data-k="' + esc(it.k) + '" data-d="' + d + '" data-o="' + orig + '"' + (answered ? ' disabled' : '') + '>';
+    if (ox) {
+      var t = q.choices[orig];
+      h += '<span class="ox-art">' + esc(t) + '</span><span class="ox-sub">' + (t === 'O' ? '맞다' : t === 'X' ? '아니다' : '') + '</span>' + mark;
+    } else {
+      h += '<span class="choice-num">' + NUMS[d] + '</span><span class="choice-text">' + esc(q.choices[orig]) + '</span>' + mark;
+    }
+    h += '</button>';
+  });
+  h += '</div>';
+  if (answered) {
+    var ok = o.chosen === q.answer;
+    var ad = disp.indexOf(q.answer);
+    h += '<div class="feedback ' + (ok ? 'ok' : 'no') + '">';
+    h += '<div class="fb-title">' + (ok ? '✔ 정답입니다!' : '✘ 아쉬워요. 다시 확인해요.') + '</div>';
+    h += '<div class="fb-ans">정답: ' + (ox ? esc(q.choices[q.answer]) : NUMS[ad] + ' ' + esc(q.choices[q.answer])) + '</div>';
+    h += '<div class="fb-exp"><span class="fb-label">해설</span>' + esc(q.explanation) + '</div>';
+    if (o.recHtml) h += o.recHtml;
+    if (o.retry) h += '<button type="button" class="retry-btn" data-act="retry" data-k="' + esc(it.k) + '">↺ 이 문제 다시 풀기</button>';
+    h += '</div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+/* ---------- 오답 복습 엔진 ----------
+   cfg: { pool:[item], groups:[{id,label}], groupOf(item), filters:[{id,label,fn(r)}], defFilter, ui(obj), saveUi(),
+          stage(el), navbar(api), chipsFor(item), onChange(), homeTitle, emptyHtml, groupWord } */
+function Reviewer(cfg) {
+  this.c = cfg;
+  this.ses = null;
+  if (!cfg.ui.rf || !this.filter(cfg.ui.rf)) cfg.ui.rf = cfg.defFilter;
+  if (!cfg.ui.rg) cfg.ui.rg = 'all';
+}
+Reviewer.prototype.filter = function (id) {
+  for (var i = 0; i < this.c.filters.length; i++) if (this.c.filters[i].id === id) return this.c.filters[i];
+  return null;
+};
+Reviewer.prototype.rec = function (it) { return it.st.wr[it.qid]; };
+Reviewer.prototype.match = function (fid, it) { var r = this.rec(it); return !!r && this.filter(fid).fn(r); };
+Reviewer.prototype.dueCount = function () {
+  var n = 0, self = this; this.c.pool.forEach(function (it) { if (isDue(self.rec(it))) n++; }); return n;
+};
+Reviewer.prototype.sorted = function (list) {
+  var self = this;
+  return list.slice().sort(function (a, b) {
+    var na = (self.rec(a) || {}).n || 0, nb = (self.rec(b) || {}).n || 0;
+    if (nb !== na) return nb - na;
+    return a.ord - b.ord;
+  });
+};
+Reviewer.prototype.current = function () {
+  var self = this, ui = this.c.ui;
+  var list = this.c.pool.filter(function (it) {
+    return self.match(ui.rf, it) && (ui.rg === 'all' || self.c.groupOf(it) === ui.rg);
+  });
+  return this.sorted(list);
+};
+Reviewer.prototype.weakest = function () {
+  var self = this, best = null;
+  this.c.groups.forEach(function (g) {
+    var done = 0, ok = 0;
+    self.c.pool.forEach(function (it) {
+      if (self.c.groupOf(it) !== g.id) return;
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    if (done >= 5) {
+      var rate = ok / done;
+      if (!best || rate < best.rate) best = { id: g.id, label: g.label, rate: rate, done: done };
+    }
+  });
+  return best;
+};
+Reviewer.prototype.renderHome = function () {
+  var self = this, c = this.c, ui = c.ui;
+  var due = 0, grad = 0, all = 0;
+  c.pool.forEach(function (it) {
+    var r = self.rec(it); if (!r) return;
+    if (isDue(r)) due++;
+    if (r.g) grad++;
+    if ((r.n || 0) > 0) all++;
+  });
+  var h = '<section class="panel" id="rvHome"><h2>' + esc(c.homeTitle) + '</h2>';
+  h += '<div class="rv-sum"><div class="due"><span>복습할 문제</span><b id="rvDue">' + due + '</b></div>' +
+    '<div class="grad"><span>졸업</span><b id="rvGrad">' + grad + '</b></div>' +
+    '<div><span>오답 기록 전체</span><b id="rvAll">' + all + '</b></div></div>';
+  h += '<p class="note">두 번 연속 맞히면 「졸업」해서 복습할 문제에서 빠져요. 오답 기록(틀린 횟수)은 그대로 남아 횟수별로 다시 볼 수 있어요.</p>';
+  h += '<div class="lbl">무엇을 복습할까요?</div><div class="chips" id="rvFilters">';
+  c.filters.forEach(function (f) {
+    var n = c.pool.filter(function (it) { return self.match(f.id, it); }).length;
+    h += '<button type="button" class="fchip" data-act="rf" data-v="' + f.id + '" aria-pressed="' + (ui.rf === f.id) + '">' + esc(f.label) + '<span class="n">' + n + '</span></button>';
+  });
+  h += '</div>';
+  var weak = this.weakest();
+  h += '<div class="lbl">' + esc(c.groupWord) + '</div><div class="chips" id="rvGroups">';
+  var inF = c.pool.filter(function (it) { return self.match(ui.rf, it); });
+  h += '<button type="button" class="fchip" data-act="rg" data-v="all" aria-pressed="' + (ui.rg === 'all') + '">전체<span class="n">' + inF.length + '</span></button>';
+  c.groups.forEach(function (g) {
+    var n = inF.filter(function (it) { return c.groupOf(it) === g.id; }).length;
+    h += '<button type="button" class="fchip" data-act="rg" data-v="' + esc(g.id) + '" aria-pressed="' + (ui.rg === g.id) + '">' + esc(g.label) +
+      '<span class="n">' + n + '</span>' + (weak && weak.id === g.id ? '<span class="weak">먼저 복습</span>' : '') + '</button>';
+  });
+  h += '</div>';
+  if (weak) h += '<div class="weak-note">가장 약한 ' + esc(c.groupWord) + ': <b>' + esc(weak.label) + '</b> (정답률 ' + Math.round(weak.rate * 100) + '%) — 먼저 복습해 보세요.</div>';
+  var list = this.current();
+  h += '<button type="button" class="btn primary big" data-act="rv-start" id="rvStart"' + (list.length ? '' : ' disabled') + '>▶ 복습 시작 (' + list.length + '문제)</button>';
+  h += '</section>';
+  h += '<section class="panel"><h2>복습 목록 <span style="font-size:14px;color:var(--muted)">' + list.length + '문제 · 틀린 횟수 많은 순</span></h2>';
+  if (!list.length) {
+    var anyRec = c.pool.some(function (it) { return !!self.rec(it); });
+    h += '<div class="empty">' + (anyRec
+      ? '이 조건에 맞는 문제가 없어요.<br>위에서 <b>다른 묶음</b>을 골라 보세요.'
+      : c.emptyHtml) + '</div>';
+  } else {
+    h += '<ol class="rv-list" id="rvList">';
+    list.forEach(function (it, i) {
+      var r = self.rec(it) || {};
+      h += '<li><button type="button" class="rv-row' + (r.g ? ' grad' : '') + '" data-act="rv-from" data-i="' + i + '">' +
+        '<span class="rv-n' + ((r.n || 0) ? '' : ' zero') + '">' + ((r.n || 0) ? r.n + '회' : '★') + '</span>' +
+        '<span class="rv-main"><span class="rv-meta"><span>' + esc(c.rowLabel(it)) + '</span>' +
+        (r.g ? '<span class="g">✔ 졸업</span>' : '') + (r.st ? '<span class="s">★ 헷갈림</span>' : '') + '</span>' +
+        '<span class="rv-q">' + esc(it.q.question) + '</span></span></button></li>';
+    });
+    h += '</ol>';
+  }
+  h += '</section>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: c.homePrev, pos: { top: '도구 · 글자 크기', main: '복습 홈 ▾' },
+    next: { label: '▶ 시작', act: 'rv-start', disabled: !list.length, primary: true }
+  });
+};
+Reviewer.prototype.start = function (list, from) {
+  var perm = {};
+  list.forEach(function (it) { perm[it.k] = it.q.type === 'mc' ? shuffle(it.q.choices.length) : null; });
+  this.ses = { items: list, i: from || 0, perm: perm, res: {}, end: false };
+  this.renderSes(true);
+};
+Reviewer.prototype.renderSes = function (scroll) {
+  var s = this.ses, c = this.c;
+  if (s.end) { this.renderEnd(); return; }
+  var it = s.items[s.i], res = s.res[it.k];
+  var r = this.rec(it) || {};
+  var recHtml = '';
+  if (res) {
+    var t;
+    if (res.ev === 'grad') t = '🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)';
+    else if (!res.ok) t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 다음에 두 번 연속 맞히면 졸업';
+    else if (r.g) t = '이미 졸업한 문제예요 · 틀린 횟수 <b>' + (r.n || 0) + '회</b>';
+    else t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 연속 정답 <b>' + (r.s || 0) + '번</b> — 한 번 더 맞히면 졸업';
+    recHtml = '<div class="fb-rec' + (res.ev === 'grad' ? ' grad' : '') + '">' + t + '</div>';
+  }
+  var done = Object.keys(s.res).length;
+  var h = '<div class="rv-pos"><span>복습 ' + (s.i + 1) + ' / ' + s.items.length + '</span>' +
+    '<div class="bar"><i class="ok" style="width:' + (done / s.items.length * 100) + '%"></i></div>' +
+    '<button type="button" class="fchip" data-act="rv-home">복습 홈</button></div>';
+  h += cardHtml({
+    item: it, disp: s.perm[it.k] || null, chosen: res ? res.o : undefined, ctx: 'review',
+    chips: c.chipsFor(it), countHtml: '', recHtml: recHtml
+  });
+  c.stage.innerHTML = h;
+  var last = s.i === s.items.length - 1;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-prev', disabled: s.i === 0 },
+    pos: { top: '오답 복습', main: '복습 ' + (s.i + 1) + '/' + s.items.length + ' ▾' },
+    next: { label: last ? '결과 보기 →' : '다음 →', act: 'rv-next', primary: true }
+  });
+  if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.choose = function (k, o) {
+  var s = this.ses; if (!s) return;
+  var it = s.items[s.i]; if (it.k !== k || s.res[k]) return;
+  var ok = o === it.q.answer;
+  var ev = it.st.record(it.qid, ok, o);
+  s.res[k] = { o: o, ok: ok, ev: ev };
+  if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+  this.renderSes(false);
+  var fb = document.querySelector('.feedback');
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (this.c.onChange) this.c.onChange();
+};
+Reviewer.prototype.go = function (d) {
+  var s = this.ses; if (!s) return;
+  if (d > 0 && s.i === s.items.length - 1) { s.end = true; this.renderSes(true); return; }
+  s.i = Math.max(0, Math.min(s.items.length - 1, s.i + d));
+  this.renderSes(true);
+};
+Reviewer.prototype.jump = function (i) { var s = this.ses; if (!s) return; s.end = false; s.i = i; this.renderSes(true); };
+Reviewer.prototype.renderEnd = function () {
+  var s = this.ses, c = this.c, ok = 0, no = 0, gr = 0, skip = 0;
+  s.items.forEach(function (it) {
+    var r = s.res[it.k]; if (!r) { skip++; return; }
+    if (r.ok) ok++; else no++;
+    if (r.ev === 'grad') gr++;
+  });
+  var h = '<div class="endcard" id="rvEnd"><h2>복습 한 바퀴 끝!</h2>' +
+    '<div class="nums"><div class="ok"><span>맞힘</span><b>' + ok + '</b></div><div class="no"><span>틀림</span><b>' + no + '</b></div><div><span>졸업</span><b>' + gr + '</b></div></div>' +
+    (skip ? '<p class="note">안 푼 문제 ' + skip + '개는 다음 복습에서 다시 나와요.</p>' : '') +
+    '<div class="btn-row"><button type="button" class="btn danger" data-act="rv-again"' + (no ? '' : ' disabled') + '>틀린 것만 한 바퀴 더 (' + no + ')</button>' +
+    '<button type="button" class="btn primary" data-act="rv-home">복습 홈</button></div></div>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-back' },
+    pos: { top: '오답 복습', main: '결과 ▾' },
+    next: { label: '복습 홈', act: 'rv-home', primary: true }
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.again = function () {
+  var s = this.ses; if (!s) return;
+  var wrong = s.items.filter(function (it) { return s.res[it.k] && !s.res[it.k].ok; });
+  if (wrong.length) this.start(wrong, 0);
+};
+Reviewer.prototype.sheetHtml = function () {
+  var s = this.ses; if (!s) return '';
+  var h = '<div class="panel"><h3>복습 문제 번호</h3><div class="numgrid">';
+  s.items.forEach(function (it, i) {
+    var r = s.res[it.k];
+    h += '<button type="button" class="bubble' + (r ? (r.ok ? ' correct' : ' wrong') : '') + (i === s.i && !s.end ? ' current' : '') +
+      '" data-act="rv-jump" data-i="' + i + '">' + (i + 1) + '</button>';
+  });
+  h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>맞힘</span><span><i class="dot wrong"></i>틀림</span></div></div>';
+  h += '<div class="panel"><button type="button" class="btn" style="width:100%" data-act="rv-home">복습 그만하고 복습 홈으로</button></div>';
+  return h;
+};
+/* 이벤트 처리: 처리했으면 true */
+Reviewer.prototype.handle = function (act, el) {
+  var ui = this.c.ui;
+  switch (act) {
+    case 'rf': ui.rf = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rg': ui.rg = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rv-start': var l = this.current(); if (l.length) this.start(l, 0); return true;
+    case 'rv-from': this.start(this.current(), +el.getAttribute('data-i')); return true;
+    case 'rv-prev': this.go(-1); return true;
+    case 'rv-next': this.go(1); return true;
+    case 'rv-back': if (this.ses) { this.ses.end = false; this.renderSes(true); } return true;
+    case 'rv-jump': this.jump(+el.getAttribute('data-i')); return true;
+    case 'rv-again': this.again(); return true;
+    case 'rv-home': this.ses = null; this.renderHome(); window.scrollTo({ top: 0, behavior: 'instant' }); return true;
+  }
+  return false;
+};
+
+/* ---------- 하단 막대 ---------- */
+var Navbar = {
+  set: function (o) {
+    function put(btn, d) {
+      if (!d) { btn.classList.add('ghost'); btn.disabled = true; btn.removeAttribute('data-act'); return; }
+      btn.classList.remove('ghost');
+      btn.textContent = d.label; btn.setAttribute('data-act', d.act);
+      btn.disabled = !!d.disabled;
+      btn.classList.toggle('primary', !!d.primary);
+    }
+    put($('navPrev'), o.prev); put($('navNext'), o.next);
+    $('navPos').innerHTML = '<span>' + esc(o.pos.top) + '</span><strong>' + esc(o.pos.main) + '</strong>';
+  }
+};
+
+/* ---------- 상단 접기 · 글자 크기 · 시트 ---------- */
+function anchorEl() {
+  var cands = document.querySelectorAll('#stage .qcard, #stage .ivcard, #stage .panel, #stage .endcard');
+  for (var i = 0; i < cands.length; i++) { if (cands[i].getBoundingClientRect().bottom > 60) return cands[i]; }
+  return $('stage');
+}
+function applyFold(on, keep) {
+  var a = keep ? anchorEl() : null, before = a ? a.getBoundingClientRect().top : 0;
+  document.body.classList.toggle('folded', !!on);
+  if (a) {
+    var after = a.getBoundingClientRect().top;
+    if (after !== before) window.scrollTo({ top: Math.max(0, window.scrollY + after - before), behavior: 'instant' });
+  }
+}
+function applyZoom(z) { document.documentElement.style.setProperty('--z', String(ZOOMS[z] || 1)); }
+function zoomSegHtml(z) {
+  return '<div class="panel"><h3>글자 크기</h3><div class="seg">' + ZOOM_NAMES.map(function (n, i) {
+    return '<button type="button" class="seg-btn" data-act="zoom" data-v="' + i + '" aria-pressed="' + (z === i) + '">' + n + '</button>';
+  }).join('') + '</div></div>';
+}
+function openSheet(title, html) {
+  $('sheetTitle').textContent = title;
+  $('sheetBody').innerHTML = html;
+  document.body.classList.add('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'false');
+}
+function closeSheet() {
+  document.body.classList.remove('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'true');
+}
+function isSheetOpen() { return document.body.classList.contains('sheet-open'); }
+
+/* 문제집 화면(kind=quiz)과 목차·최종 점검 화면(kind=index) */
+(function () {
+  'use strict';
+  var IS_INDEX = CFG.kind === 'index';
+  var UI = LS.get('snr27:' + CFG.page + ':ui', {});
+  if (typeof UI !== 'object' || Array.isArray(UI)) UI = {};
+  UI.zoom = UI.zoom === 1 || UI.zoom === 2 ? UI.zoom : 0;
+  UI.view = UI.view === 'list' ? 'list' : 'one';
+  UI.pos = UI.pos && typeof UI.pos === 'object' ? UI.pos : {};
+  function saveUi() { LS.set('snr27:' + CFG.page + ':ui', UI); }
+
+  var STORES = {}, POOL = [];
+  CFG.sets.forEach(function (set) {
+    var st = STORES[set.key] = new SetStore(set.key);
+    set.areas.forEach(function (a, ai) {
+      a.questions.forEach(function (q, i) {
+        var qid = a.id + '_' + (i + 1);
+        POOL.push({ k: IS_INDEX ? set.key + ':' + qid : qid, qid: qid, set: set, ai: ai, i: i, area: a, q: q, st: st, ord: POOL.length });
+      });
+    });
+  });
+  var BYK = {}; POOL.forEach(function (it) { BYK[it.k] = it; });
+  var SET = CFG.sets[0], ST = SET ? STORES[SET.key] : null;
+  if (!IS_INDEX) UI.ai = UI.ai >= 0 && UI.ai < SET.areas.length ? UI.ai : 0;
+
+  function areaTag(a) { return a.no + '영역 · ' + a.label; }
+  function rowLabel(it) {
+    return (IS_INDEX ? it.set.no + ' · ' : '') + it.area.no + '영역 ' + it.area.label + ' · ' + (it.i + 1) + '번';
+  }
+  function chipsFor(it) {
+    return (IS_INDEX ? '<span class="chip chip-type">' + esc(it.set.no) + '번 ' + esc(it.set.short || '') + '</span>' : '') +
+      '<span class="chip chip-area">' + esc(areaTag(it.area)) + '</span>';
+  }
+
+  var FILTERS = [
+    { id: 'due', label: '복습할 문제', fn: function (r) { return isDue(r); } },
+    { id: 'star', label: '★ 헷갈림', fn: function (r) { return !!r.st; } },
+    { id: 'n1', label: '오답 1회 이상', fn: function (r) { return (r.n || 0) >= 1; } },
+    { id: 'n2', label: '2회 이상', fn: function (r) { return (r.n || 0) >= 2; } },
+    { id: 'n3', label: '3회 이상', fn: function (r) { return (r.n || 0) >= 3; } }
+  ];
+  if (IS_INDEX) FILTERS.unshift({ id: 'fin', label: '★ 또는 오답 2회 이상', fn: function (r) { return !!r.st || (r.n || 0) >= 2; } });
+
+  var RV = new Reviewer({
+    pool: POOL,
+    groups: IS_INDEX
+      ? CFG.sets.map(function (s) { return { id: s.key, label: s.no + '번 ' + (s.short || '') }; })
+      : SET.areas.map(function (a) { return { id: a.id, label: a.no + '. ' + a.label }; }),
+    groupOf: IS_INDEX ? function (it) { return it.set.key; } : function (it) { return it.area.id; },
+    filters: FILTERS,
+    defFilter: IS_INDEX ? 'fin' : 'due',
+    ui: UI, saveUi: saveUi, stage: $('stage'), navbar: Navbar,
+    chipsFor: chipsFor, rowLabel: rowLabel,
+    onChange: function () { renderTop(); },
+    homeTitle: IS_INDEX ? '🎯 시험 전날 최종 점검' : '🔁 오답 복습',
+    groupWord: IS_INDEX ? '문제집' : '영역',
+    emptyHtml: IS_INDEX
+      ? '아직 오답 기록이 없어요.<br>각 문제집에서 문제를 풀면 <b>틀린 문제</b>와 <b>★ 헷갈림</b> 표시가 여기로 모입니다.'
+      : '아직 틀린 문제가 없어요.<br><b>📘 학습하기</b>에서 문제를 풀면 틀린 문제가 여기에 모입니다.<br>헷갈린 문제는 <b>☆ 헷갈림</b>을 눌러 두세요.',
+    homePrev: IS_INDEX ? { label: '📋 목차', act: 'mode-main' } : { label: '📘 학습', act: 'mode-main' }
+  });
+
+  var MODE = 'main'; /* main = 학습하기(문제집) 또는 목차(index), rv = 오답 복습 또는 최종 점검 */
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'review' || hash === 'final') MODE = 'rv';
+
+  /* ---------- 위쪽: 진행률 · 고정 막대 · 탭 ---------- */
+  function stat(items) {
+    var done = 0, ok = 0;
+    items.forEach(function (it) {
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    return { total: items.length, done: done, ok: ok, no: done - ok };
+  }
+  function renderTop() {
+    var s = stat(POOL);
+    var rate = s.done ? Math.round(s.ok / s.done * 100) + '%' : '—';
+    $('overall').innerHTML = '<div class="overall-top"><span>' + (IS_INDEX ? '전체 문제집 ' : '') + s.total + '문제 중 <b>' + s.done + '</b>문제 풀이 · <span class="c-ok">정답 ' + s.ok +
+      '</span> · <span class="c-no">오답 ' + s.no + '</span></span><span class="overall-rate">정답률 ' + rate + '</span></div>' +
+      '<div class="bar"><i class="ok" style="width:' + (s.ok / Math.max(1, s.total) * 100) + '%"></i><i class="no" style="left:' + (s.ok / Math.max(1, s.total) * 100) +
+      '%;width:' + (s.no / Math.max(1, s.total) * 100) + '%"></i></div>';
+    var due = RV.dueCount();
+    var finN = 0;
+    if (IS_INDEX) POOL.forEach(function (it) { var r = it.st.wr[it.qid]; if (r && (r.st || (r.n || 0) >= 2)) finN++; });
+    $('modeSeg').innerHTML =
+      '<button type="button" class="seg-btn" data-act="mode-main" aria-pressed="' + (MODE === 'main') + '">' + (IS_INDEX ? '📋 목차' : '📘 학습하기') + '</button>' +
+      '<button type="button" class="seg-btn" data-act="mode-rv" aria-pressed="' + (MODE === 'rv') + '" id="rvModeBtn">' +
+      (IS_INDEX ? '🎯 최종 점검 <span class="cnt">(' + finN + ')</span>' : '🔁 오답 복습 <span class="cnt">(' + due + ')</span>') + '</button>';
+    if (!IS_INDEX) {
+      var th = '';
+      SET.areas.forEach(function (a, ai) {
+        var as = stat(POOL.filter(function (it) { return it.ai === ai; }));
+        th += '<button type="button" class="tab' + (ai === UI.ai ? ' active' : '') + '" data-act="area" data-v="' + ai + '">' +
+          '<span class="tab-name"><span class="no">' + a.no + '</span>' + esc(a.label) + (a.sub ? '<span class="sub">' + esc(a.sub) + '</span>' : '') + '</span>' +
+          '<span class="tab-stat">' + as.done + '/' + as.total + ' · ' + (as.done ? Math.round(as.ok / as.done * 100) + '%' : '—') + '</span></button>';
+      });
+      $('tabs').innerHTML = th;
+      $('tabs').hidden = MODE !== 'main';
+    }
+  }
+
+  /* ---------- 학습하기 ---------- */
+  function areaItems(ai) { return POOL.filter(function (it) { return it.ai === ai; }); }
+  function curIdx() { var n = SET.areas[UI.ai].questions.length; var p = UI.pos[UI.ai] | 0; return Math.max(0, Math.min(n - 1, p)); }
+  function introHtml(a) {
+    var h = '<details class="area-intro"><summary>' + esc(a.no + '영역 · ' + a.name) + '<span class="more">안내 보기 ▾</span></summary><div class="ai-body">';
+    if (a.desc) h += '<div>' + esc(a.desc) + '</div>';
+    if (a.tips && a.tips.length) h += '<ul>' + a.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    return h + '</div></details>';
+  }
+  function studyCard(it, inList) {
+    var a = it.st.ans[it.qid];
+    return cardHtml({
+      item: it, chosen: a, ctx: 'study', retry: true,
+      chips: '<span class="chip chip-area">' + esc(areaTag(it.area)) + '</span>',
+      countHtml: inList ? '<b>' + (it.i + 1) + '</b>번' : '문제 <b>' + (it.i + 1) + '</b> / ' + it.area.questions.length
+    });
+  }
+  function renderStudy(scroll) {
+    var a = SET.areas[UI.ai], items = areaItems(UI.ai), idx = curIdx();
+    var h = introHtml(a);
+    if (UI.view === 'list') {
+      h += items.map(function (it) { return studyCard(it, true); }).join('');
+    } else {
+      h += studyCard(items[idx], false);
+    }
+    $('stage').innerHTML = h;
+    var nA = SET.areas.length;
+    if (UI.view === 'list') {
+      Navbar.set({
+        prev: UI.ai > 0 ? { label: '← 이전 영역', act: 'area-prev' } : { label: '← 이전', act: 'noop', disabled: true },
+        pos: { top: areaTag(a), main: '목록 ' + items.length + '문제 ▾' },
+        next: UI.ai < nA - 1 ? { label: '다음 영역 →', act: 'area-next', primary: true } : { label: '오답 복습 →', act: 'mode-rv', primary: true }
+      });
+    } else {
+      var last = idx === items.length - 1;
+      Navbar.set({
+        prev: idx > 0 ? { label: '← 이전', act: 'prev' } : (UI.ai > 0 ? { label: '← 이전 영역', act: 'area-prev' } : { label: '← 이전', act: 'noop', disabled: true }),
+        pos: { top: areaTag(a), main: (idx + 1) + ' / ' + items.length + ' ▾' },
+        next: !last ? { label: '다음 →', act: 'next', primary: true }
+          : (UI.ai < nA - 1 ? { label: '다음 영역 →', act: 'area-next', primary: true } : { label: '오답 복습 →', act: 'mode-rv', primary: true })
+      });
+    }
+    if (scroll) scrollToStage();
+  }
+  function scrollToStage() {
+    var st = $('stage');
+    var top = st.getBoundingClientRect().top + window.scrollY - (document.body.classList.contains('folded') ? 52 : 78);
+    if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  }
+  function rerenderCard(it) {
+    var el = document.querySelector('#stage .qcard[data-k="' + cssq(it.k) + '"]');
+    if (!el) { render(); return; }
+    var inList = UI.view === 'list';
+    var tmp = document.createElement('div'); tmp.innerHTML = studyCard(it, inList);
+    el.parentNode.replaceChild(tmp.firstChild, el);
+  }
+  function cssq(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+  function studySheet() {
+    var a = SET.areas[UI.ai], items = areaItems(UI.ai), idx = curIdx();
+    var h = '<div class="panel"><h3>영역 바꾸기</h3><div class="chips">' + SET.areas.map(function (x, ai) {
+      return '<button type="button" class="fchip" data-act="area" data-v="' + ai + '" aria-pressed="' + (ai === UI.ai) + '">' + x.no + '. ' + esc(x.label) + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="panel"><h3>' + esc(a.no + '영역 문제 번호') + '</h3><div class="numgrid">';
+    items.forEach(function (it, i) {
+      var an = it.st.ans[it.qid], r = it.st.wr[it.qid];
+      var cls = an === undefined || an === null ? '' : (an === it.q.answer ? ' correct' : ' wrong');
+      h += '<button type="button" class="bubble' + cls + (i === idx && UI.view === 'one' ? ' current' : '') + '" data-act="jump" data-i="' + i + '">' + (i + 1) +
+        (r && r.n > 0 ? '<sup>' + r.n + '</sup>' : '') + '</button>';
+    });
+    h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>정답</span><span><i class="dot wrong"></i>오답</span><span><sup style="color:var(--wrong);font-weight:800">2</sup> 틀린 횟수</span></div></div>';
+    h += '<div class="panel"><h3>보기 방식</h3><div class="seg">' +
+      '<button type="button" class="seg-btn" data-act="view" data-v="one" aria-pressed="' + (UI.view === 'one') + '">한 문제씩</button>' +
+      '<button type="button" class="seg-btn" data-act="view" data-v="list" aria-pressed="' + (UI.view === 'list') + '">목록 보기</button></div></div>';
+    h += zoomSegHtml(UI.zoom);
+    h += '<div class="panel stack"><button type="button" class="btn" data-act="clear-area">이 영역 풀이 기록 지우기</button>' +
+      '<p class="note">풀이(고른 답)만 지워요. 오답 기록과 ★ 표시는 그대로 남아요.</p>' +
+      '<button type="button" class="btn danger" data-act="clear-all">오답 기록까지 모두 지우기</button>' +
+      '<p class="note">이 문제집의 풀이·오답 기록·★ 표시를 모두 지워요. 되돌릴 수 없어요.</p></div>';
+    return h;
+  }
+
+  /* ---------- 목차 ---------- */
+  function setStats(sk) {
+    var items = POOL.filter(function (it) { return it.set.key === sk; });
+    var s = stat(items), due = 0, grad = 0;
+    items.forEach(function (it) { var r = it.st.wr[it.qid]; if (isDue(r)) due++; if (r && r.g) grad++; });
+    s.due = due; s.grad = grad; return s;
+  }
+  function href(key, frag) { var f = CFG.links[key]; return f ? encodeURI(f) + (frag || '') : '#'; }
+  function renderToc() {
+    var h = '';
+    CFG.toc.forEach(function (t) {
+      h += '<section class="panel setcard' + (t.ready ? '' : ' soon') + '" data-set="' + esc(t.key) + '"><div class="setcard-head"><div class="seal">' + esc(t.no) + '</div>' +
+        '<div class="titles"><h2>' + esc(t.title) + '</h2><p class="sc-sub">' + esc(t.subtitle || '') + '</p></div></div>';
+      if (!t.ready) {
+        h += '<span class="soon-tag">준비 중 — 곧 열려요</span>';
+      } else if (t.kind === 'iv') {
+        var iv = LS.get('snr27:s16:iv', {}); var items = (iv && iv.items) || {};
+        var prac = 0, re = 0, ok = 0;
+        Object.keys(items).forEach(function (k) { var x = items[k] || {}; if ((x.c || 0) > 0) prac++; if (x.k === 're') re++; if (x.k === 'ok') ok++; });
+        h += '<div class="sc-stats"><span>연습한 질문 <b class="iv-prac">' + prac + '</b> / ' + t.total + '</span><span class="grad">자신 있음 <b>' + ok + '</b></span><span class="due">다시 연습 <b class="iv-re">' + re + '</b></span></div>' +
+          '<div class="btn-row"><a class="btn primary" href="' + href(t.key) + '">질문 연습하기</a><a class="btn" href="' + href(t.key, '#retry') + '">다시 연습 (' + re + ')</a></div>';
+      } else {
+        var s = setStats(t.key);
+        h += '<div class="sc-stats"><span>풀이 <b class="sc-done">' + s.done + '</b> / ' + s.total + '</span><span class="due">복습할 문제 <b class="sc-due">' + s.due + '</b></span><span class="grad">졸업 <b class="sc-grad">' + s.grad + '</b></span></div>' +
+          '<div class="bar"><i class="ok" style="width:' + (s.ok / s.total * 100) + '%"></i><i class="no" style="left:' + (s.ok / s.total * 100) + '%;width:' + (s.no / s.total * 100) + '%"></i></div>' +
+          '<div class="btn-row"><a class="btn primary" href="' + href(t.key) + '">공부하기</a><a class="btn" href="' + href(t.key, '#review') + '">오답 복습 (' + s.due + ')</a></div>';
+      }
+      h += '</section>';
+    });
+    h += '<section class="panel"><h2>📅 3일 공부 계획 <span class="tag-rec">[권장]</span></h2><table class="plan"><tbody>' +
+      CFG.plan.map(function (p) { return '<tr><th>' + esc(p[0]) + '</th><td>' + esc(p[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="note">[권장] 표시는 참고용 계획이에요. 몸 상태에 맞춰 조절하세요.</p></section>';
+    h += '<section class="panel"><h2>🎯 시험 전날 최종 점검</h2><p style="margin:0;font-size:16px;word-break:keep-all">모든 문제집에서 <b>★ 헷갈림</b>을 달았거나 <b>2번 이상 틀린</b> 문제만 모아 한 번에 풀어 봅니다. 여기서 푼 결과도 각 문제집 오답 기록에 그대로 남아요.</p>' +
+      '<button type="button" class="btn primary big" data-act="mode-rv">🎯 최종 점검 열기</button></section>';
+    $('stage').innerHTML = h;
+    Navbar.set({ prev: null, pos: { top: '도구', main: '글자 크기 ▾' }, next: { label: '🎯 최종 점검', act: 'mode-rv', primary: true } });
+  }
+
+  /* ---------- 전체 그리기 ---------- */
+  function render(scroll) {
+    renderTop();
+    if (MODE === 'rv') { if (RV.ses) RV.renderSes(false); else RV.renderHome(); }
+    else if (IS_INDEX) renderToc();
+    else renderStudy(scroll);
+  }
+  function setMode(m) {
+    MODE = m; RV.ses = null;
+    try { history.replaceState(null, '', location.pathname + location.search + (m === 'rv' ? (IS_INDEX ? '#final' : '#review') : '')); } catch (e) {}
+    render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(d) {
+    var n = SET.areas[UI.ai].questions.length, idx = curIdx() + d;
+    if (idx < 0 || idx >= n) return;
+    UI.pos[UI.ai] = idx; saveUi(); renderStudy(true);
+  }
+  function setArea(ai, toEnd) {
+    UI.ai = ai; if (toEnd) UI.pos[ai] = SET.areas[ai].questions.length - 1;
+    else if (UI.pos[ai] == null) UI.pos[ai] = 0;
+    saveUi(); render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function sheetFor() {
+    if (MODE === 'main' && !IS_INDEX) return openSheet(areaTag(SET.areas[UI.ai]) + ' · 이동·도구', studySheet());
+    if (MODE === 'rv' && RV.ses) return openSheet('오답 복습 · 이동·도구', RV.sheetHtml() + zoomSegHtml(UI.zoom));
+    openSheet('도구', zoomSegHtml(UI.zoom) + (IS_INDEX ? '' : '<div class="panel"><a class="btn" style="width:100%" href="' + href('index') + '">목차로 가기</a></div>'));
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var act = el.getAttribute('data-act');
+    var inSheet = !!el.closest('#sheet');
+    if (act === 'sheet') { sheetFor(); return; }
+    if (act === 'sheet-close') { closeSheet(); return; }
+    if (act === 'zoom') { UI.zoom = +el.getAttribute('data-v'); saveUi(); applyZoom(UI.zoom); sheetFor(); return; }
+    if (inSheet && act !== 'clear-area' && act !== 'clear-all') closeSheet();
+    if (act === 'fold') { UI.fold = 1; saveUi(); applyFold(true, true); return; }
+    if (act === 'unfold') { UI.fold = 0; saveUi(); applyFold(false, true); return; }
+    if (act === 'mode-main') { setMode('main'); return; }
+    if (act === 'mode-rv') { setMode('rv'); return; }
+    if (act === 'star') {
+      var it0 = BYK[el.getAttribute('data-k')]; if (!it0) return;
+      var on = it0.st.toggleStar(it0.qid);
+      toast(on ? '★ 헷갈림으로 표시했어요. 오답 복습에 나와요.' : '★ 표시를 뺐어요.');
+      if (MODE === 'rv' && RV.ses) RV.renderSes(false); else rerenderCard(it0);
+      renderTop(); return;
+    }
+    if (MODE === 'rv' && RV.handle(act, el)) return;
+    if (act === 'choose') {
+      var k = el.getAttribute('data-k'), o = +el.getAttribute('data-o');
+      if (MODE === 'rv') { RV.choose(k, o); return; }
+      var it = BYK[k]; if (!it) return;
+      var prev = it.st.ans[it.qid]; if (prev !== undefined && prev !== null) return;
+      it.st.ans[it.qid] = o; it.st.saveAns();
+      var ev = it.st.record(it.qid, o === it.q.answer, o);
+      if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+      rerenderCard(it); renderTop();
+      var fb = document.querySelector('.qcard[data-k="' + cssq(k) + '"] .feedback');
+      if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (act === 'retry') {
+      var itr = BYK[el.getAttribute('data-k')]; if (!itr) return;
+      delete itr.st.ans[itr.qid]; itr.st.saveAns(); rerenderCard(itr); renderTop(); return;
+    }
+    if (act === 'prev') { go(-1); return; }
+    if (act === 'next') { go(1); return; }
+    if (act === 'area') { setArea(+el.getAttribute('data-v')); return; }
+    if (act === 'area-next') { UI.pos[UI.ai + 1] = 0; setArea(UI.ai + 1); return; }
+    if (act === 'area-prev') { setArea(UI.ai - 1, UI.view === 'one'); return; }
+    if (act === 'jump') {
+      var i = +el.getAttribute('data-i');
+      UI.pos[UI.ai] = i; saveUi();
+      if (UI.view === 'list') {
+        var c = document.querySelectorAll('#stage .qcard')[i];
+        if (c) c.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else renderStudy(true);
+      return;
+    }
+    if (act === 'view') { UI.view = el.getAttribute('data-v'); saveUi(); render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (act === 'clear-area') {
+      if (!confirm('이 영역의 풀이 기록(고른 답)을 지울까요?\n오답 기록과 ★ 표시는 그대로 남아요.')) return;
+      areaItems(UI.ai).forEach(function (x) { delete x.st.ans[x.qid]; });
+      ST.saveAns(); closeSheet(); UI.pos[UI.ai] = 0; saveUi(); render(); toast('이 영역 풀이 기록을 지웠어요.'); return;
+    }
+    if (act === 'clear-all') {
+      if (!confirm('이 문제집의 풀이와 오답 기록, ★ 표시를 모두 지울까요?')) return;
+      if (!confirm('정말 모두 지울까요? 틀린 횟수 기록도 사라지고 되돌릴 수 없어요.')) return;
+      ST.ans = {}; ST.wr = {}; ST.saveAns(); ST.saveWr(); UI.pos = {}; saveUi();
+      closeSheet(); render(); toast('모든 기록을 지웠어요.'); return;
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isSheetOpen()) closeSheet(); });
+  function refresh() {
+    Object.keys(STORES).forEach(function (k) { STORES[k].load(); });
+    if (MODE === 'rv' && RV.ses) renderTop(); else render();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', ''), m = (h === 'review' || h === 'final') ? 'rv' : 'main';
+    if (m !== MODE) { MODE = m; RV.ses = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  });
+
+  applyZoom(UI.zoom);
+  applyFold(!!UI.fold, false);
+  render();
+})();
+
+</script>
+</body>
+</html>

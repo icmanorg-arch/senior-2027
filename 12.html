@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" class="t-navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>12 공통역량 예상문제 250선 (심화)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    color-scheme: light dark;
+    --paper: #F2ECDF;
+    --card: #FFFCF4;
+    --card-2: #F8F2E4;
+    --ink: #1B2430;
+    --ink-2: #46505E;
+    --muted: #6C7480;
+    --navy: #1F3864;
+    --navy-fill: #1F3864;
+    --on-navy: #FFF8E8;
+    --navy-soft: #E4E9F2;
+    --gold: #B18333;
+    --gold-2: #8A6220;
+    --gold-soft: #F0E3C4;
+    --line: #D9CFBA;
+    --line-strong: #BEB096;
+    --correct: #1C6A4B;
+    --correct-bg: #E3F0E7;
+    --correct-line: #8DC2A5;
+    --wrong: #A8382B;
+    --wrong-bg: #FAE6E1;
+    --wrong-line: #DCA296;
+    --shadow: 0 1px 2px rgba(27,36,48,.06), 0 10px 24px -14px rgba(27,36,48,.30);
+    --radius: 14px;
+    --z: 1;
+  }
+  html.t-green { --navy: #1D4E4A; --navy-fill: #1D4E4A; --navy-soft: #DFEEEB; }
+  html.t-brick { --navy: #8A3324; --navy-fill: #8A3324; --navy-soft: #F4E2DB; }
+  html.t-purple { --navy: #4B3A78; --navy-fill: #4B3A78; --navy-soft: #E8E3F3; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10151C;
+      --card: #1A222D;
+      --card-2: #151C26;
+      --ink: #EFE9DA;
+      --ink-2: #BEC5CD;
+      --muted: #8E97A4;
+      --navy: #A9C0EC;
+      --navy-fill: #2B4372;
+      --on-navy: #F7F0DF;
+      --navy-soft: #22314A;
+      --gold: #D9B46A;
+      --gold-2: #E7C988;
+      --gold-soft: #372C18;
+      --line: #303B4A;
+      --line-strong: #46546A;
+      --correct: #84DBB0;
+      --correct-bg: #153327;
+      --correct-line: #2F6B52;
+      --wrong: #FFA392;
+      --wrong-bg: #3F201B;
+      --wrong-line: #7E3A30;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 26px -14px rgba(0,0,0,.75);
+    }
+    html.t-green { --navy: #A9D8D2; --navy-fill: #245C58; --navy-soft: #1E3B39; }
+    html.t-brick { --navy: #F2B4A4; --navy-fill: #7E3427; --navy-soft: #3B231E; }
+    html.t-purple { --navy: #CBBCF2; --navy-fill: #4D3F80; --navy-soft: #2A2442; }
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: 17px;
+    line-height: 1.62;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(31, 56, 100, .035) 31px 32px),
+      var(--paper);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  button { font: inherit; color: inherit; }
+  a { color: var(--navy); }
+  button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  [hidden] { display: none !important; }
+  .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- 접었을 때 남는 한 줄 ---------- */
+  .fold-strip {
+    display: none; position: sticky; top: 0; z-index: 50;
+    background: var(--navy-fill); border-bottom: 2px solid var(--gold); box-shadow: var(--shadow);
+  }
+  .fold-strip button {
+    display: block; width: 100%; height: 44px; padding: 0 12px; border: 0; background: transparent;
+    color: var(--on-navy); font-size: 16px; font-weight: 800; text-align: center; cursor: pointer;
+  }
+  body.folded .fold-strip { display: block; }
+  body.folded .masthead, body.folded .overall, body.folded .modebar, body.folded .tabs { display: none !important; }
+  body.folded .stage { margin-top: 10px; }
+
+  /* ---------- 머리말 ---------- */
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 16px 2px 12px; }
+  .seal {
+    flex: none; width: 58px; height: 58px; display: grid; place-items: center;
+    font-family: 'Hahmlet', 'Batang', serif; font-weight: 900; font-size: 27px; line-height: 1;
+    color: var(--gold-2); background: var(--gold-soft);
+    border: 2px solid var(--gold); border-radius: 11px;
+    box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--gold);
+  }
+  .seal.small { font-size: 16px; }
+  .titles { flex: 1; min-width: 0; }
+  .eyebrow { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: var(--gold-2); word-break: keep-all; }
+  h1 {
+    margin: 0; font-family: 'Hahmlet', 'Batang', serif; font-size: clamp(20px, 5.4vw, 28px);
+    font-weight: 800; line-height: 1.25; color: var(--navy); word-break: keep-all;
+  }
+  .toc-link {
+    flex: none; display: grid; place-items: center; min-width: 52px; min-height: 48px; padding: 4px 8px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card);
+    color: var(--navy); font-size: 14px; font-weight: 800; text-decoration: none; line-height: 1.2; text-align: center;
+  }
+
+  .overall { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 11px 14px 12px; }
+  .overall-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; font-size: 14.5px; color: var(--ink-2); }
+  .overall-top b { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .overall-top .c-ok { color: var(--correct); }
+  .overall-top .c-no { color: var(--wrong); }
+  .overall-rate { font-weight: 800; font-size: 15px; color: var(--gold-2); white-space: nowrap; }
+  .bar { position: relative; height: 9px; margin-top: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { position: absolute; top: 0; bottom: 0; display: block; }
+  .bar .ok { left: 0; background: var(--correct); opacity: .88; }
+  .bar .no { background: var(--wrong); opacity: .82; }
+
+  /* ---------- 고정 막대 (학습/복습 전환 + 상단 접기) ---------- */
+  .modebar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: stretch; gap: 8px;
+    margin: 10px -14px 0; padding: 8px 14px;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
+  .modebar .seg { flex: 1 1 auto; min-width: 0; }
+  .seg-btn {
+    min-height: 46px; padding: 4px 6px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--ink-2); font-size: 15.5px; font-weight: 800; cursor: pointer; line-height: 1.25;
+    word-break: keep-all;
+  }
+  .seg-btn[aria-pressed="true"] { background: var(--navy-fill); color: var(--on-navy); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .seg-btn .cnt { font-variant-numeric: tabular-nums; }
+  .fold-btn {
+    flex: none; width: 58px; min-height: 54px; padding: 4px 2px;
+    border: 1.5px solid var(--gold); border-radius: 12px; background: var(--gold-soft); color: var(--gold-2);
+    font-size: 13px; font-weight: 800; line-height: 1.2; text-align: center; cursor: pointer;
+  }
+
+  /* ---------- 영역 탭 (휴대폰 3열) ---------- */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .tab {
+    min-width: 0; min-height: 60px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--ink); cursor: pointer; text-align: left; line-height: 1.22;
+  }
+  .tab-name { display: block; max-width: 100%; font-size: 14px; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+  .tab-name .no { color: var(--gold-2); margin-right: 3px; }
+  .tab-name .sub { display: inline-block; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 11.5px; font-weight: 800; vertical-align: 1px; }
+  .tab-stat { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tab.active { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .tab.active .tab-name .no { color: var(--gold-soft); }
+  .tab.active .tab-stat { color: var(--on-navy); opacity: .82; }
+
+  /* ---------- 본문 ---------- */
+  .stage { margin-top: 12px; min-width: 0; zoom: var(--z); }
+  .area-intro { margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .area-intro summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; font-weight: 800; color: var(--navy); font-size: 15.5px; }
+  .area-intro summary::-webkit-details-marker { display: none; }
+  .area-intro summary .more { margin-left: auto; flex: none; font-size: 13px; color: var(--gold-2); }
+  .area-intro .ai-body { padding: 0 14px 12px; font-size: 15px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .area-intro ul { margin: 8px 0 0; padding-left: 18px; }
+  .area-intro li { margin: 4px 0; }
+  .area-intro li strong { color: var(--ink); }
+
+  .qcard {
+    position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow); padding: 18px 15px 16px; scroll-margin-top: 70px;
+  }
+  .qcard + .qcard { margin-top: 12px; }
+  .qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--navy-fill) 0 68%, var(--gold) 68% 100%); }
+  .qmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+  .chip-area { background: var(--navy-soft); color: var(--navy); border: 1px solid var(--line); }
+  .chip-type { background: var(--gold-soft); color: var(--gold-2); border: 1px solid var(--gold); }
+  .chip-sec { background: var(--card-2); color: var(--ink-2); border: 1px solid var(--line); font-weight: 700; }
+  .chip-wrong { background: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong-line); }
+  .chip-grad { background: var(--correct-bg); color: var(--correct); border: 1px solid var(--correct-line); }
+  .qtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .qcount { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qcount b { color: var(--navy); font-size: 17px; }
+  .star-btn {
+    flex: none; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px;
+    background: var(--card); color: var(--muted); font-size: 14.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .star-btn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-2); }
+  .qtext { margin: 12px 0 0; font-size: 20px; font-weight: 800; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .passage { margin: 12px 0 0; padding: 11px 13px; background: var(--card-2); border: 1px dashed var(--line-strong); border-left: 4px solid var(--gold); border-radius: 10px; font-size: 16.5px; line-height: 1.62; }
+  .passage-title { margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .passage p { margin: 2px 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .choices { display: grid; gap: 10px; margin-top: 14px; }
+  .choices.ox { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice {
+    position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 58px; padding: 10px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    text-align: left; font-size: 17px; line-height: 1.48; cursor: pointer; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .choice:disabled { cursor: default; }
+  .choice-num { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); font-size: 16px; font-weight: 800; }
+  .choice-text { flex: 1; min-width: 0; }
+  .cmark { flex: none; padding: 3px 8px 4px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; color: #FFFDF8; }
+  .cmark.ok { background: var(--correct); }
+  .cmark.no { background: var(--wrong); }
+  .choice.correct { background: var(--correct-bg); border-color: var(--correct-line); box-shadow: inset 0 0 0 1px var(--correct-line); }
+  .choice.correct .choice-num { background: var(--correct); border-color: var(--correct); color: #FFFDF8; }
+  .choice.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .choice.wrong .choice-num { background: var(--wrong); border-color: var(--wrong); color: #FFFDF8; }
+  .choice.ox-btn { flex-direction: column; justify-content: center; gap: 0; min-height: 88px; padding: 10px 8px; text-align: center; }
+  .ox-art { font-family: 'Hahmlet', 'Batang', serif; font-size: 38px; font-weight: 800; line-height: 1.05; color: var(--navy); }
+  .ox-sub { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .choice.ox-btn.correct .ox-art, .choice.ox-btn.correct .ox-sub { color: var(--correct); }
+  .choice.ox-btn.wrong .ox-art, .choice.ox-btn.wrong .ox-sub { color: var(--wrong); }
+  .choice.ox-btn .cmark { position: absolute; top: 6px; right: 6px; }
+  @media (prefers-color-scheme: dark) {
+    .cmark.ok, .choice.correct .choice-num { color: #0E2419; }
+    .cmark.no, .choice.wrong .choice-num { color: #2B0E0A; }
+  }
+
+  .feedback { margin-top: 14px; padding: 12px 13px 13px; border-radius: 12px; border: 1.5px solid; scroll-margin-bottom: 110px; }
+  .feedback.ok { background: var(--correct-bg); border-color: var(--correct-line); }
+  .feedback.no { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .fb-title { font-size: 17.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .feedback.ok .fb-title { color: var(--correct); }
+  .feedback.no .fb-title { color: var(--wrong); }
+  .fb-ans { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(70, 80, 94, .35); font-size: 16px; line-height: 1.66; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-label { display: inline-block; margin-right: 4px; padding: 1px 7px 2px; border-radius: 6px; background: var(--navy-fill); color: var(--on-navy); font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .fb-rec { margin-top: 9px; padding: 8px 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+  .fb-rec b { color: var(--navy); }
+  .fb-rec.grad { border-color: var(--correct-line); color: var(--correct); }
+  .retry-btn { margin-top: 10px; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 15.5px; font-weight: 800; cursor: pointer; }
+
+  .endcard { margin-top: 14px; padding: 18px 16px; text-align: center; background: var(--card); border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--ink-2); font-size: 16px; }
+  .endcard h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; color: var(--navy); font-size: 21px; }
+  .endcard .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .endcard .nums div { padding: 8px 4px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); }
+  .endcard .nums b { display: block; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .endcard .nums .ok b { color: var(--correct); }
+  .endcard .nums .no b { color: var(--wrong); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 8px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.3; word-break: keep-all;
+  }
+  .btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .btn.danger { color: var(--wrong); border-color: var(--wrong-line); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.big { width: 100%; min-height: 62px; font-size: 19px; margin-top: 12px; }
+
+  /* ---------- 오답 복습 홈 ---------- */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+  .panel + .panel { margin-top: 12px; }
+  .panel h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; font-size: 19px; color: var(--navy); word-break: keep-all; }
+  .rv-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .rv-sum div { padding: 8px 4px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line); text-align: center; line-height: 1.25; }
+  .rv-sum span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+  .rv-sum b { display: block; margin-top: 2px; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rv-sum .due b { color: var(--wrong); }
+  .rv-sum .grad b { color: var(--correct); }
+  .lbl { margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; color: var(--gold-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .fchip {
+    min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card);
+    color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer; line-height: 1.25; word-break: keep-all; max-width: 100%;
+  }
+  .fchip .n { margin-left: 3px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fchip[aria-pressed="true"] { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .fchip[aria-pressed="true"] .n { color: var(--on-navy); opacity: .85; }
+  .fchip .weak { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--wrong); color: #FFF7F5; font-size: 11.5px; vertical-align: 1px; }
+  .weak-note { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: var(--wrong-bg); border: 1px solid var(--wrong-line); font-size: 15px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .rv-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .rv-row {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 60px; padding: 10px 11px;
+    border: 1px solid var(--line); border-left: 4px solid var(--wrong-line); border-radius: 12px; background: var(--card);
+    text-align: left; cursor: pointer; color: var(--ink);
+  }
+  .rv-row.grad { border-left-color: var(--correct-line); }
+  .rv-n { flex: none; min-width: 46px; padding: 4px 6px; border-radius: 9px; background: var(--wrong-bg); color: var(--wrong); font-size: 15px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+  .rv-n.zero { background: var(--gold-soft); color: var(--gold-2); }
+  .rv-main { flex: 1; min-width: 0; }
+  .rv-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .rv-meta .g { color: var(--correct); }
+  .rv-meta .s { color: var(--gold-2); }
+  .rv-q { margin-top: 2px; font-size: 15.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { padding: 22px 14px; text-align: center; color: var(--ink-2); font-size: 16px; line-height: 1.7; word-break: keep-all; }
+  .empty b { color: var(--navy); }
+  .rv-pos { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14.5px; font-weight: 800; color: var(--ink-2); }
+  .rv-pos .bar { flex: 1; margin: 0; }
+
+  /* ---------- 하단 이동 막대 ---------- */
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 10px calc(9px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 72%, transparent); pointer-events: none; }
+  .navbar-inner {
+    pointer-events: auto; max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch; gap: 7px; padding: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .nav-btn { min-width: 0; min-height: 54px; padding: 6px 6px; border: 1.5px solid var(--line-strong); border-radius: 11px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer; line-height: 1.2; word-break: keep-all; }
+  .nav-btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+  .nav-btn.ghost { visibility: hidden; }
+  .nav-pos { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.22; min-height: 54px; padding: 2px 6px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--card-2); cursor: pointer; }
+  .nav-pos span { max-width: 100%; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-pos strong { font-size: 16.5px; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- 아래에서 올라오는 시트 ---------- */
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(8, 12, 18, .5); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  body.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
+  body.sheet-open { overflow: hidden; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-width: 760px; margin: 0 auto; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 14px calc(18px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--gold); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 44px -22px rgba(10, 15, 22, .55); transform: translateY(105%); visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  body.sheet-open .sheet { transform: translateY(0); visibility: visible; transition: transform .22s ease, visibility 0s; }
+  .sheet-head { position: sticky; top: -6px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 6px; background: var(--paper); }
+  .sheet-head strong { font-family: 'Hahmlet', 'Batang', serif; font-size: 18px; color: var(--navy); min-width: 0; word-break: keep-all; }
+  .sheet-close { flex: none; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .sheet .panel { padding: 12px; box-shadow: none; }
+  .sheet .panel + .panel { margin-top: 10px; }
+  .sheet h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
+  .numgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; justify-items: center; }
+  .bubble { position: relative; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--card); color: var(--ink-2); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .bubble.correct { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .bubble.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .bubble.current { box-shadow: 0 0 0 3px var(--gold); border-color: var(--gold-2); }
+  .bubble sup { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 99px; background: var(--wrong); color: #FFF7F5; font-size: 11px; line-height: 19px; font-weight: 800; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--card); }
+  .dot.correct { background: var(--correct-bg); border-color: var(--correct-line); }
+  .dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .stack { display: grid; gap: 8px; }
+  .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 90; width: max-content; max-width: calc(100% - 32px);
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 16px; border-radius: 12px;
+    background: var(--ink); color: var(--paper); font-size: 15.5px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 목차 ---------- */
+  .setcard { position: relative; overflow: hidden; }
+  .setcard-head { display: flex; align-items: center; gap: 11px; }
+  .setcard .seal { width: 50px; height: 50px; font-size: 22px; }
+  .setcard h2 { margin: 0; font-size: 18px; }
+  .setcard .sc-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); word-break: keep-all; }
+  .sc-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .sc-stats b { color: var(--navy); }
+  .sc-stats .due b { color: var(--wrong); }
+  .sc-stats .grad b { color: var(--correct); }
+  .setcard.soon { opacity: .7; }
+  .soon-tag { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 9px; background: var(--card-2); border: 1px dashed var(--line-strong); color: var(--muted); font-weight: 800; font-size: 14.5px; }
+  .plan { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .plan th, .plan td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
+  .plan th { width: 74px; color: var(--navy); white-space: nowrap; }
+  .tag-rec { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 12.5px; font-weight: 800; }
+
+  /* ---------- 면접 ---------- */
+  .ivcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 15px; scroll-margin-top: 70px; }
+  .ivcard + .ivcard { margin-top: 12px; }
+  .ivcard.ok { border-left: 5px solid var(--correct-line); }
+  .ivcard.re { border-left: 5px solid var(--wrong-line); }
+  .iv-q { margin: 8px 0 0; font-size: 20.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .timer { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--navy-soft); text-align: center; }
+  .timer b { display: block; font-size: 40px; line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .timer span { font-size: 14px; color: var(--ink-2); font-weight: 700; }
+  .iv-ans { margin-top: 12px; padding-top: 4px; border-top: 1px dashed var(--line-strong); }
+  .iv-ans h4 { margin: 12px 0 4px; font-size: 14px; color: var(--gold-2); letter-spacing: .02em; }
+  .iv-ans p, .iv-ans li { margin: 0; font-size: 16.5px; line-height: 1.66; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-ans ol, .iv-ans ul { margin: 0; padding-left: 22px; }
+  .iv-ans li + li { margin-top: 4px; }
+  .iv-sample { padding: 10px 12px; border-radius: 10px; background: var(--card-2); border-left: 4px solid var(--navy-fill); }
+  .iv-avoid li { color: var(--wrong); }
+  .iv-point { padding: 9px 11px; border-radius: 10px; background: var(--correct-bg); border: 1px solid var(--correct-line); }
+  .memo { display: block; width: 100%; min-height: 96px; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+  .iv-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .mark-btn[aria-pressed="true"].okm { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .mark-btn[aria-pressed="true"].rem { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .iv-count { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+  .guide-list { margin: 0; padding-left: 20px; }
+  .guide-list li { margin: 6px 0; font-size: 16.5px; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="fold-strip"><button type="button" data-act="unfold">▼ 상단 펼치기</button></div>
+<div class="app">
+<header class="masthead"><div class="seal">12</div><div class="titles"><p class="eyebrow">심화 · 5개 영역 250문항 (O·X와 4지선다)</p><h1>공통역량 예상문제 250선 (심화)</h1></div><a class="toc-link" href="index.html">목차</a></header>
+<section class="overall" id="overall"></section>
+<div class="modebar"><div class="seg" id="modeSeg"></div><button type="button" class="fold-btn" data-act="fold">▲ 상단<br>접기</button></div>
+<nav class="tabs" id="tabs"></nav>
+<main class="stage" id="stage"></main>
+</div>
+<nav class="navbar"><div class="navbar-inner"><button type="button" id="navPrev" class="nav-btn"></button><button type="button" id="navPos" class="nav-pos" data-act="sheet"></button><button type="button" id="navNext" class="nav-btn"></button></div></nav>
+<div class="sheet-backdrop" data-act="sheet-close"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"><div class="sheet-head"><strong id="sheetTitle"></strong><button type="button" class="sheet-close" data-act="sheet-close">닫기 ✕</button></div><div id="sheetBody"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>var CFG = {"page":"s12","kind":"quiz","sets":[{"key":"s12","no":"12","short":"공통 심화","theme":"navy","title":"공통역량 예상문제 250선 (심화)","subtitle":"심화 · 5개 영역 250문항 (O·X와 4지선다)","areas":[{"id":"safety","no":"1","label":"안전·응급","name":"안전관리 · 응급처치","desc":"근무지 안전수칙, 화재·지진·계절별(한파·폭염·빙판길) 안전, 심폐소생술(CPR)·AED·하임리히법, 낙상·출혈 대처, 보행·작업 안전","questions":[{"type":"ox","question":"근무 중 사고가 나거나 다칠 뻔한 일이 생기면 혼자 해결하려 하지 말고, 즉시 수요처 담당자와 시니어클럽에 알린다.","choices":["O","X"],"answer":0,"explanation":"근무 중 사고는 즉시 보고해야 치료와 보험(산재 등) 처리를 제대로 받을 수 있습니다."},{"type":"ox","question":"건물에 불이 났을 때는 엘리베이터를 타고 빠르게 내려가는 것이 가장 안전하다.","choices":["O","X"],"answer":1,"explanation":"화재 시 엘리베이터는 멈추거나 갇힐 수 있어 절대 타지 말고 계단(비상구)으로 대피합니다."},{"type":"mc","question":"공공기관 안내 근무 중 화재 경보가 울리고 연기가 보인다. 가장 알맞은 행동은?","choices":["하던 일을 끝까지 마친 뒤 천천히 밖으로 나간다.","승강기를 타고 빠르게 내려간다.","창문을 모두 닫고 화장실에 숨어 기다린다.","큰 소리로 주변에 알리고 119에 신고한 뒤 계단(비상구)으로 대피한다."],"answer":3,"explanation":"화재 시에는 주변에 알리고 119 신고 후 엘리베이터 대신 계단으로 대피합니다."},{"type":"mc","question":"소화기를 사용하는 올바른 순서는?","choices":["안전핀을 뽑고 → 호스를 잡고 → 손잡이를 누른다.","손잡이를 누른 뒤 → 안전핀을 뽑고 → 호스를 잡는다.","호스를 잡고 → 손잡이를 누른 뒤 → 안전핀을 뽑는다.","안전핀을 뽑고 → 손잡이를 누른 뒤 → 호스를 잡는다."],"answer":0,"explanation":"소화기는 안전핀을 뽑고, 호스를 불 쪽으로 잡고, 손잡이를 눌러 빗자루로 쓸듯 분사합니다."},{"type":"ox","question":"소화기는 안전핀을 뽑고 손잡이를 누르면 약제가 나온다.","choices":["O","X"],"answer":0,"explanation":"안전핀을 뽑은 뒤 호스를 불 쪽으로 향하게 하고 손잡이를 눌러 분사합니다."},{"type":"mc","question":"실내에 있을 때 지진이 느껴진다. 가장 알맞은 행동은?","choices":["창문으로 뛰어내린다.","엘리베이터를 타고 1층으로 내려간다.","튼튼한 탁자 아래로 들어가 머리를 보호하고 흔들림이 멈출 때까지 기다린다.","가스레인지 불을 확인하러 부엌으로 달려간다."],"answer":2,"explanation":"흔들리는 동안은 튼튼한 탁자 아래에서 머리를 보호하고, 흔들림이 멈춘 뒤 계단으로 대피합니다."},{"type":"ox","question":"지진이 멈춘 뒤에는 엘리베이터를 이용해 신속히 건물 밖으로 나간다.","choices":["O","X"],"answer":1,"explanation":"지진 후에도 엘리베이터는 고장·정전 위험이 있어 계단으로 대피합니다."},{"type":"mc","question":"지진이 멈춰 건물 밖으로 대피할 때 가장 알맞은 장소는?","choices":["건물 벽과 유리창에 가까운 곳","건물 안 화장실","전봇대와 간판 아래","운동장처럼 주변에 건물이 없는 넓은 공간"],"answer":3,"explanation":"지진 대피는 건물·유리창·간판·전봇대에서 떨어진 넓은 공간으로 갑니다."},{"type":"mc","question":"한파 특보가 내렸을 때의 행동으로 알맞은 것은?","choices":["얇은 옷 한 겹만 입고 활동량을 늘인다.","장갑·모자·목도리를 챙기고 옷을 여러 겹 겹쳐 입는다.","추울수록 찬물로 세수한다.","야외 활동을 최대한 오래 한다."],"answer":1,"explanation":"한파 때는 옷을 여러 겹 겹쳐 입고 장갑·모자로 체온을 지키며 야외 활동을 줄입니다."},{"type":"ox","question":"한파 때는 몸을 따뜻하게 해 주므로 술을 한 잔 마시는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"술을 마시면 혈관이 일시에 확장돼 체온이 오히려 떨어지므로 한파에는 마시지 않습니다."},{"type":"mc","question":"폭염 때 야외 활동을 가장 피해야 할 시간대는?","choices":["오후 2시~5시","오전 9시~11시","오전 7시~9시","오후 7시~9시"],"answer":0,"explanation":"폭염 때는 기온이 가장 높은 오후 2시~5시경 야외 활동을 피하고 그늘에서 쉬어야 합니다."},{"type":"ox","question":"폭염 속에서 어지럽고 메스꺼우면 시원한 곳에서 쉬며 수분을 섭취하고, 증상이 심하면 119에 연락한다.","choices":["O","X"],"answer":0,"explanation":"온열질환 초기 증상이면 시원한 곳에서 수분을 보충하고, 증상이 심하면 즉시 119에 신고합니다."},{"type":"mc","question":"겨울철 출입구 빙판길 사고를 예방하는 방법으로 알맞은 것은?","choices":["미끄럼 방지 매트를 깔고 물기와 얼음을 수시로 제거한다.","물기가 있어도 마르기 전까지 그대로 둔다.","출입구 조명을 모두 끄고 어둡게 한다.","미끄럼 주의 안내는 사고가 난 뒤에 붙인다."],"answer":0,"explanation":"출입구·계단의 물기와 얼음을 수시로 제거하고 미끄럼 방지 매트·안내 표지를 설치합니다."},{"type":"mc","question":"성인 심폐소생술에서 가슴압박 속도로 알맞은 것은?","choices":["분당 30~40회","분당 100~120회","분당 60~80회","분당 150~200회"],"answer":1,"explanation":"가슴압박은 분당 100~120회 속도로, 힘차고 빠르게 시행합니다."},{"type":"mc","question":"성인 심폐소생술에서 가슴압박 깊이로 알맞은 것은?","choices":["약 5~6cm","약 3~4cm","약 8~10cm","약 1~2cm"],"answer":0,"explanation":"성인 가슴압박 깊이는 약 5~6cm로, 가슴이 충분히 내려가도록 압박합니다."},{"type":"ox","question":"성인 심폐소생술에서 가슴압박과 인공호흡의 비율은 30:2이다.","choices":["O","X"],"answer":0,"explanation":"가슴압박 30회 뒤 인공호흡 2회를 반복하는 것이 기본입니다."},{"type":"mc","question":"길에서 쓰러진 사람을 발견했을 때의 올바른 순서는?","choices":["물을 마시게 하고 눕힌 뒤 지켜본다.","가슴압박을 10분 한 뒤 → 119 신고","의식과 호흡을 확인 → 119 신고와 AED 요청 → 가슴압박 시작","AED를 찾아올 때까지 아무것도 하지 않는다."],"answer":2,"explanation":"의식·호흡을 확인하고 119 신고와 AED를 요청한 뒤 바로 가슴압박을 시작합니다."},{"type":"ox","question":"의식이 없지만 정상적으로 숨을 쉬는 사람은 가슴압박을 바로 시작해야 한다.","choices":["O","X"],"answer":1,"explanation":"정상 호흡이 있으면 가슴압박 대신 회복 자세를 취하게 하고 119를 기다리며 지켜봅니다."},{"type":"mc","question":"AED(자동심장충격기)를 사용할 때 알맞은 행동은?","choices":["분석하는 동안에도 가슴압박을 계속한다.","패드를 붙일 때도 가슴압박을 멈추지 않는다.","심장충격 후에는 가슴압박을 하지 않고 기다린다.","음성 안내에 따라 패드를 붙이고, 분석하는 동안에는 압박을 멈추며, 충격 후에는 바로 가슴압박을 다시 시작한다."],"answer":3,"explanation":"AED가 분석하는 동안에는 압박을 멈추고, 충격 후에는 즉시 가슴압박을 다시 시작합니다."},{"type":"ox","question":"AED는 전원을 켜면 음성 안내에 따라 사용할 수 있다.","choices":["O","X"],"answer":0,"explanation":"AED는 전원을 켜면 사용법을 음성으로 안내하므로 안내에 따라 차분히 사용하면 됩니다."},{"type":"mc","question":"성인이 음식을 먹다가 기도가 막혀 말을 못 하고 양손으로 목을 잡는다. 올바른 응급처치는?","choices":["물을 억지로 마시게 한다.","등 두드리기 5회, 복부 밀치기 5회를 번갈아 한다.","엎드리게 해 등을 계속 누른다.","손가락을 입에 넣어 혀를 누른다."],"answer":1,"explanation":"성인 기도폐쇄는 등 두드리기 5회와 복부 밀치기(하임리히법) 5회를 번갈아 시행합니다."},{"type":"ox","question":"기침을 하고 말을 할 수 있는 사람에게는 바로 하임리히법을 시행한다.","choices":["O","X"],"answer":1,"explanation":"기침과 말이 가능하면 기도를 막지 않은 것이므로 기침하도록 격려하고 지켜봅니다."},{"type":"mc","question":"하임리히법(복부 밀치기)의 손 위치로 알맞은 것은?","choices":["갈비뼈 아래 옆구리","어깨뼈 사이를 아래로 누른다.","배꼽 위 명치 아래에 주먹을 대고 위로 밀어올린다.","목 앞쪽을 위로 누른다."],"answer":2,"explanation":"배꼽과 명치 사이에 주먹을 대고 다른 손으로 감싸 위쪽으로 강하게 밀어올립니다."},{"type":"ox","question":"임산부나 배가 많이 나온 사람의 기도폐쇄에는 복부 밀치기 대신 가슴 밀치기를 한다.","choices":["O","X"],"answer":0,"explanation":"임산부·비만인 사람 등은 복부 대신 가슴 중앙을 밀어올리는 가슴 밀치기를 합니다."},{"type":"mc","question":"1세 미만 영아가 기도가 막혀 숨을 못 쉴 때의 응급처치는?","choices":["복부 밀치기를 성인보다 세게 한다.","영아를 거꾸로 들고 흔든다.","등 두드리기 5회와 가슴 두드리기 5회를 번갈아 한다.","물을 먹여 내려보내게 한다."],"answer":2,"explanation":"영아는 복부 밀치기를 하지 않고 등 두드리기 5회와 가슴 두드리기 5회를 번갈아 시행합니다."},{"type":"mc","question":"출혈이 있을 때 가장 먼저 할 응급처치는?","choices":["상처에 물을 붓고 바람에 말린다.","운동을 해서 피를 빠르게 돌린다.","출혈 부위를 심장보다 아래로 내린다.","깨끗한 천으로 상처를 직접 압박한다."],"answer":3,"explanation":"출혈은 깨끗한 천으로 상처를 직접 누르는 것이 가장기본적인 지혈법입니다."},{"type":"ox","question":"출혈이 심할 때는 출혈 부위를 심장보다 낮게 두고 주물러서 지혈한다.","choices":["O","X"],"answer":1,"explanation":"심한 출혈은 깨끗한 천으로 직접 압박하고 부위를 심장보다 높게 올린 뒤 119에 신고합니다."},{"type":"mc","question":"코피가 날 때의 올바른 처치는?","choices":["고개를 뒤로 젖히고 10분간 기다린다.","목덜미를 차갑게 해서 뒤로 젖힌 채 코를 푼다.","코 안에 휴지를 꽉 채우고 코를 문지른다.","고개를 약간 숙이고 콧날 부분을 10분 정도 눌러 지혈한다."],"answer":3,"explanation":"코피는 고개를 약간 숙이고 콧날의 부드러운 부분을 10분 정도 눌러 지혈합니다."},{"type":"ox","question":"코피가 날 때 고개를 뒤로 젖히고 목덜미를 두드리는 것이 바른 처치이다.","choices":["O","X"],"answer":1,"explanation":"고개를 뒤로 젖히면 피가 목으로 넘어갈 수 있어, 고개를 숙이고 콧날을 눌러야 합니다."},{"type":"mc","question":"어르신이 넘어지셨을 때 가장 알맞은 행동은?","choices":["팔을 잡아당겨 일으킨 뒤 걷게 한다.","통증이 있어도 집까지 걸어가 보게 한다.","움직임을 최소화하고 상태를 확인하며, 심하면 119에 연락한다.","다친 곳을 세게 주물러 푼다."],"answer":2,"explanation":"뼈가 다쳤을 수 있으므로 함부로 일으키지 말고 상태를 살펴 119에 연락합니다."},{"type":"ox","question":"길에서 넘어진 어르신을 발견하면 뼈가 다쳤을 수 있으므로 함부로 일으키지 말고 상태를 확인한다.","choices":["O","X"],"answer":0,"explanation":"특히 머리·엉덩이·다리 통증이나 변형이 있으면 움직이지 말고 119를 부릅니다."},{"type":"mc","question":"화상을 입었을 때의 올바른 응급처치는?","choices":["흐르는 시원한 물에 15~20분 정도 식힌다.","얼음을 직접 대고 30분간 누른다.","된장을 발라 두었다가 병원에 간다.","물집을 터뜨려 물을 뺀다."],"answer":0,"explanation":"화상은 흐르는 시원한 물로 15~20분 식히고, 얼음이나 민간요법은 쓰지 않습니다."},{"type":"ox","question":"화상 부위에 된장이나 간장을 바르면 상처가 빨리 낫는다.","choices":["O","X"],"answer":1,"explanation":"된장·간장·버터 등은 감염 위험을 높이므로 바르지 말고 흐르는 물에 식힙니다."},{"type":"mc","question":"누전된 전선에 사람이 닿아 감전됐을 때 가장 먼저 할 일은?","choices":["물 묻은 손으로 즉시 환자를 끌어낸다.","전원 스위치를 내리거나 전원에서 분리한 뒤 구조한다.","전기가 빠지도록 환자를 흔든다.","스위치를 켜서 주변을 밝게 만든다."],"answer":1,"explanation":"감전된 사람을 만지기 전에 반드시 전원을 차단해야 구조자까지 감전되지 않습니다."},{"type":"ox","question":"가스가 새는 냄새가 나면 창문을 열어 환기하고, 전기 스위치나 불을 켜지 않는다.","choices":["O","X"],"answer":0,"explanation":"가스 누출 시 스위치·불꽃은 폭발 위험이 있어 환기 후 밖에서 119에 신고합니다."},{"type":"mc","question":"집이나 근무지에서 가스가 새는 냄새가 날 때 알맞은 행동은?","choices":["선풍기를 켜서 냄새를 날린다.","라이터로 가스 밸브를 확인한다.","전등을 켜서 밝은 곳에서 전화한다.","창문을 열어 환기하고 밸브를 잠근 뒤, 전기 스위치나 불을 켜지 말고 밖에서 119에 신고한다."],"answer":3,"explanation":"가스 누출 시에는 환기·밸브 잠금 후 전기 스위치를 만지지 말고 밖에서 119에 신고합니다."},{"type":"mc","question":"옆 사람이 갑자기 경련을 일으키며 쓰러졌다. 알맞은 행동은?","choices":["찬물을 얼굴에 끼얹는다.","숟가락을 입에 물려 혀를 누른다.","팔다리를 꽉 잡아 움직이지 못하게 한다.","주변의 단단한 물건을 치우고 머리를 보호하며, 억지로 입에 물건을 넣지 않는다."],"answer":3,"explanation":"경련 중에는 주변 위험물을 치우고 머리를 보호하며, 입에 물건을 넣지 말고 119를 부릅니다."},{"type":"ox","question":"경련하는 사람의 입에 숟가락이나 손가락을 넣어 혀가 말리지 않게 해야 한다.","choices":["O","X"],"answer":1,"explanation":"입에 물건을 넣으면 이가 부러지거나 기도가 막힐 수 있어 넣지 않습니다."},{"type":"mc","question":"길에 쓰러져 움직이지 않는 사람을 발견했을 때 의식을 확인하는 방법은?","choices":["손목 맥박만 확인한다.","어깨를 가볍게 두드리고 큰 소리로 불러 반응과 호흡을 확인한다.","일단 따뜻한 물을 마시게 한다.","혼자 옮겨 집까지 데려다준다."],"answer":1,"explanation":"어깨를 두드리고 큰 소리로 불러 반응을 확인한 뒤 호흡을 살피고 119에 신고합니다."},{"type":"mc","question":"무거운 상자를 들어올릴 때 허리를 다치지 않는 자세는?","choices":["허리를 굽혀 팔 힘으로만 들어올린다.","무릎과 엉덩이를 굽혀 몸 가까이 잡고, 허리를 곧게 편 채 다리 힘으로 들어올린다.","물건을 몸에서 멀리 떨어뜨리고 든다.","허리를 비틀면서 한쪽 팔로만 든다."],"answer":1,"explanation":"무거운 물건은 몸 가까이 잡고 무릎을 굽혀 다리 힘으로 들어올려야 허리 부상을 막습니다."},{"type":"ox","question":"무거운 상자는 허리를 굽혀 한 번에 힘껏 들어올리는 것이 가장 안전하다.","choices":["O","X"],"answer":1,"explanation":"허리를 굽힌 채 들어올리면 허리 부상 위험이 커서 무릎을 굽히고 다리 힘으로 들어올립니다."},{"type":"mc","question":"계단을 오르내릴 때의 안전 수칙으로 알맞은 것은?","choices":["손잡이를 잡고 한 계단씩 천천히 이동한다.","두 계단씩 뛰어 내려간다.","휴대폰 화면을 보며 내려간다.","젖은 바닥은 빠르게 지나간다."],"answer":0,"explanation":"계단에서는 손잡이를 잡고 한 계단씩 천천히, 휴대폰은 보지 않고 이동합니다."},{"type":"ox","question":"근무지에 미끄럼 방지 스티커나 안전 표지가 있는지 살피고, 위험한 곳은 담당자에게 알린다.","choices":["O","X"],"answer":0,"explanation":"평소 위험 요소를 살피고 발견 즉시 담당자에게 알려 사고를 미리 막습니다."},{"type":"mc","question":"여름철 야외 근무 시 건강을 지키는 방법으로 알맞은 것은?","choices":["모자·양산을 쓰고 물을 자주 마시며 그늘에서 자주 쉰다.","햇볕이 가장 강한 시간에 일을 몰아서 한다.","갈증이 날 때까지 물을 참는다.","땀을 많이 흘려도 물은 마시지 않는다."],"answer":0,"explanation":"여름 야외 근무는 모자·양산으로 햇볕을 가리고 물을 자주 마시며 그늘에서 쉬어야 합니다."},{"type":"ox","question":"더운 날에는 갈증을 느끼지 않아도 물을 조금씩 자주 마시는 것이 좋다.","choices":["O","X"],"answer":0,"explanation":"어르신은 갈증을 늦게 느낄 수 있어, 목마르지 않아도 물을 조금씩 자주 마셔야 합니다."},{"type":"mc","question":"환자가 쓰러져 119에 신고할 때 전달할 내용으로 가장 알맞은 것은?","choices":["환자의 이름과 주민등록번호만 말한다.","정확한 위치, 환자의 의식·호흡 상태, 연락처를 차분히 알린다.","사고 경위를 길게 설명하고 위치는 나중에 말한다.","신고 후 바로 전화를 끊고 주변을 정리한다."],"answer":1,"explanation":"119에는 정확한 위치, 환자 상태(의식·호흡), 신고자 연락처를 먼저 알립니다."},{"type":"ox","question":"119 신고를 마치면 바로 전화를 끊고, 구급대원이 올 때까지 아무것도 하지 않는다.","choices":["O","X"],"answer":1,"explanation":"119 신고 후에도 통화를 유지하며 구급대원의 안내에 따라 심폐소생술을 이어가야 합니다."},{"type":"mc","question":"근무 중 위험한 상황을 발견했을 때 알맞은 행동은?","choices":["먼저 뛰어들어 혼자 해결한다.","아무에게도 알리지 않고 지켜본다.","위험 요소를 확인하고 무리하지 않으며, 담당자와 119에 알린다.","사진을 찍어 게시판에 올린다."],"answer":2,"explanation":"내 안전을 먼저 지키고 무리하지 않은 채 담당자와 119에 알리는 것이 원칙입니다."},{"type":"mc","question":"가벼운 찰과상이 났을 때의 올바른 처치는?","choices":["뜨거운 물에 30분간 담근다.","흙이 묻은 채 그대로 둔다.","흐르는 물에 씻고 소독한 뒤 반창고를 붙인다.","칫솔로 문질러 씻어낸다."],"answer":2,"explanation":"찰과상은 흐르는 물에 씻고 소독 후 반창고를 붙이며, 상처가 깊으면 병원에 갑니다."},{"type":"ox","question":"근무지에서는 지급받은 안전용품(장갑·조끼 등)을 착용하는 것이 좋다.","choices":["O","X"],"answer":0,"explanation":"안전용품은 사고를 줄여 주므로 지급받은 물품은 반드시 바르게 착용합니다."}]},{"id":"privacy","no":"2","label":"개인정보·보안","name":"개인정보 · 디지털 보안 · 청렴윤리","desc":"개인정보보호법 기초, 주민등록번호·등본 취급·파기·유출 대처, 스미싱·보이스피싱·피싱 URL 구별, 비밀번호·공용PC·와이파이 보안, 공공기관 청렴·이해충돌","questions":[{"type":"mc","question":"‘개인정보’의 뜻으로 가장 알맞은 것은?","choices":["기관이 가진 모든 인쇄 문서","살아 있는 개인을 알아볼 수 있는 정보(이름, 주민등록번호, 연락처, 사진 등)","이미 돌아가신 분의 옛 기록만","누구나 볼 수 있게 공개한 공고문만"],"answer":1,"explanation":"개인정보는 살아 있는 개인을 알아볼 수 있는 모든 정보를 말합니다."},{"type":"ox","question":"업무 중 알게 된 민원인의 개인정보를 친목 모임에서 이야기하는 것은 괜찮다.","choices":["O","X"],"answer":1,"explanation":"업무상 알게 된 개인정보는 목적 외로 사용하거나 제삼자에게 알려서는 안 됩니다."},{"type":"ox","question":"개인정보는 수집한 목적의 범위 안에서만 사용해야 한다.","choices":["O","X"],"answer":0,"explanation":"개인정보는 수집한 목적 범위 안에서만 처리해야 하며, 다른 목적으로 쓰려면 별도 근거가 필요합니다."},{"type":"mc","question":"개인정보 처리 원칙으로 알맞은 것은?","choices":["많을수록 좋으므로 필요 이상으로 모은다.","필요한 최소한만 모으고, 목적을 이루면 지체 없이 파기한다.","목적과 상관없이 오래 보관할수록 좋다.","다른 부서에도 자유롭게 넘겨준다."],"answer":1,"explanation":"개인정보는 필요한 최소한만 수집하고, 목적이 달성되면 지체 없이 파기해야 합니다."},{"type":"ox","question":"업무 중 본 민원인의 신분증이나 등본을 개인 휴대폰으로 사진 촬영해 두면 나중에 편하다.","choices":["O","X"],"answer":1,"explanation":"업무 중 본 개인정보를 개인 휴대폰으로 촬영·저장하는 것은 금지입니다."},{"type":"mc","question":"개인정보가 적힌 종이를 버릴 때 올바른 방법은?","choices":["창고에 계속 쌓아 둔다.","찢어서 일반 재활용함에 버린다.","뒷면을 지우개로 지운다.","파쇄기로 잘게 파쇄하거나 복원할 수 없게 소각·분쇄한다."],"answer":3,"explanation":"개인정보 문서는 파쇄·소각·분쇄 등 복원할 수 없는 방법으로 파기합니다."},{"type":"ox","question":"개인정보가 적힌 종이는 찢어서 일반 재활용 쓰레기통에 버리면 안전하다.","choices":["O","X"],"answer":1,"explanation":"찢은 종이는 다시 붙일 수 있어, 반드시 파쇄하거나 복원할 수 없게 파기해야 합니다."},{"type":"mc","question":"개인정보가 유출된 사실을 알게 되었을 때 가장 먼저 할 일은?","choices":["혼자 해결하려고 며칠 동안 살펴본다.","담당 부서와 책임자에게 즉시 보고하고 유출 범위를 확인한다.","민원인에게 알리지 않고 넘어간다.","온라인 게시판에 먼저 알린다."],"answer":1,"explanation":"유출을 알게 되면 즉시 담당 부서·책임자에게 보고하고 유출 범위와 경위를 확인해야 합니다."},{"type":"ox","question":"개인정보 유출을 알게 되면 지체 없이 담당자에게 보고하고, 기관은 정보주체에게 알리고 필요한 경우 72시간 이내에 신고한다.","choices":["O","X"],"answer":0,"explanation":"유출이 확인되면 정보주체에게 통지하고, 일정 기준에 해당하면 72시간 이내 보호위원회에 신고합니다."},{"type":"mc","question":"개인정보 유출 시 정보주체에게 알려야 할 내용으로 알맞지 않은 것은?","choices":["유출된 개인정보의 항목","다른 민원인의 개인정보","유출된 시점과 경위","피해를 줄일 수 있는 방법"],"answer":1,"explanation":"다른 사람의 개인정보는 알려 줄 내용이 아니며, 유출 항목·시점·경위·피해 최소화 방법을 알립니다."},{"type":"ox","question":"주민등록번호는 원칙적으로 처리할 수 없으며, 법령에 근거가 있거나 정보주체의 동의를 받은 경우 등 예외에만 처리할 수 있다.","choices":["O","X"],"answer":0,"explanation":"주민등록번호는 원칙적 처리 금지 대상으로, 법령 근거·별도 동의 등 예외가 있을 때만 쓸 수 있습니다."},{"type":"mc","question":"주민등록등본에 적히지 않는 것은?","choices":["혈액형과 병력","주민등록번호","주소와 전입일","세대원의 이름"],"answer":0,"explanation":"주민등록등본에는 이름·주민등록번호·주소·세대주와의 관계·전입일 등이 적히며, 혈액형·병력은 없습니다."},{"type":"mc","question":"주민등록등본과 초본의 차이로 알맞은 것은?","choices":["등본은 개인 기록, 초본은 세대 전체 기록이다.","등본은 한 세대 전체 구성원의 기록, 초본은 한 사람 개인의 기록 중심이다.","둘은 완전히 같은 서류이다.","초본에는 주소가 적히지 않는다."],"answer":1,"explanation":"등본은 세대 전체의 주민등록 사항을, 초본은 개인의 주민등록 사항을 중심으로 기록합니다."},{"type":"ox","question":"업무에 쓰고 남은 주민등록등본은 나중에 쓸 수 있으니 서랍에 계속 보관하는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"개인정보 문서는 잠금장치가 있는 곳에 보관하다가, 보유할 필요가 없어지면 지체 없이 파기합니다."},{"type":"mc","question":"민원인이 두고 간 주민등록등본(주민등록번호 포함)을 책상에서 발견했다. 가장 먼저 할 일은?","choices":["책상 위 잘 보이는 곳에 둔다.","휴대폰으로 사진을 찍어 기록을 남긴다.","동료들에게 보여주고 맡긴다.","즉시 담당 직원에게 인계한다."],"answer":3,"explanation":"개인정보가 담긴 문서는 방치·촬영하지 말고 즉시 담당 직원에게 전달해 안전하게 관리합니다."},{"type":"ox","question":"민원인이 ‘잠깐 대신 보관해 달라’며 맡긴 신분증을 개인 서랍에 넣어 두었다가 퇴근할 때 가져가도 된다.","choices":["O","X"],"answer":1,"explanation":"민원인의 신분증은 개인이 임의로 보관할 수 없고 담당 부서를 통해 정해진 절차로 처리합니다."},{"type":"mc","question":"개인정보를 다루는 직원의 올바른 자세는?","choices":["자리를 비울 때도 화면을 켜 둔다.","민원인 앞에서 다른 사람의 등본을 펼쳐 둔다.","자리를 비울 때 화면을 잠그고, 볼 필요가 없는 사람은 화면을 보지 못하게 한다.","업무용 컴퓨터 비밀번호를 책상에 붙여 둔다."],"answer":2,"explanation":"자리를 비울 때는 화면을 잠그고, 개인정보 화면은 필요한 사람만 볼 수 있게 해야 합니다."},{"type":"ox","question":"공용 컴퓨터에서 작업을 마치면 로그아웃하고 브라우저 창을 닫아야 한다.","choices":["O","X"],"answer":0,"explanation":"공용 컴퓨터에서는 로그아웃·창 닫기로 다음 사람이 내 정보를 볼 수 없게 해야 합니다."},{"type":"mc","question":"안전한 비밀번호로 가장 알맞은 것은?","choices":["영문·숫자·특수문자를 섞어 길게, 사이트마다 다르게","1234 또는 0000","생년월일 여섯 자리","이름의 영문 철자"],"answer":0,"explanation":"비밀번호는 길게, 여러 종류의 문자를 섞어, 사이트마다 다르게 쓰는 것이 안전합니다."},{"type":"ox","question":"생년월일이나 1234처럼 쉬운 비밀번호는 여러 사이트에 똑같이 써도 안전하다.","choices":["O","X"],"answer":1,"explanation":"쉬운 비밀번호를 여러 곳에 똑같이 쓰면 한 곳이 뚫렸을 때 다른 곳까지 위험해집니다."},{"type":"mc","question":"비밀번호를 기억하기 어려울 때 가장 안전한 관리 방법은?","choices":["모든 사이트에 같은 비밀번호를 쓴다.","컴퓨터 모니터 옆에 포스트잇으로 붙여 둔다.","신뢰할 수 있는 비밀번호 관리 도구에 보관하고 다른 사람과 공유하지 않는다.","가족에게 모두 알려 둔다."],"answer":2,"explanation":"비밀번호는 믿을 수 있는 관리 도구에 보관하고, 다른 사람과 공유하지 않아야 합니다."},{"type":"ox","question":"가족이나 가까운 동료에게도 업무용 비밀번호를 알려주면 안 된다.","choices":["O","X"],"answer":0,"explanation":"업무용 비밀번호는 본인만 알아야 하며, 대신 로그인을 부탁하는 것도 금지입니다."},{"type":"mc","question":"카페·병원 등의 공용 와이파이를 쓸 때 가장 알맞은 행동은?","choices":["은행·정부24에 로그인하거나 카드번호를 입력한다.","비밀번호가 없으면 자유롭게 결제한다.","은행 업무나 카드 결제는 하지 않고 가벼운 검색만 한다.","모르는 사람의 와이파이도 연결해 금융 거래를 한다."],"answer":2,"explanation":"공용 와이파이에서는 금융 거래나 로그인을 피하고, 꼭 필요하면 모바일 데이터를 씁니다."},{"type":"ox","question":"카페·병원의 무료 와이파이는 비밀번호가 없으면 안전하므로 은행 업무를 봐도 된다.","choices":["O","X"],"answer":1,"explanation":"누구나 접속할 수 있는 공용 와이파이는 도청 위험이 있어 금융 거래에 쓰지 않습니다."},{"type":"mc","question":"‘스미싱’의 뜻으로 알맞은 것은?","choices":["문자·메신저의 링크를 누르면 악성 앱 설치·결제 유도 등 피해를 주는 사기","전화로 은행 직원을 사칭하는 것","컴퓨터 바이러스를 치료하는 프로그램","신용카드를 복제하는 기계"],"answer":0,"explanation":"스미싱은 문자·메신저에 포함된 링크를 누르게 해 악성 앱 설치나 결제를 유도하는 사기입니다."},{"type":"ox","question":"출처가 분명하지 않은 문자에 있는 인터넷 주소(URL)는 누르지 말고 삭제한다.","choices":["O","X"],"answer":0,"explanation":"모르는 번호나 출처 불명의 링크는 누르지 말고 삭제하며, 궁금하면 공식 번호로 확인합니다."},{"type":"mc","question":"다음 중 스미싱 문자로 의심할 만한 것은?","choices":["가족이 보낸 평소의 안부 문자","은행 공식 앱에서 확인한 거래 내역 알림","모르는 번호로 온 ‘정부 지원금 신청 링크’ 문자","직접 신청한 기관에서 받은 예약 확인 문자"],"answer":2,"explanation":"모르는 번호로 링크를 보내며 지원금·택배·건강검진 등을 언급하면 스미싱을 의심합니다."},{"type":"ox","question":"스미싱 링크를 눌러 앱을 설치해 버린 경우, 즉시 앱을 삭제하고 118이나 금융회사에 상담한다.","choices":["O","X"],"answer":0,"explanation":"악성 앱을 설치했다면 삭제하고 118(인터넷침해대응센터)이나 금융회사에 알려 피해를 막습니다."},{"type":"mc","question":"보이스피싱 전화가 의심될 때 알맞은 대응은?","choices":["말이 빠르면 믿고 바로 송금한다.","상대가 알려준 번호로 다시 전화해 확인한다.","전화를 끊고 가족·기관에 직접 확인한 뒤, 의심되면 112에 신고한다.","가까운 편의점에서 현금을 찾아 전달한다."],"answer":2,"explanation":"의심되면 전화를 끊고 평소 아는 번호로 직접 확인한 뒤 112에 신고합니다."},{"type":"mc","question":"검사나 수사기관을 사칭하며 ‘자금 출처 확인을 위해 안전계좌로 송금하라’고 한다. 알맞은 행동은?","choices":["관공서는 계좌 이체를 요구하지 않으므로 전화를 끊고 112에 신고한다.","가족에게 돈을 빌려 송금한다.","지시대로 안전계좌로 송금한다.","신분증 사진을 보내준다."],"answer":0,"explanation":"검찰·경찰·금융감독원은 안전계좌 송금을 요구하지 않으므로 전화를 끊고 112에 신고합니다."},{"type":"ox","question":"공공기관은 전화로 비밀번호나 인증번호(OTP)를 요구하지 않는다.","choices":["O","X"],"answer":0,"explanation":"공공기관·은행은 전화로 비밀번호나 OTP를 묻지 않으므로, 요구하면 사기입니다."},{"type":"mc","question":"정부24의 공식 누리집 주소로 알맞은 것은?","choices":["www.gov-kr.net","www.gov24-help.com","www.gov.kr","www.govkr.co.kr"],"answer":2,"explanation":"정부24의 공식 주소는 www.gov.kr이며, 비슷한 주소의 가짜 사이트에 주의해야 합니다."},{"type":"ox","question":"인터넷 주소가 https로 시작하고 자물쇠 표시가 있으면 피싱 사이트가 절대 아니라고 믿어도 된다.","choices":["O","X"],"answer":1,"explanation":"https 자물쇠는 통신 암호화 표시일 뿐, 가짜 사이트에도 붙을 수 있어 주소를 직접 확인해야 합니다."},{"type":"mc","question":"‘비밀번호가 만료되었으니 링크에서 다시 입력하라’는 문자가 왔다. 알맞은 행동은?","choices":["문자에 있는 링크를 눌러 새 비밀번호를 입력한다.","가족에게 링크를 전달해 대신 입력하게 한다.","상대에게 현재 비밀번호를 알려준다.","링크를 누르지 말고 공식 앱이나 공식 주소로 직접 접속해 확인한다."],"answer":3,"explanation":"비밀번호 변경 안내는 링크가 아니라 공식 앱·공식 주소로 직접 접속해 확인합니다."},{"type":"ox","question":"모르는 사람이 보낸 파일은 내려받아 열지 않는다.","choices":["O","X"],"answer":0,"explanation":"출처를 모르는 첨부파일은 악성코드일 수 있으므로 열지 말고 삭제합니다."},{"type":"mc","question":"다음 중 수상한 이메일의 특징으로 알맞은 것은?","choices":["내가 신청한 기관의 공식 주소와 일치한다.","발신자 주소의 철자가 조금 이상하고 실행 파일이 첨부되어 있다.","첨부파일이 없고 본문에 내 이름이 정확히 적혀 있다.","내가 직접 요청한 자료라는 내용이다."],"answer":1,"explanation":"발신자 주소의 이상한 철자, 실행 파일 첨부, 급하게 클릭하도록 유도하는 문구는 피싱의 특징입니다."},{"type":"mc","question":"휴대폰·컴퓨터를 안전하게 쓰는 방법으로 알맞은 것은?","choices":["화면 잠금을 설정하지 않는다.","자리를 비울 때 화면을 켜 둔다.","잠금은 있지만 비밀번호는 0000으로 한다.","화면 잠금(비밀번호·패턴·지문)을 설정하고, 입력할 때 다른 사람이 보지 못하게 한다."],"answer":3,"explanation":"화면 잠금을 설정하고 다른 사람이 지켜보지 않는 곳에서 비밀번호를 입력합니다."},{"type":"mc","question":"모르는 번호로 ‘본인 확인을 위해 주민등록번호를 알려 달라’는 전화가 왔다. 알맞은 행동은?","choices":["이름과 주민등록번호를 먼저 알려준다.","본인이 전화한 것이 아니면 정보를 알려주지 않고 전화를 끊는다.","카드번호 끝 네 자리를 알려준다.","집 주소를 알려준다."],"answer":1,"explanation":"내가 먼저 전화한 곳이 아니면 개인정보를 알려주지 말고 전화를 끊습니다."},{"type":"ox","question":"금융감독원을 사칭하며 ‘계좌 확인을 위해 휴대폰에 앱을 설치하라’고 하면 확인용 앱이므로 설치해도 된다.","choices":["O","X"],"answer":1,"explanation":"이런 경우 대부분 원격제어 앱 설치를 유도하는 사기이므로 절대 설치하지 말고 112에 신고합니다."},{"type":"mc","question":"공공기관에서 일하는 사람의 청렴 원칙으로 가장 기본이 되는 것은?","choices":["업무와 관련해 금품·향응·사례를 받지 않는다.","일이 끝난 뒤 사례금을 받는다.","명절에는 선물을 받는다.","친분이 있으면 특별 할인을 받는다."],"answer":0,"explanation":"공공기관 업무와 관련된 금품·향응·사례 수수는 청렴 원칙에 어긋납니다."},{"type":"ox","question":"민원인이 고맙다며 소액의 커피나 과자를 준다면, 금액이 적으니 받아도 된다.","choices":["O","X"],"answer":1,"explanation":"업무와 관련된 선물은 금액이 적어도 정중히 거절하고 담당자에게 알리는 것이 원칙입니다."},{"type":"mc","question":"친인척이 운영하는 업체와 기관 계약을 처리하게 되었을 때 알맞은 행동은?","choices":["친인척 업체이므로 더 유리하게 계약한다.","동료에게 대신 서명하게 한다.","말하지 않고 그대로 처리한다.","사적 이해관계를 사전에 신고하고 해당 업무를 피한다."],"answer":3,"explanation":"사적 이해관계가 있는 업무는 미리 신고하고, 이해충돌을 피하기 위한 절차를 따라야 합니다."},{"type":"ox","question":"내 업무와 관련된 업체에서 특별 할인이나 우대를 받는 것은 청렴 원칙에 어긋나지 않는다.","choices":["O","X"],"answer":1,"explanation":"업무와 관련된 업체의 금품·할인·특혜는 업무 공정성을 해치므로 받지 않습니다."},{"type":"mc","question":"업무 중 알게 된 내부 정보를 이용하는 행동으로 알맞은 것은?","choices":["업무 중 알게 된 정보를 사적 이익을 위해 쓰지 않는다.","가족에게만 알려준다.","내부 정보로 주식·부동산 투자를 하고 가족에게도 알려준다.","퇴근 후에는 자유롭게 써도 된다."],"answer":0,"explanation":"업무 중 알게 된 내부 정보를 사적 이익이나 다른 사람에게 이용하게 하는 것은 금지입니다."},{"type":"ox","question":"민원인에게 업무 처리의 대가로 돈이나 선물을 요구하지 않는다.","choices":["O","X"],"answer":0,"explanation":"업무 처리 대가를 요구하는 것은 청렴 원칙은 물론 법에도 어긋나는 행위입니다."},{"type":"mc","question":"동료가 규정에 맞지 않는 서류 처리를 ‘친하니까’ 부탁한다. 알맞은 행동은?","choices":["서류를 대신 만들어 준다.","친하니까 그대로 처리해 준다.","규정을 확인하고 담당자와 상의해 처리한다.","모르는 척 넘어간다."],"answer":2,"explanation":"규정에 맞지 않는 부탁은 거절하고, 판단이 어려우면 담당자와 상의해 정식 절차로 처리합니다."},{"type":"ox","question":"시험·교육 자료에 다른 사람의 이름과 주민등록번호가 적힌 실제 서류를 그대로 첨부해도 괜찮다.","choices":["O","X"],"answer":1,"explanation":"교육·시험 자료라도 다른 사람의 개인정보가 드러나지 않도록 반드시 가려야 합니다."},{"type":"mc","question":"기관 게시판에 민원 사례를 올릴 때 개인정보 보호를 위해 할 일은?","choices":["개인정보가 드러나지 않도록 이름 등을 가려서 게시한다.","이름·주민등록번호·전화번호를 그대로 올린다.","주민등록번호만 올린다.","서류 사진을 찍어 메신저 단톡방에 보낸다."],"answer":0,"explanation":"게시물에 이름·주민등록번호·연락처 등 개인정보가 드러나지 않도록 가려야 합니다."},{"type":"ox","question":"직장 동료의 연락처·생년월일도 함께 지켜야 할 개인정보이다.","choices":["O","X"],"answer":0,"explanation":"개인정보 보호는 민원인뿐 아니라 동료·가족 등 모든 사람에게 적용됩니다."},{"type":"mc","question":"스미싱·개인정보 침해 신고·상담을 받을 수 있는 번호는?","choices":["112","1372","129","118"],"answer":3,"explanation":"118은 한국인터넷진흥원 인터넷침해대응센터로, 해킹·스미싱·개인정보 침해 상담을 받습니다."}]},{"id":"job","no":"3","label":"노인일자리","name":"노인일자리 · 공공기관 직무 기초","desc":"노인역량활용사업(구 사회서비스형)과 공익활동 차이, 근무시간·1일 상한·교육·활동비, 부정수급·대리근무 금지, 민원실·복지관·우체국·도서관 직무","questions":[{"type":"mc","question":"노인역량활용사업의 예전 이름으로 맞는 것은?","choices":["사회서비스형","공익형","시장형","시니어인턴십"],"answer":0,"explanation":"노인역량활용사업은 예전에 ‘사회서비스형’으로 불리던 사업입니다."},{"type":"ox","question":"노인역량활용사업은 청년의 취업을 돕는 사업으로, 노인의 경력이나 역량과는 관계가 없다.","choices":["O","X"],"answer":1,"explanation":"노인역량활용사업은 노인의 숙련된 기술·전문성·경험을 활용해 지역사회에 도움을 주는 일자리입니다."},{"type":"mc","question":"노인역량활용사업과 노인공익활동사업의 차이로 알맞은 것은?","choices":["둘 다 봉사 활동이라 근로계약이 없다.","역량활용은 월 30시간, 공익활동은 월 60시간이다.","역량활용은 근로계약을 맺는 근로 일자리, 공익활동은 봉사(사회활동) 성격이다.","공익활동은 기초연금 수급 여부와 상관없이 누구나 참여한다."],"answer":2,"explanation":"노인역량활용사업은 근로계약을 맺는 일자리이고, 노인공익활동사업은 봉사 성격의 사회활동입니다."},{"type":"ox","question":"노인역량활용사업은 기초연금 수급자만 참여할 수 있다.","choices":["O","X"],"answer":1,"explanation":"노인역량활용사업은 기초연금 수급 여부와 상관없이 참여할 수 있고, 기초연금 수급자를 주 대상으로 하는 것은 노인공익활동사업입니다."},{"type":"mc","question":"노인역량활용사업의 기본 근무시간으로 맞는 것은?","choices":["주 10시간, 월 40시간","주 15시간, 월 60시간","주 20시간, 월 80시간","주 40시간, 월 160시간"],"answer":1,"explanation":"노인역량활용사업은 주 15시간 이내, 월 60시간을 기준으로 근무합니다."},{"type":"ox","question":"노인역량활용사업 참여자는 주 15시간 이내, 월 60시간을 기준으로 근무한다.","choices":["O","X"],"answer":0,"explanation":"기본 근무시간은 주 15시간 이내, 월 60시간(4주 기준)입니다."},{"type":"mc","question":"노인역량활용사업의 하루 근로시간 상한으로 맞는 것은?","choices":["4시간","8시간","6시간","12시간"],"answer":1,"explanation":"노인역량활용사업은 하루 8시간을 넘겨 일할 수 없고, 휴일·야간 근무도 할 수 없습니다."},{"type":"ox","question":"노인역량활용사업 참여자는 일이 밀리면 토요일이나 밤에 추가로 일할 수 있다.","choices":["O","X"],"answer":1,"explanation":"노인역량활용사업은 휴일 근무와 야간 근무가 금지되어 있습니다."},{"type":"mc","question":"노인역량활용사업 참여자가 이수해야 하는 교육 3가지로 맞는 것은?","choices":["면접교육, 필기교육, 체육교육","수학교육, 영어교육, 컴퓨터교육","교양교육, 운동교육, 취미교육","소양교육, 안전교육, 직무교육"],"answer":3,"explanation":"참여자는 소양교육, 안전교육, 직무교육을 모두 이수해야 합니다."},{"type":"mc","question":"노인역량활용사업 안전교육 이수 기준 시간은?","choices":["연간 1시간 이상","연간 6시간 이상","연간 3시간 이상","연간 12시간 이상"],"answer":1,"explanation":"안전교육은 연간 6시간 이상 이수해야 하며, 활동 전 1시간 이상 먼저 받습니다."},{"type":"ox","question":"노인역량활용사업 참여자는 소양교육 5시간, 직무교육 6시간 이상을 이수해야 한다.","choices":["O","X"],"answer":0,"explanation":"교육 시간은 소양교육 5시간, 안전교육 6시간, 직무교육 6시간 이상입니다."},{"type":"mc","question":"노인역량활용사업 참여자 교육 시간으로 바르게 짝지어진 것은?","choices":["소양 10시간, 안전 10시간, 직무 10시간","소양 1시간, 안전 2시간, 직무 3시간","소양 5시간, 안전 6시간, 직무 6시간","소양 6시간, 안전 5시간, 직무 6시간"],"answer":2,"explanation":"소양교육 5시간, 안전교육 6시간, 직무교육 6시간 이상이 기준입니다."},{"type":"ox","question":"안전교육은 활동을 시작한 뒤 한 해가 끝날 때까지 받아도 된다.","choices":["O","X"],"answer":1,"explanation":"안전교육은 활동 전 1시간 이상 먼저 받고, 한 해 동안 모두 6시간 이상 이수해야 합니다."},{"type":"mc","question":"2026년 노인역량활용사업의 월 활동비(주휴수당 포함)로 가장 알맞은 것은?","choices":["약 29만원","약 63만원","약 76만원(최대 761,040원)","약 120만원"],"answer":2,"explanation":"기본급은 월 634,200원이고, 주휴수당을 포함하면 월 최대 761,040원입니다."},{"type":"ox","question":"노인역량활용사업 참여자는 근로계약을 맺지 않고 봉사활동으로만 일한다.","choices":["O","X"],"answer":1,"explanation":"노인역량활용사업은 근로계약을 체결하는 근로 일자리로, 주휴수당·연차수당을 받을 수 있습니다."},{"type":"mc","question":"노인역량활용사업의 참여기간으로 맞는 것은?","choices":["10개월","6개월","12개월","24개월"],"answer":0,"explanation":"노인역량활용사업은 보통 10개월 동안 참여합니다."},{"type":"ox","question":"노인공익활동사업은 보통 한 달에 30시간 이상, 하루 3시간 이내로 활동한다.","choices":["O","X"],"answer":0,"explanation":"노인공익활동사업은 월 30시간 이상(1일 3시간 이내) 활동하고 활동비는 월 29만원입니다."},{"type":"mc","question":"노인공익활동사업의 월 활동비 기준으로 맞는 것은?","choices":["월 76만원","월 49만원","월 29만원","월 100만원"],"answer":2,"explanation":"노인공익활동사업의 활동비는 월 29만원 기준입니다."},{"type":"ox","question":"노인역량활용사업 참여자는 어떤 사회보험에도 가입되지 않는다.","choices":["O","X"],"answer":1,"explanation":"노인역량활용사업 참여자는 근로자로서 고용보험·산재보험·건강보험 등의 가입 대상이 됩니다."},{"type":"mc","question":"다음 중 노인역량활용사업에 참여할 수 있는 사람은?","choices":["생계급여 수급자","장기요양보험 1~5등급 판정자","노인일자리 사업에 이미 참여 중인 사람","의료급여 수급자"],"answer":3,"explanation":"의료급여 수급자는 참여할 수 있으며, 생계급여 수급자·장기요양 1~5등급 판정자·중복 참여자는 참여할 수 없습니다."},{"type":"ox","question":"국민기초생활보장법상 생계급여 수급자는 노인역량활용사업에 참여할 수 없다.","choices":["O","X"],"answer":0,"explanation":"생계급여 수급자는 신청 제외 대상이며, 의료·주거·교육급여 수급자는 참여할 수 있습니다."},{"type":"mc","question":"다음 중 노인역량활용사업에 참여할 수 없는 사람은?","choices":["기초연금을 받지 않는 만 65세 이상 어르신","배우자와 함께 사는 어르신","사서교사 자격증이 있는 어르신","장기요양보험 1~5등급 판정자"],"answer":3,"explanation":"장기요양보험 1~5등급, 인지지원등급 판정자는 참여할 수 없습니다."},{"type":"ox","question":"노인일자리 사업 안에서 여러 사업에 동시에 중복으로 참여할 수 있다.","choices":["O","X"],"answer":1,"explanation":"노인일자리 사업 내 중복 참여는 금지되어 있으며, 정부·지자체 일자리 사업도 2개 이상 참여할 수 없습니다."},{"type":"mc","question":"다음 중 부정수급에 해당하지 않는 것은?","choices":["가족이 대리 출근하고 본인 이름으로 서명한다.","실제로 근무한 시간을 사실대로 출근부에 기록한다.","다른 사람의 개인정보를 도용해 참여 신청서를 낸다.","입원한 기간에 활동일지에 출근한 것으로 적는다."],"answer":1,"explanation":"실제 근무한 시간을 사실대로 기록하는 것은 올바른 출근부 작성이며, 나머지는 모두 부정수급입니다."},{"type":"ox","question":"몸이 아픈 가족을 대신해 출근해 근무하고 출근부에 본인 이름으로 서명하는 것은 부정수급이다.","choices":["O","X"],"answer":0,"explanation":"대리 근무와 대리 서명은 부정수급으로, 활동비 환수와 참여 제한 처분을 받습니다."},{"type":"mc","question":"부정수급이 적발되었을 때 받게 되는 제재로 알맞은 것은?","choices":["아무런 불이익이 없다.","지급된 활동비 환수, 당해 연도 참여 중단, 다음 연도 참여 제한","다른 사람에게 대신 참여하게 할 수 있다.","다음 해에 더 많은 활동비를 받는다."],"answer":1,"explanation":"부정수급자는 활동비 환수, 당해 연도 참여 중단, 다음 연도 참여 제한 처분을 받습니다."},{"type":"ox","question":"부정수급으로 받은 돈을 반납하지 않아도 5년 참여금지 같은 불이익은 없다.","choices":["O","X"],"answer":1,"explanation":"부정수급 보조금을 반납하지 않으면 5년간 사업 참여가 금지됩니다."},{"type":"mc","question":"입원하거나 해외로 출국해 한동안 근무할 수 없게 되었을 때 알맞은 행동은?","choices":["즉시 수요처와 시니어클럽에 알리고 상담한다.","출근부에 출근한 것으로 적어 둔다.","돌아올 때까지 아무에게도 말하지 않는다.","가족에게 대신 근무하게 한다."],"answer":0,"explanation":"입원·수용·출국 등으로 근무가 어려우면 즉시 수요처와 시니어클럽에 알리고 상담해야 부정수급을 피할 수 있습니다."},{"type":"ox","question":"몸이 아파 결근해야 할 때는 다음 날 출근해서 담당자에게 이야기하면 된다.","choices":["O","X"],"answer":1,"explanation":"결근·지각은 출근 시간 전에 수요처 담당자와 시니어클럽에 미리 연락하는 것이 원칙입니다."},{"type":"mc","question":"지각이나 조퇴가 예상될 때 알맞은 행동은?","choices":["아무 말 없이 늦게 출근한다.","미리 수요처 담당자에게 알리고 승인을 받는다.","동료에게만 말하고 담당자에게는 알리지 않는다.","출근부에 정상 출근한 것으로 적는다."],"answer":1,"explanation":"지각·조퇴는 미리 담당자에게 알리고 승인을 받아야 합니다."},{"type":"ox","question":"출근부(활동일지)는 본인이 직접 사실대로 작성하고 서명한다.","choices":["O","X"],"answer":0,"explanation":"출근부는 본인이 직접, 실제 근무한 대로 작성·서명해야 합니다."},{"type":"mc","question":"출근부를 작성하는 바른 방법은?","choices":["실제로 근무한 시간만 정확히 기록한다.","친한 동료의 출근부도 대신 적어 준다.","생각나는 대로 어림잡아 적는다.","근무하지 않은 날도 미리 출근으로 적는다."],"answer":0,"explanation":"출근부에는 실제로 근무한 날짜와 시간만 정확히 기록합니다."},{"type":"ox","question":"동료가 부탁하면 출근부에 동료의 출근 기록을 대신 적어 줄 수 있다.","choices":["O","X"],"answer":1,"explanation":"다른 사람의 출근부를 대신 작성하는 것은 부정수급에 해당합니다."},{"type":"mc","question":"근무 중 넘어져 다쳤을 때 가장 먼저 할 일은?","choices":["참다가 집에 가서 쉰다.","치료비는 개인 부담이므로 아무에게도 알리지 않는다.","수요처 담당자와 시니어클럽에 즉시 알리고 병원 진료를 받는다.","다음 날 출근해서 이야기한다."],"answer":2,"explanation":"근무 중 부상은 즉시 보고해야 산재보험 등 보험 처리를 받을 수 있습니다."},{"type":"ox","question":"근무 중 사고를 당하면 혼자 참지 말고 즉시 수요처와 시니어클럽에 보고해야 한다.","choices":["O","X"],"answer":0,"explanation":"근무 중 재해는 즉시 보고해야 치료와 산재보험 등의 절차를 진행할 수 있습니다."},{"type":"mc","question":"민원실에서 안내 업무를 할 때의 기본 자세로 알맞은 것은?","choices":["휴대폰을 보면서 대답한다.","민원인이 여러 명이면 한 명만 응대하고 나머지는 무시한다.","업무와 상관없는 사적인 이야기를 길게 한다.","밝게 인사하고 정확히 안내하며, 모르는 것은 담당 직원에게 연결한다."],"answer":3,"explanation":"민원실에서는 먼저 밝게 인사하고, 확인한 내용만 정확히 안내하며, 모르면 담당 직원에게 연결합니다."},{"type":"ox","question":"민원인이 물은 내용을 정확히 모르면 추측해서 대답하지 않고 확인한 뒤 안내한다.","choices":["O","X"],"answer":0,"explanation":"추측으로 안내하면 민원인이 잘못된 일을 겪을 수 있어 반드시 확인 후 안내합니다."},{"type":"mc","question":"복지관에서 어르신을 안내할 때 알맞은 태도는?","choices":["눈높이를 맞추고 천천히 또박또박 설명한다.","빨리 말하고 뒤에서 큰 소리로 외친다.","어르신이 이해했는지 확인하지 않는다.","안내가 끝나면 바로 자리를 떠난다."],"answer":0,"explanation":"어르신께는 눈높이를 맞추고 또박또박 설명하며, 이해하셨는지 확인합니다."},{"type":"ox","question":"휠체어를 이용하는 어르신과 이야기할 때는 서서 내려다보며 말하는 것이 좋다.","choices":["O","X"],"answer":1,"explanation":"휠체어 이용자와는 같은 눈높이에서 마주 보고 말하는 것이 예의입니다."},{"type":"mc","question":"우체국에서 우편물을 분류할 때 가장 기본이 되는 확인 순서는?","choices":["무거운 것부터 처리한다.","봉투 크기만 보고 쌓아 둔다.","보이는 대로 아무 칸에나 넣는다.","수취인, 주소, 부서명, 접수일을 확인한다."],"answer":3,"explanation":"우편물은 수취인·주소·부서명·접수일을 확인해 정확하게 분류합니다."},{"type":"ox","question":"우편물을 분류할 때 받는 사람의 이름과 주소를 확인해 잘못 배달되지 않게 한다.","choices":["O","X"],"answer":0,"explanation":"이름·주소가 비슷한 우편물이 많으므로 꼼꼼히 확인해 분류해야 합니다."},{"type":"mc","question":"도서관에서 근무할 때 알맞은 행동은?","choices":["도서관 안에서 큰 소리로 통화한다.","책을 아무 칸에나 꽂아 둔다.","이용자가 찾는 책을 안내하고, 책장 정리는 분류 순서대로 한다.","이용자가 없는 틈에 책을 가져간다."],"answer":2,"explanation":"도서관에서는 이용자의 질문에 친절히 안내하고, 책을 분류 순서대로 정리합니다."},{"type":"ox","question":"도서관에서 근무할 때는 큰 소리로 잡담하거나 음식물을 먹는 것을 삼간다.","choices":["O","X"],"answer":0,"explanation":"도서관은 조용히 책을 읽는 곳이므로 큰 소리와 음식물은 삼가야 합니다."},{"type":"mc","question":"공공기관에서 안내 업무를 할 때 복장으로 알맞은 것은?","choices":["잠옷 차림으로 출근한다.","지급된 활동복과 명찰을 단정하게 착용한다.","명찰은 주머니에 넣고 보이지 않게 한다.","모자를 눌러쓰고 선글라스를 쓴다."],"answer":1,"explanation":"활동복과 명찰을 단정하게 착용하면 이용자가 직원을 알아보기 쉽습니다."},{"type":"ox","question":"근무 중에는 민원인이 없으면 사적인 통화를 길게 해도 된다.","choices":["O","X"],"answer":1,"explanation":"근무 중 사적 통화·잡담은 민원인을 기다리게 할 수 있으므로 삼가야 합니다."},{"type":"mc","question":"동료와 업무 처리 방법에 대한 의견이 다를 때 알맞은 행동은?","choices":["상대 의견을 끝까지 듣고 담당자와 상의해 조율한다.","목소리를 높여 내 주장만 밀어붙인다.","동료를 무시하고 일을 따로 처리한다.","민원인에게 동료의 험담을 한다."],"answer":0,"explanation":"의견 차이는 서로의 말을 끝까지 듣고 담당자와 상의해 조율합니다."},{"type":"ox","question":"수요처의 비품이나 물품을 집에 가져가거나 사적으로 쓰지 않는다.","choices":["O","X"],"answer":0,"explanation":"공공기관의 물품은 업무 목적으로만 사용해야 하며, 사적 사용은 금지입니다."},{"type":"mc","question":"민원인이 큰 소리로 화를 낼 때 가장 알맞은 응대는?","choices":["자리를 피해 화장실에 다녀온다.","더 큰 소리로 맞받아친다.","규정과 다른 약속을 해서라도 달랜다.","먼저 끝까지 경청하고 공감을 표현한 뒤 차분히 안내하며, 어려우면 담당자에게 연결한다."],"answer":3,"explanation":"민원인을 끝까지 경청하고 공감한 뒤 차분히 안내하며, 판단이 어려우면 담당자에게 연결합니다."},{"type":"ox","question":"민원인과 다툼이 생기면 감정적으로 맞서기보다 자리를 정리하고 담당자에게 도움을 요청한다.","choices":["O","X"],"answer":0,"explanation":"민원 응대 중 다툼이 생기면 감정적 대응을 피하고 담당자에게 도움을 요청합니다."},{"type":"mc","question":"금천시니어클럽 같은 수행기관의 역할로 알맞은 것은?","choices":["참여자 모집·선발, 근로계약, 교육, 출근부와 활동비 관리","민원인의 가족관계를 대신 신고한다.","참여자의 개인 금융 업무를 대신 처리한다.","참여자에게 다른 일자리를 강제로 바꾸게 한다."],"answer":0,"explanation":"수행기관은 참여자 모집·선발, 근로계약, 교육, 출근부·활동비 관리 등의 업무를 맡습니다."}]},{"id":"doc","no":"4","label":"문서·독해","name":"기초 수리 · 문서 · 안내문 독해","desc":"공고문·안내문의 날짜·시간·점심시간·자격조건 읽기, 근무시간·일수·수당 기초 계산, 일정표·표 해석, 민원 서류 용어(위임장·등본/초본·인감·확정일자)","questions":[{"type":"mc","question":"위 안내문에서 접수 마감일은 언제인가?","choices":["12월 2일(수)","12월 10일(목)","12월 12일(토)","12월 11일(금)"],"answer":3,"explanation":"접수 기간이 12월 2일부터 12월 11일까지이므로 마감일은 12월 11일(금)입니다.","box":{"title":"접수 안내","lines":["접수 기간: 2026년 12월 2일(수) ~ 12월 11일(금), 평일만","접수 시간: 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00 제외)","준비물: 신분증, 신청서"]}},{"type":"mc","question":"위 접수 안내에서 접수할 수 없는 때는?","choices":["12월 3일(목) 오전 10시","12월 7일(월) 오후 3시","12월 11일(금) 오후 5시","12월 8일(화) 낮 12시 30분"],"answer":3,"explanation":"점심시간(12:00~13:00)은 접수하지 않으므로 낮 12시 30분에는 접수할 수 없습니다.","box":{"title":"접수 안내","lines":["접수 기간: 2026년 12월 2일(수) ~ 12월 11일(금), 평일만","접수 시간: 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00 제외)","준비물: 신분증, 신청서"]}},{"type":"ox","question":"위 접수 안내에 따르면 12월 12일(토)에도 가서 접수할 수 있다.","choices":["O","X"],"answer":1,"explanation":"접수는 12월 11일(금)까지 평일에만 받으므로 12월 12일(토)에는 접수할 수 없습니다.","box":{"title":"접수 안내","lines":["접수 기간: 2026년 12월 2일(수) ~ 12월 11일(금), 평일만","접수 시간: 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00 제외)","준비물: 신분증, 신청서"]}},{"type":"mc","question":"위 교육 일시에서 점심시간을 빼면 실제 교육시간은 모두 몇 시간인가?","choices":["5시간","7시간","6시간","8시간"],"answer":2,"explanation":"09:00~12:00이 3시간, 13:00~16:00이 3시간이므로 모두 6시간입니다.","box":{"title":"근무 및 교육 안내","lines":["근무 기간: 2027년 1월 ~ 10월","근무 시간: 월요일 ~ 금요일, 하루 3시간 (주 15시간)","교육 일시: 12월 18일(금) 09:00 ~ 16:00 (점심시간 12:00 ~ 13:00 제외)"]}},{"type":"mc","question":"위 근무 시간대로 한 주에 근무하는 시간은 모두 얼마인가?","choices":["9시간","12시간","20시간","15시간"],"answer":3,"explanation":"하루 3시간 × 주 5일 = 주 15시간입니다.","box":{"title":"근무 및 교육 안내","lines":["근무 기간: 2027년 1월 ~ 10월","근무 시간: 월요일 ~ 금요일, 하루 3시간 (주 15시간)","교육 일시: 12월 18일(금) 09:00 ~ 16:00 (점심시간 12:00 ~ 13:00 제외)"]}},{"type":"ox","question":"위 교육 일시에는 점심시간 1시간이 교육시간으로 포함되어 있다.","choices":["O","X"],"answer":1,"explanation":"점심시간 12:00~13:00은 교육시간에서 제외됩니다.","box":{"title":"근무 및 교육 안내","lines":["근무 기간: 2027년 1월 ~ 10월","근무 시간: 월요일 ~ 금요일, 하루 3시간 (주 15시간)","교육 일시: 12월 18일(금) 09:00 ~ 16:00 (점심시간 12:00 ~ 13:00 제외)"]}},{"type":"mc","question":"하루 3시간씩 주 5일 근무하는 사람이 4주 동안 빠짐없이 일하면 모두 몇 시간인가?","choices":["60시간","50시간","45시간","75시간"],"answer":0,"explanation":"3시간 × 5일 × 4주 = 60시간입니다."},{"type":"mc","question":"하루 4시간씩 월요일·수요일·금요일(주 3일) 근무하면 한 주에 몇 시간인가?","choices":["8시간","12시간","15시간","16시간"],"answer":1,"explanation":"4시간 × 3일 = 주 12시간입니다."},{"type":"ox","question":"하루 4시간씩 주 3일 근무하면 4주 동안 모두 36시간 일하게 된다.","choices":["O","X"],"answer":1,"explanation":"4시간 × 3일 × 4주 = 48시간입니다."},{"type":"mc","question":"시급이 10,570원일 때 하루 3시간 일하면 하루 임금은 얼마인가?","choices":["21,140원","30,000원","31,710원","42,280원"],"answer":2,"explanation":"10,570원 × 3시간 = 31,710원입니다."},{"type":"mc","question":"시급 10,570원으로 한 달 60시간 일했을 때 주휴수당을 빼고 기본급은 얼마인가?","choices":["634,200원","584,200원","761,040원","126,840원"],"answer":0,"explanation":"10,570원 × 60시간 = 634,200원이 기본급입니다."},{"type":"ox","question":"시급 10,570원으로 한 달 60시간 일하면 주휴수당을 빼고 기본급은 634,200원이다.","choices":["O","X"],"answer":0,"explanation":"10,570원 × 60시간 = 634,200원입니다."},{"type":"mc","question":"기본급 634,200원에 주휴수당 126,840원을 더하면 한 달 활동비는 얼마인가?","choices":["707,040원","761,040원","750,040원","887,880원"],"answer":1,"explanation":"634,200원 + 126,840원 = 761,040원입니다."},{"type":"mc","question":"위 근무 안내에서 점심시간을 빼면 실제 근무시간은 몇 시간인가?","choices":["5시간","6시간","6시간 30분","7시간"],"answer":0,"explanation":"09:30~15:30은 6시간이고, 점심시간 1시간을 빼면 5시간입니다.","box":{"title":"하루 근무 안내","lines":["근무일시: 12월 18일(금) 09:30 ~ 15:30","점심시간: 12:00 ~ 13:00 (근무시간에서 제외)"]}},{"type":"ox","question":"오전 9시부터 낮 12시까지, 오후 1시부터 오후 5시까지 근무하면 하루 근무시간은 모두 7시간이다.","choices":["O","X"],"answer":0,"explanation":"오전 3시간 + 오후 4시간 = 7시간입니다."},{"type":"mc","question":"위 안내를 보고 오전 11시 50분에 도착했다. 알맞은 것은?","choices":["업무시간이므로 바로 접수할 수 있다.","점심시간이므로 접수할 수 없다.","오후 1시가 지나야만 접수할 수 있다.","오전에는 접수를 받지 않는다."],"answer":0,"explanation":"11시 50분은 업무시간(09:00~18:00) 안이고 점심시간 전이므로 접수할 수 있습니다.","box":{"title":"민원실 안내","lines":["업무시간: 09:00 ~ 18:00","점심시간: 12:00 ~ 13:00"]}},{"type":"mc","question":"‘2027년 1월 1일 기준 만 60세 이상’이라는 조건의 뜻으로 알맞은 것은?","choices":["나이와 상관없이 누구나 된다.","2027년 12월 31일에 만 60세가 되는 사람까지 포함한다.","2026년 1월 1일 기준으로 60세인 사람만 된다.","2027년 1월 1일에 만 60세가 되는 사람까지 포함한다."],"answer":3,"explanation":"2027년 1월 1일 기준으로 그날 이미 만 60세 이상인 사람, 즉 1967년 1월 1일 이전 출생자가 대상입니다."},{"type":"ox","question":"‘2027년 1월 1일 기준 만 60세 이상’에는 1967년 12월 31일에 태어난 사람도 포함된다.","choices":["O","X"],"answer":1,"explanation":"1967년 12월 31일생은 2027년 1월 1일 기준으로 만 59세이므로 포함되지 않습니다."},{"type":"mc","question":"위 일정표에서 12월 16일(수)에 확인할 수 있는 것은?","choices":["서류 심사 발표 결과","참여 신청 접수","면접 결과","최종 합격자 발표"],"answer":0,"explanation":"서류 심사 발표가 12월 15일(화)이므로 12월 16일에는 서류 심사 발표 결과를 확인할 수 있습니다.","box":{"title":"전형 일정","lines":["12월 2일(수) ~ 12월 11일(금): 참여 신청 접수","12월 15일(화) 오후 3시: 서류 심사 발표","12월 18일(금): 면접","12월 22일(화): 최종 합격자 발표"]}},{"type":"mc","question":"위 교육 안내의 내용과 다른 것은?","choices":["교육은 4시간 동안 진행된다.","장소는 2층 강당이다.","교육은 오전 9시에 시작한다.","신분증과 필기도구를 가져가야 한다."],"answer":2,"explanation":"교육은 오후 1시부터 5시까지이므로 오전 9시 시작이 아닙니다.","box":{"title":"교육 안내","lines":["교육일: 12월 18일(금) 오후 1시 ~ 5시","장소: 2층 강당","준비물: 신분증, 필기도구"]}},{"type":"ox","question":"오후 1시부터 오후 5시까지는 모두 4시간이다.","choices":["O","X"],"answer":0,"explanation":"13:00부터 17:00까지이므로 4시간입니다."},{"type":"mc","question":"오후 3시를 24시간제로 바르게 나타낸 것은?","choices":["03:00","13:00","15:00","17:00"],"answer":2,"explanation":"오후 3시는 12시에 3시간을 더해 15:00으로 씁니다."},{"type":"ox","question":"24시간제로 17:30은 오전 7시 30분을 뜻한다.","choices":["O","X"],"answer":1,"explanation":"17시는 오후 5시이므로 17:30은 오후 5시 30분입니다."},{"type":"mc","question":"위 주간 일정표에서 수요일에 하는 일은?","choices":["도서관 정리","우체국 분류","민원실 안내","복지관 안내"],"answer":1,"explanation":"일정표에서 수요일은 ‘우체국 분류’입니다.","box":{"title":"주간 일정표","lines":["월요일: 도서관 정리","화요일: 민원실 안내","수요일: 우체국 분류","목요일: 복지관 안내","금요일: 교육"]}},{"type":"mc","question":"위 근무 시간표에서 쉬는 시간(휴게시간 + 점심시간)은 모두 얼마인가?","choices":["45분","1시간","1시간 15분","1시간 30분"],"answer":2,"explanation":"휴게시간 15분 + 점심시간 1시간 = 1시간 15분입니다.","box":{"title":"하루 시간표","lines":["09:00 ~ 10:00 업무","10:00 ~ 10:15 휴게","10:15 ~ 12:00 업무","12:00 ~ 13:00 점심","13:00 ~ 15:00 업무"]}},{"type":"ox","question":"12월 22일(화)이 면접일이면 그 전날은 12월 21일(월)이다.","choices":["O","X"],"answer":0,"explanation":"화요일의 전날은 월요일이므로 12월 21일(월)입니다."},{"type":"mc","question":"한 달 동안 식비 45만원, 교통비 8만원, 약값 7만원을 썼다. 모두 합하면 얼마인가?","choices":["60만원","55만원","50만원","65만원"],"answer":0,"explanation":"45만원 + 8만원 + 7만원 = 60만원입니다."},{"type":"ox","question":"12월 18일(금)부터 3일 뒤는 12월 21일(월)이다.","choices":["O","X"],"answer":0,"explanation":"금요일에서 사흘 뒤는 월요일이고, 날짜는 18일 + 3일 = 21일입니다."},{"type":"mc","question":"오늘은 12월 16일(수)이고 접수 마감일은 12월 18일(금)이다. 마감일까지 남은 날은 며칠인가?","choices":["1일","2일","3일","4일"],"answer":1,"explanation":"16일에서 18일까지는 이틀(2일) 남았습니다."},{"type":"mc","question":"10시 40분에 시작해 11시 25분에 끝났다. 걸린 시간은?","choices":["35분","40분","55분","45분"],"answer":3,"explanation":"10시 40분에서 11시까지 20분, 11시에서 11시 25분까지 25분, 모두 45분입니다."},{"type":"ox","question":"1시간 30분은 90분이다.","choices":["O","X"],"answer":0,"explanation":"1시간은 60분이므로 60분 + 30분 = 90분입니다."},{"type":"mc","question":"1시간 20분에 45분을 더하면 모두 얼마인가?","choices":["2시간 5분","1시간 55분","2시간 15분","2시간 25분"],"answer":0,"explanation":"20분 + 45분 = 65분 = 1시간 5분이므로, 1시간 + 1시간 5분 = 2시간 5분입니다."},{"type":"mc","question":"한 통에 400원인 주민등록등본을 3통 발급받으면 수수료는 모두 얼마인가?","choices":["800원","1,600원","1,500원","1,200원"],"answer":3,"explanation":"400원 × 3통 = 1,200원입니다."},{"type":"ox","question":"수수료가 한 통에 200원인 무인민원발급기에서 등본 3통을 뽑으면 700원이다.","choices":["O","X"],"answer":1,"explanation":"200원 × 3통 = 600원입니다."},{"type":"mc","question":"5,000원을 내고 1,200원짜리와 2,300원짜리를 샀다. 거스름돈은 얼마인가?","choices":["1,500원","1,000원","2,000원","2,500원"],"answer":0,"explanation":"1,200원 + 2,300원 = 3,500원이고, 5,000원 - 3,500원 = 1,500원입니다."},{"type":"mc","question":"한 달 활동비 761,040원을 4주로 똑같이 나누면 1주일 금액은 얼마인가?","choices":["152,208원","180,000원","190,260원","200,000원"],"answer":2,"explanation":"761,040원 ÷ 4 = 190,260원입니다."},{"type":"mc","question":"선착순 40명을 모집하는데 지금까지 27명이 접수했다. 남은 자리는 몇 자리인가?","choices":["12자리","14자리","13자리","15자리"],"answer":2,"explanation":"40명 - 27명 = 13자리 남았습니다."},{"type":"ox","question":"참여자 50명 중 8명이 결석했다면 출석률은 84%이다.","choices":["O","X"],"answer":0,"explanation":"출석한 사람은 42명이고, 42 ÷ 50 = 0.84, 즉 84%입니다."},{"type":"mc","question":"참여자 50명 중 40명이 교육을 받았다. 받지 않은 사람은 몇 %인가?","choices":["10%","20%","15%","25%"],"answer":1,"explanation":"받지 않은 사람은 10명이므로 10 ÷ 50 = 0.20, 즉 20%입니다."},{"type":"mc","question":"본인이 직접 가지 못해 다른 사람이 대신 서류를 제출할 때 필요한 문서는?","choices":["재직증명서","위임장","납세증명서","건강진단서"],"answer":1,"explanation":"대리 신청 때는 위임장과 신분증이 필요합니다."},{"type":"ox","question":"위임장은 본인이 직접 가지 못하고 다른 사람에게 일을 맡길 때 작성하는 문서이다.","choices":["O","X"],"answer":0,"explanation":"위임장은 본인을 대신해 업무를 처리할 사람에게 권한을 맡긴다는 문서입니다."},{"type":"mc","question":"한 세대 전체 구성원의 현황을 확인하려면 어떤 서류를 발급받아야 하는가?","choices":["가족관계증명서","주민등록초본","주민등록등본","인감증명서"],"answer":2,"explanation":"등본은 한 세대 전체 구성원의 기록을 보여 주며, 초본은 한 사람 개인의 기록을 중심으로 보여 줍니다."},{"type":"ox","question":"주민등록등본에는 혈액형과 병력도 함께 적힌다.","choices":["O","X"],"answer":1,"explanation":"등본에는 세대 구성원, 세대주와의 관계, 주소, 전입일 등이 기록되며 혈액형·병력은 없습니다."},{"type":"mc","question":"시청·구청에 신고해 두고 증명서를 발급받는 도장을 무엇이라고 하는가?","choices":["막도장","인감도장","회사 직인","서명도장"],"answer":1,"explanation":"인감도장은 관할 시청·구청에 신고한 도장으로, 인감증명서 발급에 쓰입니다."},{"type":"mc","question":"‘확정일자’의 뜻으로 알맞은 것은?","choices":["집을 고칠 수 있는 날짜","임대차 계약서에 계약 날짜를 확정해 주는 것","이삿짐을 옮기는 날짜","집세를 내는 날짜"],"answer":1,"explanation":"확정일자는 임대차 계약서에 계약한 날짜를 관공서가 확정해 주는 것으로, 보증금 보호에 도움이 됩니다."},{"type":"ox","question":"확정일자는 주민센터나 법원(등기소)에서 임대차계약서에 받을 수 있다.","choices":["O","X"],"answer":0,"explanation":"확정일자는 주민센터, 시·군·구청, 법원·등기소 등에서 받을 수 있습니다."},{"type":"mc","question":"민원을 접수하고 받은 접수증이나 영수증은 어떻게 하는 것이 좋은가?","choices":["버리지 말고 보관하거나 사진으로 남긴다.","구겨서 주머니에 넣는다.","바로 버린다.","남에게 준다."],"answer":0,"explanation":"접수증·영수증은 나중에 진행 상황을 확인하거나 문제가 생겼을 때 증빙이 되므로 보관합니다."},{"type":"mc","question":"안내문에서 ‘지참’의 뜻으로 알맞은 것은?","choices":["미리 내야 할 돈","갈 수 없는 날","꼭 해야 할 일","가지고 와야 할 물건"],"answer":3,"explanation":"‘지참’은 신분증처럼 가지고 와야 할 물건을 뜻합니다."},{"type":"ox","question":"안내문에 ‘오전 9시 ~ 오후 6시’라고 적혀 있으면 오전 9시부터 다음 날 오전 6시까지 운영한다는 뜻이다.","choices":["O","X"],"answer":1,"explanation":"‘오전 9시 ~ 오후 6시’는 09:00부터 18:00까지 운영한다는 뜻입니다."},{"type":"mc","question":"위 공고문에서 확인할 수 없는 것은?","choices":["모집 인원","신청 자격","면접 날짜","활동비 금액"],"answer":3,"explanation":"공고문에는 모집 인원, 신청 자격, 접수 기간, 면접 날짜가 있지만 활동비 금액은 나와 있지 않습니다.","box":{"title":"모집 공고","lines":["모집 인원: 20명","신청 자격: 만 60세 이상","접수 기간: 12월 1일 ~ 12월 10일","면접 날짜: 12월 15일"]}}]},{"id":"life","no":"5","label":"금융·복지","name":"디지털 금융 · 생활법률 · 복지 상식","desc":"무인민원발급기·키오스크·모바일신분증, 메신저피싱·원격제어앱 사기 예방, 기초연금·노인장기요양보험·긴급복지·129/112/119, 소비·계약 주의사항","questions":[{"type":"mc","question":"무인민원발급기에서 발급받을 수 있는 서류로 알맞은 것은?","choices":["운전면허증 신규 발급","주민등록등본·초본, 가족관계증명서 등","여권 신규 발급","주민등록증 새로 만들기"],"answer":1,"explanation":"무인민원발급기에서는 주민등록등·초본, 가족관계증명서, 건강보험 자격확인서 등 여러 서류를 뽑을 수 있습니다."},{"type":"ox","question":"무인민원발급기는 주민센터뿐 아니라 병원이나 역사 등에 설치된 곳도 있다.","choices":["O","X"],"answer":0,"explanation":"무인민원발급기는 주민센터 외에도 병원·역사·구청 등 사람이 많이 오가는 곳에 설치되어 있습니다."},{"type":"mc","question":"무인민원발급기를 이용할 때 본인 확인 방법으로 알맞은 것은?","choices":["비밀번호만 입력한다.","이름만 입력한다.","신분증(주민등록증·운전면허증·여권)을 제시하거나 지문을 인식한다.","전화번호만 입력한다."],"answer":2,"explanation":"무인민원발급기는 신분증 제시나 지문 인식으로 본인 확인을 합니다."},{"type":"ox","question":"무인민원발급기에서 다른 사람의 주민등록증을 빌려 서류를 발급받아도 된다.","choices":["O","X"],"answer":1,"explanation":"본인 확인을 거쳐야 하므로 남의 신분증으로 발급받는 것은 안 되며, 처벌 대상이 될 수 있습니다."},{"type":"mc","question":"무인민원발급기 화면의 글씨가 작아 잘 안 보일 때 알맞은 행동은?","choices":["아무 버튼이나 누른다.","포기하고 집에 간다.","화면 확대(돋보기) 버튼을 누르거나 직원에게 도움을 요청한다.","기계를 손으로 두드린다."],"answer":2,"explanation":"화면 확대 버튼을 이용하거나, 어려우면 직원에게 도움을 요청하면 됩니다."},{"type":"ox","question":"무인민원발급기에서 뽑은 서류를 기계 위에 두고 와도 개인정보가 새지 않아 괜찮다.","choices":["O","X"],"answer":1,"explanation":"주민등록번호 등이 담긴 서류를 기계에 두고 가면 개인정보가 노출될 수 있으므로 반드시 챙깁니다."},{"type":"mc","question":"키오스크(무인 주문기) 앞에서 사용법을 모르겠을 때 알맞은 행동은?","choices":["큰 글씨·쉬운 화면 설정을 찾거나 직원 호출 버튼을 누른다.","옆 사람에게 카드 비밀번호를 알려주고 대신 누르게 한다.","화면을 손으로 세게 두드린다.","줄을 서지 않고 앞사람 화면을 들여다본다."],"answer":0,"explanation":"키오스크가 어려우면 큰 글씨·쉬운 화면 설정을 이용하거나 직원 호출 버튼으로 도움을 요청합니다."},{"type":"ox","question":"키오스크에서 카드로 결제할 때 비밀번호를 옆 사람에게 보여도 괜찮다.","choices":["O","X"],"answer":1,"explanation":"카드 비밀번호는 다른 사람이 보지 못하게 가리고 입력해야 합니다."},{"type":"mc","question":"모바일신분증을 안전하게 사용하는 방법으로 알맞은 것은?","choices":["다른 사람 명의의 휴대폰으로 발급받는다.","본인 명의 스마트폰에서 본인 인증을 거쳐 발급받고 화면 잠금을 설정한다.","화면 캡처본을 저장해 두고 보여준다.","비밀번호를 0000으로 정한다."],"answer":1,"explanation":"모바일신분증은 본인 명의 휴대폰에서 본인 인증을 거쳐 발급하고 화면 잠금을 설정해야 안전합니다."},{"type":"ox","question":"모바일신분증은 화면을 캡처한 이미지로 제시해도 항상 실제와 같은 효력이 인정된다.","choices":["O","X"],"answer":1,"explanation":"모바일신분증은 앱 화면으로 실시간 확인하며, 캡처본은 위·변조 위험 때문에 인정되지 않을 수 있습니다."},{"type":"ox","question":"모바일운전면허증은 실물 운전면허증과 달리 신분증으로 쓸 수 없다.","choices":["O","X"],"answer":1,"explanation":"모바일운전면허증은 실물 운전면허증과 동일한 효력이 인정됩니다."},{"type":"ox","question":"스마트폰이 없으면 다른 사람의 휴대폰에 내 모바일신분증을 대신 발급받아 두면 된다.","choices":["O","X"],"answer":1,"explanation":"모바일신분증은 반드시 본인 명의의 스마트폰에 발급해야 합니다."},{"type":"mc","question":"메신저피싱의 대표적인 수법은?","choices":["관공서 게시판에 공고를 올린다.","은행 창구에서 직접 대출을 권유한다.","자녀·지인을 사칭해 ‘휴대폰이 고장 났다’며 다른 번호로 연락해 돈을 요구한다.","가족이 직접 찾아와 돈을 달라고 한다."],"answer":2,"explanation":"메신저피싱은 자녀·지인을 사칭해 휴대폰 고장·교통사고 등을 핑계로 송금을 요구하는 사기입니다."},{"type":"ox","question":"자녀 이름으로 ‘휴대폰이 고장 나서 새 번호로 연락했다’며 송금을 요구하면 일단 돈을 보내고 나중에 확인한다.","choices":["O","X"],"answer":1,"explanation":"자녀를 사칭한 메신저피싱일 수 있으므로 송금 전에 원래 자녀 번호로 직접 확인해야 합니다."},{"type":"mc","question":"자녀를 사칭한 메신저피싱이 의심될 때 알맞은 행동은?","choices":["문자로만 계속 물어본다.","상대가 시키는 대로 송금한다.","원래 알고 있던 자녀 전화번호로 직접 전화해 확인한다.","주변 사람에게 돈을 빌려 보낸다."],"answer":2,"explanation":"메신저 대화가 아니라 평소 알고 있는 자녀 번호로 직접 전화해 확인해야 합니다."},{"type":"mc","question":"‘은행 직원’이 ‘계좌가 이상하니 확인을 위해 휴대폰에 앱을 설치하라’고 한다. 알맞은 행동은?","choices":["설치하고 지시대로 조작한다.","설치를 거부하고 전화를 끊은 뒤 112에 신고한다.","가족에게 설치를 부탁한다.","앱스토어 댓글을 확인한 뒤 설치한다."],"answer":1,"explanation":"원격제어 앱 설치를 유도하는 보이스피싱이므로 설치하지 말고 전화를 끊고 112에 신고합니다."},{"type":"ox","question":"원격제어 앱은 상대방이 내 휴대폰 화면을 볼 수 없게 막아 주는 안전한 앱이다.","choices":["O","X"],"answer":1,"explanation":"원격제어 앱은 다른 사람이 내 휴대폰 화면을 보고 조작할 수 있게 해 주므로 사기가 의심되면 절대 설치하지 않습니다."},{"type":"mc","question":"다음 중 원격제어 앱에 해당하는 것은?","choices":["퀵서포트·AnyDesk","계산기 앱","날씨 앱","달력 앱"],"answer":0,"explanation":"퀵서포트, AnyDesk, TeamViewer 등은 다른 사람이 원격으로 기기를 조작하게 하는 앱입니다."},{"type":"mc","question":"원격제어 앱을 이미 설치해 버렸을 때 가장 먼저 할 조치는?","choices":["비행기 모드를 켜거나 데이터를 끄고, 앱을 삭제한 뒤 은행과 112에 알린다.","앱을 그대로 두고 은행에만 전화한다.","휴대폰을 꺼 두고 아무에게도 말하지 않는다.","다른 사람에게 휴대폰을 준다."],"answer":0,"explanation":"인터넷 연결을 끊고 앱을 삭제한 뒤, 은행과 112에 알려 피해를 막아야 합니다."},{"type":"ox","question":"보이스피싱 피해를 입으면 즉시 112에 신고하고, 해당 은행에 지급정지를 요청한다.","choices":["O","X"],"answer":0,"explanation":"피해 발생 즉시 112 신고와 은행 지급정지 요청이 피해를 줄이는 가장 빠른 방법입니다."},{"type":"mc","question":"보이스피싱을 예방하는 원칙으로 알맞은 것은?","choices":["의심스러워도 일단 안내에 따라 송금한다.","출처가 분명하지 않은 전화로는 계좌 이체나 앱 설치를 하지 않는다.","전화로 알려준 링크를 눌러 앱을 설치한다.","신분증 사진을 먼저 보낸다."],"answer":1,"explanation":"출처가 불분명한 전화로는 계좌 이체·앱 설치를 하지 말고, 의심되면 전화를 끊고 112에 신고합니다."},{"type":"ox","question":"금융감독원을 사칭하며 ‘대포통장 명의 확인을 위해 신분증 사진을 보내라’고 하면 보내도 된다.","choices":["O","X"],"answer":1,"explanation":"금융감독원 등 공공기관은 신분증 사진을 요구하지 않으므로 사기로 의심하고 알리지 않습니다."},{"type":"mc","question":"기초연금을 받을 수 있는 연령은?","choices":["만 65세 이상","만 62세 이상","만 60세 이상","만 70세 이상"],"answer":0,"explanation":"기초연금은 만 65세 이상이면서 소득인정액이 선정기준액 이하인 어르신에게 지급합니다."},{"type":"ox","question":"기초연금은 소득인정액이 선정기준액 이하인 어르신에게 지급된다.","choices":["O","X"],"answer":0,"explanation":"기초연금은 만 65세 이상 중 가구의 소득인정액이 선정기준액 이하이면 받을 수 있습니다."},{"type":"mc","question":"2026년 기초연금 선정기준액(배우자가 없는 단독가구)은 월 소득인정액 얼마 이하인가?","choices":["월 150만원","월 247만원","월 200만원","월 395만 2천원"],"answer":1,"explanation":"2026년 선정기준액은 단독가구 월 247만원, 부부가구 월 395만 2천원입니다."},{"type":"ox","question":"기초연금은 부부가 함께 받으면 각각 20%씩 감액된다.","choices":["O","X"],"answer":0,"explanation":"부부 둘 다 기초연금 수급자이면 각각 20%씩 감액되어 부부 합계 최대 559,520원입니다."},{"type":"mc","question":"2026년 기초연금 기준연금액(한 사람이 받을 수 있는 최대 금액)은?","choices":["월 349,700원","월 290,000원","월 500,000원","월 761,040원"],"answer":0,"explanation":"2026년 기준연금액은 월 349,700원이며, 소득·국민연금에 따라 달라질 수 있습니다."},{"type":"ox","question":"기초연금을 받으려면 주소지 주민센터(행정복지센터)나 국민연금공단에 신청해야 한다.","choices":["O","X"],"answer":0,"explanation":"기초연금은 주소지 읍·면·동 주민센터 또는 국민연금공단 지사에서 신청합니다."},{"type":"mc","question":"노인장기요양보험 대상으로 알맞은 것은?","choices":["만 65세 이상 어르신 또는 65세 미만의 노인성 질병이 있는 사람","만 18세 이상 모든 국민","소득이 없는 60세 이상만","병원에 입원한 사람만"],"answer":0,"explanation":"노인장기요양보험은 65세 이상 또는 65세 미만의 노인성 질병으로 일상생활이 어려운 사람이 신청합니다."},{"type":"ox","question":"노인장기요양보험 등급 판정을 받으면 재가급여나 시설급여를 이용할 수 있다.","choices":["O","X"],"answer":0,"explanation":"등급 판정을 받으면 방문요양·주간보호 같은 재가급여 또는 요양시설의 시설급여를 이용할 수 있습니다."},{"type":"mc","question":"노인장기요양보험의 등급 체계로 알맞은 것은?","choices":["1~3등급만 있다.","1~5등급과 인지지원등급","1~10등급","등급이 없다."],"answer":1,"explanation":"장기요양등급은 1~5등급과 인지지원등급으로 나뉩니다."},{"type":"ox","question":"노인장기요양보험 본인부담률은 재가급여 50%, 시설급여 70%이다.","choices":["O","X"],"answer":1,"explanation":"일반 대상자의 본인부담률은 재가급여 15%, 시설급여 20%입니다."},{"type":"mc","question":"노인장기요양보험에 대해 문의하려면 어디로 전화하는 것이 가장 알맞은가?","choices":["129","118","1372","1577-1006"],"answer":3,"explanation":"1577-1006은 국민건강보험공단 노인장기요양보험 상담 번호입니다."},{"type":"mc","question":"갑자기 생계가 어려워지거나 병원비가 감당되지 않을 때 상담할 수 있는 긴급복지 신청·상담 번호는?","choices":["129","119","112","1372"],"answer":0,"explanation":"129 보건복지상담센터에서 긴급복지지원 신청과 복지 상담을 받을 수 있습니다."},{"type":"ox","question":"갑자기 병원비가 감당되지 않거나 월세·생계가 곤란한 위기 상황이면 129에 긴급복지 상담을 받을 수 있다.","choices":["O","X"],"answer":0,"explanation":"갑작스러운 위기 상황에서는 129 보건복지상담센터나 주민센터로 긴급복지지원을 신청할 수 있습니다."},{"type":"mc","question":"화재·구급 등 응급 상황을 신고하는 번호는?","choices":["112","119","129","118"],"answer":1,"explanation":"화재·구급·응급 구조는 119로 신고합니다."},{"type":"ox","question":"보이스피싱 등 범죄 피해를 신고할 때는 112로 전화한다.","choices":["O","X"],"answer":0,"explanation":"경찰 신고 번호는 112이며, 보이스피싱 피해 신고도 112로 합니다."},{"type":"mc","question":"노인학대 신고·상담을 받을 수 있는 대표 번호는?","choices":["129","1577-1006","1577-1389","1332"],"answer":2,"explanation":"1577-1389는 노인보호전문기관 노인학대 상담 번호이며 112로도 신고할 수 있습니다."},{"type":"ox","question":"노인학대를 발견하면 112나 노인보호전문기관에 신고할 수 있다.","choices":["O","X"],"answer":0,"explanation":"노인학대를 발견하면 112 또는 노인보호전문기관(1577-1389)에 신고합니다."},{"type":"mc","question":"물건을 샀는데 문제가 생겼을 때 상담할 수 있는 소비자상담 전화는?","choices":["118","129","1372","1577-1006"],"answer":2,"explanation":"1372는 공정거래위원회 1372소비자상담센터입니다."},{"type":"ox","question":"방문판매나 전화권유판매로 산 물건은 한 번 사면 어떤 경우에도 계약을 취소할 수 없다.","choices":["O","X"],"answer":1,"explanation":"방문판매·전화권유판매는 계약서를 받은 날부터 14일 이내에 청약철회를 할 수 있습니다."},{"type":"mc","question":"방문판매로 계약했을 때 청약철회(계약 취소)를 할 수 있는 기간은 계약서를 받은 날부터 며칠 이내인가?","choices":["3일","7일","30일","14일"],"answer":3,"explanation":"방문판매 등은 계약서를 받은 날부터 14일 이내에 청약철회를 할 수 있습니다."},{"type":"ox","question":"인터넷 쇼핑몰에서 산 물건은 받은 날부터 7일 이내에 청약철회가 가능하지만, 맞춤 제작이나 개봉한 음식 등은 예외가 있다.","choices":["O","X"],"answer":0,"explanation":"전자상거래는 원칙적으로 물건을 받은 날부터 7일 이내 청약철회가 가능하며, 법에서 정한 예외가 있습니다."},{"type":"mc","question":"‘무료 상품권에 당첨됐으니 수수료를 먼저 보내라’는 전화를 받았다. 알맞은 행동은?","choices":["수수료를 먼저 보낸다.","가족이 확인하니 보낸다고 응한다.","당첨금을 받은 뒤 수수료를 보낸다.","송금하지 않고 112 또는 1372에 상담한다."],"answer":3,"explanation":"상품권·당첨금을 미끼로 수수료를 먼저 요구하는 것은 대표적인 사기이므로 송금하지 않고 신고합니다."},{"type":"mc","question":"‘원금 보장, 고수익 보장’을 하며 투자를 권유하는 전화가 왔다. 알맞은 행동은?","choices":["원금 보장이면 안전하므로 전 재산을 넣는다.","현금으로만 넣는다.","가족 몰래 넣는다.","사기일 가능성이 크므로 응하지 않고 112나 1332에 신고한다."],"answer":3,"explanation":"원금과 고수익을 보장하는 투자 권유는 사기일 가능성이 높으므로 응하지 않고 신고합니다."},{"type":"ox","question":"계약서에 서명하기 전에 내용을 꼼꼼히 읽고, 빈칸이 있는 계약서에는 서명하지 않는다.","choices":["O","X"],"answer":0,"explanation":"빈칸이 있는 계약서에 서명하면 나중에 불리한 내용이 채워질 수 있으므로 서명하지 않습니다."},{"type":"mc","question":"신용카드를 잃어버렸을 때 가장 먼저 할 일은?","choices":["다음 날 은행에 간다.","경찰서에만 알리고 기다린다.","누가 쓰는지 지켜본다.","카드사에 분실 신고를 해 사용을 정지한다."],"answer":3,"explanation":"카드를 잃어버리면 즉시 카드사에 분실 신고를 해 부정 사용을 막아야 합니다."},{"type":"ox","question":"대출을 받으려면 ‘신용을 높이려면 선입금하라’는 말을 듣고 먼저 송금한다.","choices":["O","X"],"answer":1,"explanation":"대출 빙자 사기이며, 어떤 명목으로든 먼저 송금을 요구하면 사기로 의심해야 합니다."},{"type":"mc","question":"임대차 보증금을 안전하게 지키려면 어떻게 하는 것이 좋은가?","choices":["계약서만 갖고 있으면 된다.","현금으로만 주고 영수증을 받지 않는다.","집주인에게만 맡긴다.","전입신고를 하고 계약서에 확정일자를 받는다."],"answer":3,"explanation":"전입신고와 확정일자를 받아 두면 임대차 보증금에 대한 우선변제권을 주장할 수 있습니다."},{"type":"ox","question":"집을 계약하기 전에 등기부등본으로 소유자와 근저당 설정 여부를 확인하는 것이 좋다.","choices":["O","X"],"answer":0,"explanation":"등기부등본을 확인하면 집주인과 근저당·압류 여부를 알 수 있어 보증금 피해를 예방할 수 있습니다."}]}]}],"links":{"s11":"11.html","s12":"12.html","s14":"14.html","s15":"15.html","s16":"16.html","index":"index.html"}};</script>
+<script>
+/* 공통 도구: 저장소·오답 노트 규칙·문제 카드·오답 복습 엔진 */
+var NUMS = ['①', '②', '③', '④', '⑤', '⑥'];
+var ZOOMS = [1, 1.15, 1.3];
+var ZOOM_NAMES = ['보통', '크게', '아주 크게'];
+
+var LS = {
+  get: function (k, def) {
+    try { var v = localStorage.getItem(k); if (v == null) return def; var o = JSON.parse(v); return o == null ? def : o; }
+    catch (e) { return def; }
+  },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+function shuffle(n) {
+  var a = []; for (var i = 0; i < n; i++) a.push(i);
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+
+/* ---------- 세트 저장소: 풀이(ans)와 오답 노트(wr) ---------- */
+function SetStore(key) { this.key = key; this.load(); }
+SetStore.prototype.load = function () {
+  this.ans = LS.get('snr27:' + this.key + ':ans', {});
+  this.wr = LS.get('snr27:' + this.key + ':wr', {});
+  if (typeof this.ans !== 'object' || Array.isArray(this.ans)) this.ans = {};
+  if (typeof this.wr !== 'object' || Array.isArray(this.wr)) this.wr = {};
+};
+SetStore.prototype.saveAns = function () { LS.set('snr27:' + this.key + ':ans', this.ans); };
+SetStore.prototype.saveWr = function () { LS.set('snr27:' + this.key + ':wr', this.wr); };
+/* 오답 노트 규칙: 틀리면 n+1·s=0·g=0, 기록이 있고 졸업 전이면 맞힐 때 s+1, s>=2면 졸업 */
+SetStore.prototype.record = function (qid, correct, choice) {
+  var r = this.wr[qid], ev = '';
+  if (!correct) {
+    r = r || { n: 0, s: 0, g: 0, st: 0 };
+    r.n = (r.n || 0) + 1; r.s = 0; r.g = 0; r.p = choice; r.d = today();
+    this.wr[qid] = r; ev = 'wrong';
+  } else if (r && !r.g) {
+    r.s = (r.s || 0) + 1;
+    if (r.s >= 2) { r.g = 1; r.st = 0; ev = 'grad'; } else { ev = 'step'; }
+  }
+  this.saveWr();
+  return ev;
+};
+SetStore.prototype.toggleStar = function (qid) {
+  var r = this.wr[qid] || { n: 0, s: 0, g: 0, st: 0 };
+  r.st = r.st ? 0 : 1;
+  if (r.st && r.g) { r.g = 0; r.s = 0; } /* 졸업한 문제에 ★을 다시 달면 복습할 문제로 돌아온다 */
+  this.wr[qid] = r; this.saveWr();
+  return r.st;
+};
+function isDue(r) { return !!r && !r.g && ((r.n || 0) > 0 || !!r.st); }
+
+/* ---------- 문제 카드 ----------
+   o: { item, disp(보기 순서: 화면칸→원래번호), chosen(원래번호|undefined), ctx('study'|'review'), countHtml, chips, retry, recHtml } */
+function cardHtml(o) {
+  var it = o.item, q = it.q, ox = q.type === 'ox';
+  var disp = o.disp || q.choices.map(function (_, i) { return i; });
+  var answered = o.chosen !== undefined && o.chosen !== null;
+  var rec = it.st.wr[it.qid];
+  var h = '<article class="qcard" data-k="' + esc(it.k) + '">';
+  h += '<div class="qmeta">' + (o.chips || '') + '<span class="chip chip-type">' + (ox ? 'O · X' : '4지선다') + '</span>';
+  if (q.section && o.ctx === 'study') h += '<span class="chip chip-sec">' + esc(q.section) + '</span>';
+  if (rec && rec.n > 0) h += '<span class="chip chip-wrong">지난 오답 ' + rec.n + '회</span>';
+  if (rec && rec.g) h += '<span class="chip chip-grad">졸업</span>';
+  h += '</div>';
+  h += '<div class="qtop"><span class="qcount">' + (o.countHtml || '') + '</span>' +
+    '<button type="button" class="star-btn" data-act="star" data-k="' + esc(it.k) + '" aria-pressed="' + (rec && rec.st ? 'true' : 'false') + '">' +
+    (rec && rec.st ? '★ 헷갈림' : '☆ 헷갈림') + '</button></div>';
+  h += '<p class="qtext">' + esc(q.question) + '</p>';
+  if (q.box) {
+    h += '<div class="passage"><div class="passage-title">' + esc(q.box.title || '자료') + '</div>' +
+      (q.box.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+  }
+  h += '<div class="choices' + (ox ? ' ox' : '') + '">';
+  disp.forEach(function (orig, d) {
+    var cls = 'choice' + (ox ? ' ox-btn' : ''), mark = '';
+    if (answered) {
+      if (orig === q.answer) { cls += ' correct'; mark = '<span class="cmark ok">정답</span>'; }
+      else if (orig === o.chosen) { cls += ' wrong'; mark = '<span class="cmark no">내 답</span>'; }
+    }
+    h += '<button type="button" class="' + cls + '" data-act="choose" data-k="' + esc(it.k) + '" data-d="' + d + '" data-o="' + orig + '"' + (answered ? ' disabled' : '') + '>';
+    if (ox) {
+      var t = q.choices[orig];
+      h += '<span class="ox-art">' + esc(t) + '</span><span class="ox-sub">' + (t === 'O' ? '맞다' : t === 'X' ? '아니다' : '') + '</span>' + mark;
+    } else {
+      h += '<span class="choice-num">' + NUMS[d] + '</span><span class="choice-text">' + esc(q.choices[orig]) + '</span>' + mark;
+    }
+    h += '</button>';
+  });
+  h += '</div>';
+  if (answered) {
+    var ok = o.chosen === q.answer;
+    var ad = disp.indexOf(q.answer);
+    h += '<div class="feedback ' + (ok ? 'ok' : 'no') + '">';
+    h += '<div class="fb-title">' + (ok ? '✔ 정답입니다!' : '✘ 아쉬워요. 다시 확인해요.') + '</div>';
+    h += '<div class="fb-ans">정답: ' + (ox ? esc(q.choices[q.answer]) : NUMS[ad] + ' ' + esc(q.choices[q.answer])) + '</div>';
+    h += '<div class="fb-exp"><span class="fb-label">해설</span>' + esc(q.explanation) + '</div>';
+    if (o.recHtml) h += o.recHtml;
+    if (o.retry) h += '<button type="button" class="retry-btn" data-act="retry" data-k="' + esc(it.k) + '">↺ 이 문제 다시 풀기</button>';
+    h += '</div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+/* ---------- 오답 복습 엔진 ----------
+   cfg: { pool:[item], groups:[{id,label}], groupOf(item), filters:[{id,label,fn(r)}], defFilter, ui(obj), saveUi(),
+          stage(el), navbar(api), chipsFor(item), onChange(), homeTitle, emptyHtml, groupWord } */
+function Reviewer(cfg) {
+  this.c = cfg;
+  this.ses = null;
+  if (!cfg.ui.rf || !this.filter(cfg.ui.rf)) cfg.ui.rf = cfg.defFilter;
+  if (!cfg.ui.rg) cfg.ui.rg = 'all';
+}
+Reviewer.prototype.filter = function (id) {
+  for (var i = 0; i < this.c.filters.length; i++) if (this.c.filters[i].id === id) return this.c.filters[i];
+  return null;
+};
+Reviewer.prototype.rec = function (it) { return it.st.wr[it.qid]; };
+Reviewer.prototype.match = function (fid, it) { var r = this.rec(it); return !!r && this.filter(fid).fn(r); };
+Reviewer.prototype.dueCount = function () {
+  var n = 0, self = this; this.c.pool.forEach(function (it) { if (isDue(self.rec(it))) n++; }); return n;
+};
+Reviewer.prototype.sorted = function (list) {
+  var self = this;
+  return list.slice().sort(function (a, b) {
+    var na = (self.rec(a) || {}).n || 0, nb = (self.rec(b) || {}).n || 0;
+    if (nb !== na) return nb - na;
+    return a.ord - b.ord;
+  });
+};
+Reviewer.prototype.current = function () {
+  var self = this, ui = this.c.ui;
+  var list = this.c.pool.filter(function (it) {
+    return self.match(ui.rf, it) && (ui.rg === 'all' || self.c.groupOf(it) === ui.rg);
+  });
+  return this.sorted(list);
+};
+Reviewer.prototype.weakest = function () {
+  var self = this, best = null;
+  this.c.groups.forEach(function (g) {
+    var done = 0, ok = 0;
+    self.c.pool.forEach(function (it) {
+      if (self.c.groupOf(it) !== g.id) return;
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    if (done >= 5) {
+      var rate = ok / done;
+      if (!best || rate < best.rate) best = { id: g.id, label: g.label, rate: rate, done: done };
+    }
+  });
+  return best;
+};
+Reviewer.prototype.renderHome = function () {
+  var self = this, c = this.c, ui = c.ui;
+  var due = 0, grad = 0, all = 0;
+  c.pool.forEach(function (it) {
+    var r = self.rec(it); if (!r) return;
+    if (isDue(r)) due++;
+    if (r.g) grad++;
+    if ((r.n || 0) > 0) all++;
+  });
+  var h = '<section class="panel" id="rvHome"><h2>' + esc(c.homeTitle) + '</h2>';
+  h += '<div class="rv-sum"><div class="due"><span>복습할 문제</span><b id="rvDue">' + due + '</b></div>' +
+    '<div class="grad"><span>졸업</span><b id="rvGrad">' + grad + '</b></div>' +
+    '<div><span>오답 기록 전체</span><b id="rvAll">' + all + '</b></div></div>';
+  h += '<p class="note">두 번 연속 맞히면 「졸업」해서 복습할 문제에서 빠져요. 오답 기록(틀린 횟수)은 그대로 남아 횟수별로 다시 볼 수 있어요.</p>';
+  h += '<div class="lbl">무엇을 복습할까요?</div><div class="chips" id="rvFilters">';
+  c.filters.forEach(function (f) {
+    var n = c.pool.filter(function (it) { return self.match(f.id, it); }).length;
+    h += '<button type="button" class="fchip" data-act="rf" data-v="' + f.id + '" aria-pressed="' + (ui.rf === f.id) + '">' + esc(f.label) + '<span class="n">' + n + '</span></button>';
+  });
+  h += '</div>';
+  var weak = this.weakest();
+  h += '<div class="lbl">' + esc(c.groupWord) + '</div><div class="chips" id="rvGroups">';
+  var inF = c.pool.filter(function (it) { return self.match(ui.rf, it); });
+  h += '<button type="button" class="fchip" data-act="rg" data-v="all" aria-pressed="' + (ui.rg === 'all') + '">전체<span class="n">' + inF.length + '</span></button>';
+  c.groups.forEach(function (g) {
+    var n = inF.filter(function (it) { return c.groupOf(it) === g.id; }).length;
+    h += '<button type="button" class="fchip" data-act="rg" data-v="' + esc(g.id) + '" aria-pressed="' + (ui.rg === g.id) + '">' + esc(g.label) +
+      '<span class="n">' + n + '</span>' + (weak && weak.id === g.id ? '<span class="weak">먼저 복습</span>' : '') + '</button>';
+  });
+  h += '</div>';
+  if (weak) h += '<div class="weak-note">가장 약한 ' + esc(c.groupWord) + ': <b>' + esc(weak.label) + '</b> (정답률 ' + Math.round(weak.rate * 100) + '%) — 먼저 복습해 보세요.</div>';
+  var list = this.current();
+  h += '<button type="button" class="btn primary big" data-act="rv-start" id="rvStart"' + (list.length ? '' : ' disabled') + '>▶ 복습 시작 (' + list.length + '문제)</button>';
+  h += '</section>';
+  h += '<section class="panel"><h2>복습 목록 <span style="font-size:14px;color:var(--muted)">' + list.length + '문제 · 틀린 횟수 많은 순</span></h2>';
+  if (!list.length) {
+    var anyRec = c.pool.some(function (it) { return !!self.rec(it); });
+    h += '<div class="empty">' + (anyRec
+      ? '이 조건에 맞는 문제가 없어요.<br>위에서 <b>다른 묶음</b>을 골라 보세요.'
+      : c.emptyHtml) + '</div>';
+  } else {
+    h += '<ol class="rv-list" id="rvList">';
+    list.forEach(function (it, i) {
+      var r = self.rec(it) || {};
+      h += '<li><button type="button" class="rv-row' + (r.g ? ' grad' : '') + '" data-act="rv-from" data-i="' + i + '">' +
+        '<span class="rv-n' + ((r.n || 0) ? '' : ' zero') + '">' + ((r.n || 0) ? r.n + '회' : '★') + '</span>' +
+        '<span class="rv-main"><span class="rv-meta"><span>' + esc(c.rowLabel(it)) + '</span>' +
+        (r.g ? '<span class="g">✔ 졸업</span>' : '') + (r.st ? '<span class="s">★ 헷갈림</span>' : '') + '</span>' +
+        '<span class="rv-q">' + esc(it.q.question) + '</span></span></button></li>';
+    });
+    h += '</ol>';
+  }
+  h += '</section>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: c.homePrev, pos: { top: '도구 · 글자 크기', main: '복습 홈 ▾' },
+    next: { label: '▶ 시작', act: 'rv-start', disabled: !list.length, primary: true }
+  });
+};
+Reviewer.prototype.start = function (list, from) {
+  var perm = {};
+  list.forEach(function (it) { perm[it.k] = it.q.type === 'mc' ? shuffle(it.q.choices.length) : null; });
+  this.ses = { items: list, i: from || 0, perm: perm, res: {}, end: false };
+  this.renderSes(true);
+};
+Reviewer.prototype.renderSes = function (scroll) {
+  var s = this.ses, c = this.c;
+  if (s.end) { this.renderEnd(); return; }
+  var it = s.items[s.i], res = s.res[it.k];
+  var r = this.rec(it) || {};
+  var recHtml = '';
+  if (res) {
+    var t;
+    if (res.ev === 'grad') t = '🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)';
+    else if (!res.ok) t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 다음에 두 번 연속 맞히면 졸업';
+    else if (r.g) t = '이미 졸업한 문제예요 · 틀린 횟수 <b>' + (r.n || 0) + '회</b>';
+    else t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 연속 정답 <b>' + (r.s || 0) + '번</b> — 한 번 더 맞히면 졸업';
+    recHtml = '<div class="fb-rec' + (res.ev === 'grad' ? ' grad' : '') + '">' + t + '</div>';
+  }
+  var done = Object.keys(s.res).length;
+  var h = '<div class="rv-pos"><span>복습 ' + (s.i + 1) + ' / ' + s.items.length + '</span>' +
+    '<div class="bar"><i class="ok" style="width:' + (done / s.items.length * 100) + '%"></i></div>' +
+    '<button type="button" class="fchip" data-act="rv-home">복습 홈</button></div>';
+  h += cardHtml({
+    item: it, disp: s.perm[it.k] || null, chosen: res ? res.o : undefined, ctx: 'review',
+    chips: c.chipsFor(it), countHtml: '', recHtml: recHtml
+  });
+  c.stage.innerHTML = h;
+  var last = s.i === s.items.length - 1;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-prev', disabled: s.i === 0 },
+    pos: { top: '오답 복습', main: '복습 ' + (s.i + 1) + '/' + s.items.length + ' ▾' },
+    next: { label: last ? '결과 보기 →' : '다음 →', act: 'rv-next', primary: true }
+  });
+  if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.choose = function (k, o) {
+  var s = this.ses; if (!s) return;
+  var it = s.items[s.i]; if (it.k !== k || s.res[k]) return;
+  var ok = o === it.q.answer;
+  var ev = it.st.record(it.qid, ok, o);
+  s.res[k] = { o: o, ok: ok, ev: ev };
+  if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+  this.renderSes(false);
+  var fb = document.querySelector('.feedback');
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (this.c.onChange) this.c.onChange();
+};
+Reviewer.prototype.go = function (d) {
+  var s = this.ses; if (!s) return;
+  if (d > 0 && s.i === s.items.length - 1) { s.end = true; this.renderSes(true); return; }
+  s.i = Math.max(0, Math.min(s.items.length - 1, s.i + d));
+  this.renderSes(true);
+};
+Reviewer.prototype.jump = function (i) { var s = this.ses; if (!s) return; s.end = false; s.i = i; this.renderSes(true); };
+Reviewer.prototype.renderEnd = function () {
+  var s = this.ses, c = this.c, ok = 0, no = 0, gr = 0, skip = 0;
+  s.items.forEach(function (it) {
+    var r = s.res[it.k]; if (!r) { skip++; return; }
+    if (r.ok) ok++; else no++;
+    if (r.ev === 'grad') gr++;
+  });
+  var h = '<div class="endcard" id="rvEnd"><h2>복습 한 바퀴 끝!</h2>' +
+    '<div class="nums"><div class="ok"><span>맞힘</span><b>' + ok + '</b></div><div class="no"><span>틀림</span><b>' + no + '</b></div><div><span>졸업</span><b>' + gr + '</b></div></div>' +
+    (skip ? '<p class="note">안 푼 문제 ' + skip + '개는 다음 복습에서 다시 나와요.</p>' : '') +
+    '<div class="btn-row"><button type="button" class="btn danger" data-act="rv-again"' + (no ? '' : ' disabled') + '>틀린 것만 한 바퀴 더 (' + no + ')</button>' +
+    '<button type="button" class="btn primary" data-act="rv-home">복습 홈</button></div></div>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-back' },
+    pos: { top: '오답 복습', main: '결과 ▾' },
+    next: { label: '복습 홈', act: 'rv-home', primary: true }
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.again = function () {
+  var s = this.ses; if (!s) return;
+  var wrong = s.items.filter(function (it) { return s.res[it.k] && !s.res[it.k].ok; });
+  if (wrong.length) this.start(wrong, 0);
+};
+Reviewer.prototype.sheetHtml = function () {
+  var s = this.ses; if (!s) return '';
+  var h = '<div class="panel"><h3>복습 문제 번호</h3><div class="numgrid">';
+  s.items.forEach(function (it, i) {
+    var r = s.res[it.k];
+    h += '<button type="button" class="bubble' + (r ? (r.ok ? ' correct' : ' wrong') : '') + (i === s.i && !s.end ? ' current' : '') +
+      '" data-act="rv-jump" data-i="' + i + '">' + (i + 1) + '</button>';
+  });
+  h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>맞힘</span><span><i class="dot wrong"></i>틀림</span></div></div>';
+  h += '<div class="panel"><button type="button" class="btn" style="width:100%" data-act="rv-home">복습 그만하고 복습 홈으로</button></div>';
+  return h;
+};
+/* 이벤트 처리: 처리했으면 true */
+Reviewer.prototype.handle = function (act, el) {
+  var ui = this.c.ui;
+  switch (act) {
+    case 'rf': ui.rf = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rg': ui.rg = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rv-start': var l = this.current(); if (l.length) this.start(l, 0); return true;
+    case 'rv-from': this.start(this.current(), +el.getAttribute('data-i')); return true;
+    case 'rv-prev': this.go(-1); return true;
+    case 'rv-next': this.go(1); return true;
+    case 'rv-back': if (this.ses) { this.ses.end = false; this.renderSes(true); } return true;
+    case 'rv-jump': this.jump(+el.getAttribute('data-i')); return true;
+    case 'rv-again': this.again(); return true;
+    case 'rv-home': this.ses = null; this.renderHome(); window.scrollTo({ top: 0, behavior: 'instant' }); return true;
+  }
+  return false;
+};
+
+/* ---------- 하단 막대 ---------- */
+var Navbar = {
+  set: function (o) {
+    function put(btn, d) {
+      if (!d) { btn.classList.add('ghost'); btn.disabled = true; btn.removeAttribute('data-act'); return; }
+      btn.classList.remove('ghost');
+      btn.textContent = d.label; btn.setAttribute('data-act', d.act);
+      btn.disabled = !!d.disabled;
+      btn.classList.toggle('primary', !!d.primary);
+    }
+    put($('navPrev'), o.prev); put($('navNext'), o.next);
+    $('navPos').innerHTML = '<span>' + esc(o.pos.top) + '</span><strong>' + esc(o.pos.main) + '</strong>';
+  }
+};
+
+/* ---------- 상단 접기 · 글자 크기 · 시트 ---------- */
+function anchorEl() {
+  var cands = document.querySelectorAll('#stage .qcard, #stage .ivcard, #stage .panel, #stage .endcard');
+  for (var i = 0; i < cands.length; i++) { if (cands[i].getBoundingClientRect().bottom > 60) return cands[i]; }
+  return $('stage');
+}
+function applyFold(on, keep) {
+  var a = keep ? anchorEl() : null, before = a ? a.getBoundingClientRect().top : 0;
+  document.body.classList.toggle('folded', !!on);
+  if (a) {
+    var after = a.getBoundingClientRect().top;
+    if (after !== before) window.scrollTo({ top: Math.max(0, window.scrollY + after - before), behavior: 'instant' });
+  }
+}
+function applyZoom(z) { document.documentElement.style.setProperty('--z', String(ZOOMS[z] || 1)); }
+function zoomSegHtml(z) {
+  return '<div class="panel"><h3>글자 크기</h3><div class="seg">' + ZOOM_NAMES.map(function (n, i) {
+    return '<button type="button" class="seg-btn" data-act="zoom" data-v="' + i + '" aria-pressed="' + (z === i) + '">' + n + '</button>';
+  }).join('') + '</div></div>';
+}
+function openSheet(title, html) {
+  $('sheetTitle').textContent = title;
+  $('sheetBody').innerHTML = html;
+  document.body.classList.add('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'false');
+}
+function closeSheet() {
+  document.body.classList.remove('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'true');
+}
+function isSheetOpen() { return document.body.classList.contains('sheet-open'); }
+
+/* 문제집 화면(kind=quiz)과 목차·최종 점검 화면(kind=index) */
+(function () {
+  'use strict';
+  var IS_INDEX = CFG.kind === 'index';
+  var UI = LS.get('snr27:' + CFG.page + ':ui', {});
+  if (typeof UI !== 'object' || Array.isArray(UI)) UI = {};
+  UI.zoom = UI.zoom === 1 || UI.zoom === 2 ? UI.zoom : 0;
+  UI.view = UI.view === 'list' ? 'list' : 'one';
+  UI.pos = UI.pos && typeof UI.pos === 'object' ? UI.pos : {};
+  function saveUi() { LS.set('snr27:' + CFG.page + ':ui', UI); }
+
+  var STORES = {}, POOL = [];
+  CFG.sets.forEach(function (set) {
+    var st = STORES[set.key] = new SetStore(set.key);
+    set.areas.forEach(function (a, ai) {
+      a.questions.forEach(function (q, i) {
+        var qid = a.id + '_' + (i + 1);
+        POOL.push({ k: IS_INDEX ? set.key + ':' + qid : qid, qid: qid, set: set, ai: ai, i: i, area: a, q: q, st: st, ord: POOL.length });
+      });
+    });
+  });
+  var BYK = {}; POOL.forEach(function (it) { BYK[it.k] = it; });
+  var SET = CFG.sets[0], ST = SET ? STORES[SET.key] : null;
+  if (!IS_INDEX) UI.ai = UI.ai >= 0 && UI.ai < SET.areas.length ? UI.ai : 0;
+
+  function areaTag(a) { return a.no + '영역 · ' + a.label; }
+  function rowLabel(it) {
+    return (IS_INDEX ? it.set.no + ' · ' : '') + it.area.no + '영역 ' + it.area.label + ' · ' + (it.i + 1) + '번';
+  }
+  function chipsFor(it) {
+    return (IS_INDEX ? '<span class="chip chip-type">' + esc(it.set.no) + '번 ' + esc(it.set.short || '') + '</span>' : '') +
+      '<span class="chip chip-area">' + esc(areaTag(it.area)) + '</span>';
+  }
+
+  var FILTERS = [
+    { id: 'due', label: '복습할 문제', fn: function (r) { return isDue(r); } },
+    { id: 'star', label: '★ 헷갈림', fn: function (r) { return !!r.st; } },
+    { id: 'n1', label: '오답 1회 이상', fn: function (r) { return (r.n || 0) >= 1; } },
+    { id: 'n2', label: '2회 이상', fn: function (r) { return (r.n || 0) >= 2; } },
+    { id: 'n3', label: '3회 이상', fn: function (r) { return (r.n || 0) >= 3; } }
+  ];
+  if (IS_INDEX) FILTERS.unshift({ id: 'fin', label: '★ 또는 오답 2회 이상', fn: function (r) { return !!r.st || (r.n || 0) >= 2; } });
+
+  var RV = new Reviewer({
+    pool: POOL,
+    groups: IS_INDEX
+      ? CFG.sets.map(function (s) { return { id: s.key, label: s.no + '번 ' + (s.short || '') }; })
+      : SET.areas.map(function (a) { return { id: a.id, label: a.no + '. ' + a.label }; }),
+    groupOf: IS_INDEX ? function (it) { return it.set.key; } : function (it) { return it.area.id; },
+    filters: FILTERS,
+    defFilter: IS_INDEX ? 'fin' : 'due',
+    ui: UI, saveUi: saveUi, stage: $('stage'), navbar: Navbar,
+    chipsFor: chipsFor, rowLabel: rowLabel,
+    onChange: function () { renderTop(); },
+    homeTitle: IS_INDEX ? '🎯 시험 전날 최종 점검' : '🔁 오답 복습',
+    groupWord: IS_INDEX ? '문제집' : '영역',
+    emptyHtml: IS_INDEX
+      ? '아직 오답 기록이 없어요.<br>각 문제집에서 문제를 풀면 <b>틀린 문제</b>와 <b>★ 헷갈림</b> 표시가 여기로 모입니다.'
+      : '아직 틀린 문제가 없어요.<br><b>📘 학습하기</b>에서 문제를 풀면 틀린 문제가 여기에 모입니다.<br>헷갈린 문제는 <b>☆ 헷갈림</b>을 눌러 두세요.',
+    homePrev: IS_INDEX ? { label: '📋 목차', act: 'mode-main' } : { label: '📘 학습', act: 'mode-main' }
+  });
+
+  var MODE = 'main'; /* main = 학습하기(문제집) 또는 목차(index), rv = 오답 복습 또는 최종 점검 */
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'review' || hash === 'final') MODE = 'rv';
+
+  /* ---------- 위쪽: 진행률 · 고정 막대 · 탭 ---------- */
+  function stat(items) {
+    var done = 0, ok = 0;
+    items.forEach(function (it) {
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    return { total: items.length, done: done, ok: ok, no: done - ok };
+  }
+  function renderTop() {
+    var s = stat(POOL);
+    var rate = s.done ? Math.round(s.ok / s.done * 100) + '%' : '—';
+    $('overall').innerHTML = '<div class="overall-top"><span>' + (IS_INDEX ? '전체 문제집 ' : '') + s.total + '문제 중 <b>' + s.done + '</b>문제 풀이 · <span class="c-ok">정답 ' + s.ok +
+      '</span> · <span class="c-no">오답 ' + s.no + '</span></span><span class="overall-rate">정답률 ' + rate + '</span></div>' +
+      '<div class="bar"><i class="ok" style="width:' + (s.ok / Math.max(1, s.total) * 100) + '%"></i><i class="no" style="left:' + (s.ok / Math.max(1, s.total) * 100) +
+      '%;width:' + (s.no / Math.max(1, s.total) * 100) + '%"></i></div>';
+    var due = RV.dueCount();
+    var finN = 0;
+    if (IS_INDEX) POOL.forEach(function (it) { var r = it.st.wr[it.qid]; if (r && (r.st || (r.n || 0) >= 2)) finN++; });
+    $('modeSeg').innerHTML =
+      '<button type="button" class="seg-btn" data-act="mode-main" aria-pressed="' + (MODE === 'main') + '">' + (IS_INDEX ? '📋 목차' : '📘 학습하기') + '</button>' +
+      '<button type="button" class="seg-btn" data-act="mode-rv" aria-pressed="' + (MODE === 'rv') + '" id="rvModeBtn">' +
+      (IS_INDEX ? '🎯 최종 점검 <span class="cnt">(' + finN + ')</span>' : '🔁 오답 복습 <span class="cnt">(' + due + ')</span>') + '</button>';
+    if (!IS_INDEX) {
+      var th = '';
+      SET.areas.forEach(function (a, ai) {
+        var as = stat(POOL.filter(function (it) { return it.ai === ai; }));
+        th += '<button type="button" class="tab' + (ai === UI.ai ? ' active' : '') + '" data-act="area" data-v="' + ai + '">' +
+          '<span class="tab-name"><span class="no">' + a.no + '</span>' + esc(a.label) + (a.sub ? '<span class="sub">' + esc(a.sub) + '</span>' : '') + '</span>' +
+          '<span class="tab-stat">' + as.done + '/' + as.total + ' · ' + (as.done ? Math.round(as.ok / as.done * 100) + '%' : '—') + '</span></button>';
+      });
+      $('tabs').innerHTML = th;
+      $('tabs').hidden = MODE !== 'main';
+    }
+  }
+
+  /* ---------- 학습하기 ---------- */
+  function areaItems(ai) { return POOL.filter(function (it) { return it.ai === ai; }); }
+  function curIdx() { var n = SET.areas[UI.ai].questions.length; var p = UI.pos[UI.ai] | 0; return Math.max(0, Math.min(n - 1, p)); }
+  function introHtml(a) {
+    var h = '<details class="area-intro"><summary>' + esc(a.no + '영역 · ' + a.name) + '<span class="more">안내 보기 ▾</span></summary><div class="ai-body">';
+    if (a.desc) h += '<div>' + esc(a.desc) + '</div>';
+    if (a.tips && a.tips.length) h += '<ul>' + a.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    return h + '</div></details>';
+  }
+  function studyCard(it, inList) {
+    var a = it.st.ans[it.qid];
+    return cardHtml({
+      item: it, chosen: a, ctx: 'study', retry: true,
+      chips: '<span class="chip chip-area">' + esc(areaTag(it.area)) + '</span>',
+      countHtml: inList ? '<b>' + (it.i + 1) + '</b>번' : '문제 <b>' + (it.i + 1) + '</b> / ' + it.area.questions.length
+    });
+  }
+  function renderStudy(scroll) {
+    var a = SET.areas[UI.ai], items = areaItems(UI.ai), idx = curIdx();
+    var h = introHtml(a);
+    if (UI.view === 'list') {
+      h += items.map(function (it) { return studyCard(it, true); }).join('');
+    } else {
+      h += studyCard(items[idx], false);
+    }
+    $('stage').innerHTML = h;
+    var nA = SET.areas.length;
+    if (UI.view === 'list') {
+      Navbar.set({
+        prev: UI.ai > 0 ? { label: '← 이전 영역', act: 'area-prev' } : { label: '← 이전', act: 'noop', disabled: true },
+        pos: { top: areaTag(a), main: '목록 ' + items.length + '문제 ▾' },
+        next: UI.ai < nA - 1 ? { label: '다음 영역 →', act: 'area-next', primary: true } : { label: '오답 복습 →', act: 'mode-rv', primary: true }
+      });
+    } else {
+      var last = idx === items.length - 1;
+      Navbar.set({
+        prev: idx > 0 ? { label: '← 이전', act: 'prev' } : (UI.ai > 0 ? { label: '← 이전 영역', act: 'area-prev' } : { label: '← 이전', act: 'noop', disabled: true }),
+        pos: { top: areaTag(a), main: (idx + 1) + ' / ' + items.length + ' ▾' },
+        next: !last ? { label: '다음 →', act: 'next', primary: true }
+          : (UI.ai < nA - 1 ? { label: '다음 영역 →', act: 'area-next', primary: true } : { label: '오답 복습 →', act: 'mode-rv', primary: true })
+      });
+    }
+    if (scroll) scrollToStage();
+  }
+  function scrollToStage() {
+    var st = $('stage');
+    var top = st.getBoundingClientRect().top + window.scrollY - (document.body.classList.contains('folded') ? 52 : 78);
+    if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  }
+  function rerenderCard(it) {
+    var el = document.querySelector('#stage .qcard[data-k="' + cssq(it.k) + '"]');
+    if (!el) { render(); return; }
+    var inList = UI.view === 'list';
+    var tmp = document.createElement('div'); tmp.innerHTML = studyCard(it, inList);
+    el.parentNode.replaceChild(tmp.firstChild, el);
+  }
+  function cssq(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+  function studySheet() {
+    var a = SET.areas[UI.ai], items = areaItems(UI.ai), idx = curIdx();
+    var h = '<div class="panel"><h3>영역 바꾸기</h3><div class="chips">' + SET.areas.map(function (x, ai) {
+      return '<button type="button" class="fchip" data-act="area" data-v="' + ai + '" aria-pressed="' + (ai === UI.ai) + '">' + x.no + '. ' + esc(x.label) + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="panel"><h3>' + esc(a.no + '영역 문제 번호') + '</h3><div class="numgrid">';
+    items.forEach(function (it, i) {
+      var an = it.st.ans[it.qid], r = it.st.wr[it.qid];
+      var cls = an === undefined || an === null ? '' : (an === it.q.answer ? ' correct' : ' wrong');
+      h += '<button type="button" class="bubble' + cls + (i === idx && UI.view === 'one' ? ' current' : '') + '" data-act="jump" data-i="' + i + '">' + (i + 1) +
+        (r && r.n > 0 ? '<sup>' + r.n + '</sup>' : '') + '</button>';
+    });
+    h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>정답</span><span><i class="dot wrong"></i>오답</span><span><sup style="color:var(--wrong);font-weight:800">2</sup> 틀린 횟수</span></div></div>';
+    h += '<div class="panel"><h3>보기 방식</h3><div class="seg">' +
+      '<button type="button" class="seg-btn" data-act="view" data-v="one" aria-pressed="' + (UI.view === 'one') + '">한 문제씩</button>' +
+      '<button type="button" class="seg-btn" data-act="view" data-v="list" aria-pressed="' + (UI.view === 'list') + '">목록 보기</button></div></div>';
+    h += zoomSegHtml(UI.zoom);
+    h += '<div class="panel stack"><button type="button" class="btn" data-act="clear-area">이 영역 풀이 기록 지우기</button>' +
+      '<p class="note">풀이(고른 답)만 지워요. 오답 기록과 ★ 표시는 그대로 남아요.</p>' +
+      '<button type="button" class="btn danger" data-act="clear-all">오답 기록까지 모두 지우기</button>' +
+      '<p class="note">이 문제집의 풀이·오답 기록·★ 표시를 모두 지워요. 되돌릴 수 없어요.</p></div>';
+    return h;
+  }
+
+  /* ---------- 목차 ---------- */
+  function setStats(sk) {
+    var items = POOL.filter(function (it) { return it.set.key === sk; });
+    var s = stat(items), due = 0, grad = 0;
+    items.forEach(function (it) { var r = it.st.wr[it.qid]; if (isDue(r)) due++; if (r && r.g) grad++; });
+    s.due = due; s.grad = grad; return s;
+  }
+  function href(key, frag) { var f = CFG.links[key]; return f ? encodeURI(f) + (frag || '') : '#'; }
+  function renderToc() {
+    var h = '';
+    CFG.toc.forEach(function (t) {
+      h += '<section class="panel setcard' + (t.ready ? '' : ' soon') + '" data-set="' + esc(t.key) + '"><div class="setcard-head"><div class="seal">' + esc(t.no) + '</div>' +
+        '<div class="titles"><h2>' + esc(t.title) + '</h2><p class="sc-sub">' + esc(t.subtitle || '') + '</p></div></div>';
+      if (!t.ready) {
+        h += '<span class="soon-tag">준비 중 — 곧 열려요</span>';
+      } else if (t.kind === 'iv') {
+        var iv = LS.get('snr27:s16:iv', {}); var items = (iv && iv.items) || {};
+        var prac = 0, re = 0, ok = 0;
+        Object.keys(items).forEach(function (k) { var x = items[k] || {}; if ((x.c || 0) > 0) prac++; if (x.k === 're') re++; if (x.k === 'ok') ok++; });
+        h += '<div class="sc-stats"><span>연습한 질문 <b class="iv-prac">' + prac + '</b> / ' + t.total + '</span><span class="grad">자신 있음 <b>' + ok + '</b></span><span class="due">다시 연습 <b class="iv-re">' + re + '</b></span></div>' +
+          '<div class="btn-row"><a class="btn primary" href="' + href(t.key) + '">질문 연습하기</a><a class="btn" href="' + href(t.key, '#retry') + '">다시 연습 (' + re + ')</a></div>';
+      } else {
+        var s = setStats(t.key);
+        h += '<div class="sc-stats"><span>풀이 <b class="sc-done">' + s.done + '</b> / ' + s.total + '</span><span class="due">복습할 문제 <b class="sc-due">' + s.due + '</b></span><span class="grad">졸업 <b class="sc-grad">' + s.grad + '</b></span></div>' +
+          '<div class="bar"><i class="ok" style="width:' + (s.ok / s.total * 100) + '%"></i><i class="no" style="left:' + (s.ok / s.total * 100) + '%;width:' + (s.no / s.total * 100) + '%"></i></div>' +
+          '<div class="btn-row"><a class="btn primary" href="' + href(t.key) + '">공부하기</a><a class="btn" href="' + href(t.key, '#review') + '">오답 복습 (' + s.due + ')</a></div>';
+      }
+      h += '</section>';
+    });
+    h += '<section class="panel"><h2>📅 3일 공부 계획 <span class="tag-rec">[권장]</span></h2><table class="plan"><tbody>' +
+      CFG.plan.map(function (p) { return '<tr><th>' + esc(p[0]) + '</th><td>' + esc(p[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="note">[권장] 표시는 참고용 계획이에요. 몸 상태에 맞춰 조절하세요.</p></section>';
+    h += '<section class="panel"><h2>🎯 시험 전날 최종 점검</h2><p style="margin:0;font-size:16px;word-break:keep-all">모든 문제집에서 <b>★ 헷갈림</b>을 달았거나 <b>2번 이상 틀린</b> 문제만 모아 한 번에 풀어 봅니다. 여기서 푼 결과도 각 문제집 오답 기록에 그대로 남아요.</p>' +
+      '<button type="button" class="btn primary big" data-act="mode-rv">🎯 최종 점검 열기</button></section>';
+    $('stage').innerHTML = h;
+    Navbar.set({ prev: null, pos: { top: '도구', main: '글자 크기 ▾' }, next: { label: '🎯 최종 점검', act: 'mode-rv', primary: true } });
+  }
+
+  /* ---------- 전체 그리기 ---------- */
+  function render(scroll) {
+    renderTop();
+    if (MODE === 'rv') { if (RV.ses) RV.renderSes(false); else RV.renderHome(); }
+    else if (IS_INDEX) renderToc();
+    else renderStudy(scroll);
+  }
+  function setMode(m) {
+    MODE = m; RV.ses = null;
+    try { history.replaceState(null, '', location.pathname + location.search + (m === 'rv' ? (IS_INDEX ? '#final' : '#review') : '')); } catch (e) {}
+    render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(d) {
+    var n = SET.areas[UI.ai].questions.length, idx = curIdx() + d;
+    if (idx < 0 || idx >= n) return;
+    UI.pos[UI.ai] = idx; saveUi(); renderStudy(true);
+  }
+  function setArea(ai, toEnd) {
+    UI.ai = ai; if (toEnd) UI.pos[ai] = SET.areas[ai].questions.length - 1;
+    else if (UI.pos[ai] == null) UI.pos[ai] = 0;
+    saveUi(); render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function sheetFor() {
+    if (MODE === 'main' && !IS_INDEX) return openSheet(areaTag(SET.areas[UI.ai]) + ' · 이동·도구', studySheet());
+    if (MODE === 'rv' && RV.ses) return openSheet('오답 복습 · 이동·도구', RV.sheetHtml() + zoomSegHtml(UI.zoom));
+    openSheet('도구', zoomSegHtml(UI.zoom) + (IS_INDEX ? '' : '<div class="panel"><a class="btn" style="width:100%" href="' + href('index') + '">목차로 가기</a></div>'));
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var act = el.getAttribute('data-act');
+    var inSheet = !!el.closest('#sheet');
+    if (act === 'sheet') { sheetFor(); return; }
+    if (act === 'sheet-close') { closeSheet(); return; }
+    if (act === 'zoom') { UI.zoom = +el.getAttribute('data-v'); saveUi(); applyZoom(UI.zoom); sheetFor(); return; }
+    if (inSheet && act !== 'clear-area' && act !== 'clear-all') closeSheet();
+    if (act === 'fold') { UI.fold = 1; saveUi(); applyFold(true, true); return; }
+    if (act === 'unfold') { UI.fold = 0; saveUi(); applyFold(false, true); return; }
+    if (act === 'mode-main') { setMode('main'); return; }
+    if (act === 'mode-rv') { setMode('rv'); return; }
+    if (act === 'star') {
+      var it0 = BYK[el.getAttribute('data-k')]; if (!it0) return;
+      var on = it0.st.toggleStar(it0.qid);
+      toast(on ? '★ 헷갈림으로 표시했어요. 오답 복습에 나와요.' : '★ 표시를 뺐어요.');
+      if (MODE === 'rv' && RV.ses) RV.renderSes(false); else rerenderCard(it0);
+      renderTop(); return;
+    }
+    if (MODE === 'rv' && RV.handle(act, el)) return;
+    if (act === 'choose') {
+      var k = el.getAttribute('data-k'), o = +el.getAttribute('data-o');
+      if (MODE === 'rv') { RV.choose(k, o); return; }
+      var it = BYK[k]; if (!it) return;
+      var prev = it.st.ans[it.qid]; if (prev !== undefined && prev !== null) return;
+      it.st.ans[it.qid] = o; it.st.saveAns();
+      var ev = it.st.record(it.qid, o === it.q.answer, o);
+      if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+      rerenderCard(it); renderTop();
+      var fb = document.querySelector('.qcard[data-k="' + cssq(k) + '"] .feedback');
+      if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (act === 'retry') {
+      var itr = BYK[el.getAttribute('data-k')]; if (!itr) return;
+      delete itr.st.ans[itr.qid]; itr.st.saveAns(); rerenderCard(itr); renderTop(); return;
+    }
+    if (act === 'prev') { go(-1); return; }
+    if (act === 'next') { go(1); return; }
+    if (act === 'area') { setArea(+el.getAttribute('data-v')); return; }
+    if (act === 'area-next') { UI.pos[UI.ai + 1] = 0; setArea(UI.ai + 1); return; }
+    if (act === 'area-prev') { setArea(UI.ai - 1, UI.view === 'one'); return; }
+    if (act === 'jump') {
+      var i = +el.getAttribute('data-i');
+      UI.pos[UI.ai] = i; saveUi();
+      if (UI.view === 'list') {
+        var c = document.querySelectorAll('#stage .qcard')[i];
+        if (c) c.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else renderStudy(true);
+      return;
+    }
+    if (act === 'view') { UI.view = el.getAttribute('data-v'); saveUi(); render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (act === 'clear-area') {
+      if (!confirm('이 영역의 풀이 기록(고른 답)을 지울까요?\n오답 기록과 ★ 표시는 그대로 남아요.')) return;
+      areaItems(UI.ai).forEach(function (x) { delete x.st.ans[x.qid]; });
+      ST.saveAns(); closeSheet(); UI.pos[UI.ai] = 0; saveUi(); render(); toast('이 영역 풀이 기록을 지웠어요.'); return;
+    }
+    if (act === 'clear-all') {
+      if (!confirm('이 문제집의 풀이와 오답 기록, ★ 표시를 모두 지울까요?')) return;
+      if (!confirm('정말 모두 지울까요? 틀린 횟수 기록도 사라지고 되돌릴 수 없어요.')) return;
+      ST.ans = {}; ST.wr = {}; ST.saveAns(); ST.saveWr(); UI.pos = {}; saveUi();
+      closeSheet(); render(); toast('모든 기록을 지웠어요.'); return;
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isSheetOpen()) closeSheet(); });
+  function refresh() {
+    Object.keys(STORES).forEach(function (k) { STORES[k].load(); });
+    if (MODE === 'rv' && RV.ses) renderTop(); else render();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', ''), m = (h === 'review' || h === 'final') ? 'rv' : 'main';
+    if (m !== MODE) { MODE = m; RV.ses = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  });
+
+  applyZoom(UI.zoom);
+  applyFold(!!UI.fold, false);
+  render();
+})();
+
+</script>
+</body>
+</html>

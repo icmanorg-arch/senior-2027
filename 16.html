@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ko" class="t-purple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>16 구술 면접 예상 문제집</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    color-scheme: light dark;
+    --paper: #F2ECDF;
+    --card: #FFFCF4;
+    --card-2: #F8F2E4;
+    --ink: #1B2430;
+    --ink-2: #46505E;
+    --muted: #6C7480;
+    --navy: #1F3864;
+    --navy-fill: #1F3864;
+    --on-navy: #FFF8E8;
+    --navy-soft: #E4E9F2;
+    --gold: #B18333;
+    --gold-2: #8A6220;
+    --gold-soft: #F0E3C4;
+    --line: #D9CFBA;
+    --line-strong: #BEB096;
+    --correct: #1C6A4B;
+    --correct-bg: #E3F0E7;
+    --correct-line: #8DC2A5;
+    --wrong: #A8382B;
+    --wrong-bg: #FAE6E1;
+    --wrong-line: #DCA296;
+    --shadow: 0 1px 2px rgba(27,36,48,.06), 0 10px 24px -14px rgba(27,36,48,.30);
+    --radius: 14px;
+    --z: 1;
+  }
+  html.t-green { --navy: #1D4E4A; --navy-fill: #1D4E4A; --navy-soft: #DFEEEB; }
+  html.t-brick { --navy: #8A3324; --navy-fill: #8A3324; --navy-soft: #F4E2DB; }
+  html.t-purple { --navy: #4B3A78; --navy-fill: #4B3A78; --navy-soft: #E8E3F3; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10151C;
+      --card: #1A222D;
+      --card-2: #151C26;
+      --ink: #EFE9DA;
+      --ink-2: #BEC5CD;
+      --muted: #8E97A4;
+      --navy: #A9C0EC;
+      --navy-fill: #2B4372;
+      --on-navy: #F7F0DF;
+      --navy-soft: #22314A;
+      --gold: #D9B46A;
+      --gold-2: #E7C988;
+      --gold-soft: #372C18;
+      --line: #303B4A;
+      --line-strong: #46546A;
+      --correct: #84DBB0;
+      --correct-bg: #153327;
+      --correct-line: #2F6B52;
+      --wrong: #FFA392;
+      --wrong-bg: #3F201B;
+      --wrong-line: #7E3A30;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 26px -14px rgba(0,0,0,.75);
+    }
+    html.t-green { --navy: #A9D8D2; --navy-fill: #245C58; --navy-soft: #1E3B39; }
+    html.t-brick { --navy: #F2B4A4; --navy-fill: #7E3427; --navy-soft: #3B231E; }
+    html.t-purple { --navy: #CBBCF2; --navy-fill: #4D3F80; --navy-soft: #2A2442; }
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: 17px;
+    line-height: 1.62;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(31, 56, 100, .035) 31px 32px),
+      var(--paper);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  button { font: inherit; color: inherit; }
+  a { color: var(--navy); }
+  button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  [hidden] { display: none !important; }
+  .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- 접었을 때 남는 한 줄 ---------- */
+  .fold-strip {
+    display: none; position: sticky; top: 0; z-index: 50;
+    background: var(--navy-fill); border-bottom: 2px solid var(--gold); box-shadow: var(--shadow);
+  }
+  .fold-strip button {
+    display: block; width: 100%; height: 44px; padding: 0 12px; border: 0; background: transparent;
+    color: var(--on-navy); font-size: 16px; font-weight: 800; text-align: center; cursor: pointer;
+  }
+  body.folded .fold-strip { display: block; }
+  body.folded .masthead, body.folded .overall, body.folded .modebar, body.folded .tabs { display: none !important; }
+  body.folded .stage { margin-top: 10px; }
+
+  /* ---------- 머리말 ---------- */
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 16px 2px 12px; }
+  .seal {
+    flex: none; width: 58px; height: 58px; display: grid; place-items: center;
+    font-family: 'Hahmlet', 'Batang', serif; font-weight: 900; font-size: 27px; line-height: 1;
+    color: var(--gold-2); background: var(--gold-soft);
+    border: 2px solid var(--gold); border-radius: 11px;
+    box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--gold);
+  }
+  .seal.small { font-size: 16px; }
+  .titles { flex: 1; min-width: 0; }
+  .eyebrow { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: var(--gold-2); word-break: keep-all; }
+  h1 {
+    margin: 0; font-family: 'Hahmlet', 'Batang', serif; font-size: clamp(20px, 5.4vw, 28px);
+    font-weight: 800; line-height: 1.25; color: var(--navy); word-break: keep-all;
+  }
+  .toc-link {
+    flex: none; display: grid; place-items: center; min-width: 52px; min-height: 48px; padding: 4px 8px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card);
+    color: var(--navy); font-size: 14px; font-weight: 800; text-decoration: none; line-height: 1.2; text-align: center;
+  }
+
+  .overall { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 11px 14px 12px; }
+  .overall-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; font-size: 14.5px; color: var(--ink-2); }
+  .overall-top b { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .overall-top .c-ok { color: var(--correct); }
+  .overall-top .c-no { color: var(--wrong); }
+  .overall-rate { font-weight: 800; font-size: 15px; color: var(--gold-2); white-space: nowrap; }
+  .bar { position: relative; height: 9px; margin-top: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { position: absolute; top: 0; bottom: 0; display: block; }
+  .bar .ok { left: 0; background: var(--correct); opacity: .88; }
+  .bar .no { background: var(--wrong); opacity: .82; }
+
+  /* ---------- 고정 막대 (학습/복습 전환 + 상단 접기) ---------- */
+  .modebar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: stretch; gap: 8px;
+    margin: 10px -14px 0; padding: 8px 14px;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
+  .modebar .seg { flex: 1 1 auto; min-width: 0; }
+  .seg-btn {
+    min-height: 46px; padding: 4px 6px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--ink-2); font-size: 15.5px; font-weight: 800; cursor: pointer; line-height: 1.25;
+    word-break: keep-all;
+  }
+  .seg-btn[aria-pressed="true"] { background: var(--navy-fill); color: var(--on-navy); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .seg-btn .cnt { font-variant-numeric: tabular-nums; }
+  .fold-btn {
+    flex: none; width: 58px; min-height: 54px; padding: 4px 2px;
+    border: 1.5px solid var(--gold); border-radius: 12px; background: var(--gold-soft); color: var(--gold-2);
+    font-size: 13px; font-weight: 800; line-height: 1.2; text-align: center; cursor: pointer;
+  }
+
+  /* ---------- 영역 탭 (휴대폰 3열) ---------- */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .tab {
+    min-width: 0; min-height: 60px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--ink); cursor: pointer; text-align: left; line-height: 1.22;
+  }
+  .tab-name { display: block; max-width: 100%; font-size: 14px; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+  .tab-name .no { color: var(--gold-2); margin-right: 3px; }
+  .tab-name .sub { display: inline-block; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 11.5px; font-weight: 800; vertical-align: 1px; }
+  .tab-stat { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tab.active { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .tab.active .tab-name .no { color: var(--gold-soft); }
+  .tab.active .tab-stat { color: var(--on-navy); opacity: .82; }
+
+  /* ---------- 본문 ---------- */
+  .stage { margin-top: 12px; min-width: 0; zoom: var(--z); }
+  .area-intro { margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .area-intro summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; font-weight: 800; color: var(--navy); font-size: 15.5px; }
+  .area-intro summary::-webkit-details-marker { display: none; }
+  .area-intro summary .more { margin-left: auto; flex: none; font-size: 13px; color: var(--gold-2); }
+  .area-intro .ai-body { padding: 0 14px 12px; font-size: 15px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .area-intro ul { margin: 8px 0 0; padding-left: 18px; }
+  .area-intro li { margin: 4px 0; }
+  .area-intro li strong { color: var(--ink); }
+
+  .qcard {
+    position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow); padding: 18px 15px 16px; scroll-margin-top: 70px;
+  }
+  .qcard + .qcard { margin-top: 12px; }
+  .qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--navy-fill) 0 68%, var(--gold) 68% 100%); }
+  .qmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+  .chip-area { background: var(--navy-soft); color: var(--navy); border: 1px solid var(--line); }
+  .chip-type { background: var(--gold-soft); color: var(--gold-2); border: 1px solid var(--gold); }
+  .chip-sec { background: var(--card-2); color: var(--ink-2); border: 1px solid var(--line); font-weight: 700; }
+  .chip-wrong { background: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong-line); }
+  .chip-grad { background: var(--correct-bg); color: var(--correct); border: 1px solid var(--correct-line); }
+  .qtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .qcount { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qcount b { color: var(--navy); font-size: 17px; }
+  .star-btn {
+    flex: none; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px;
+    background: var(--card); color: var(--muted); font-size: 14.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .star-btn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-2); }
+  .qtext { margin: 12px 0 0; font-size: 20px; font-weight: 800; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .passage { margin: 12px 0 0; padding: 11px 13px; background: var(--card-2); border: 1px dashed var(--line-strong); border-left: 4px solid var(--gold); border-radius: 10px; font-size: 16.5px; line-height: 1.62; }
+  .passage-title { margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .passage p { margin: 2px 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .choices { display: grid; gap: 10px; margin-top: 14px; }
+  .choices.ox { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice {
+    position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 58px; padding: 10px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    text-align: left; font-size: 17px; line-height: 1.48; cursor: pointer; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .choice:disabled { cursor: default; }
+  .choice-num { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); font-size: 16px; font-weight: 800; }
+  .choice-text { flex: 1; min-width: 0; }
+  .cmark { flex: none; padding: 3px 8px 4px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; color: #FFFDF8; }
+  .cmark.ok { background: var(--correct); }
+  .cmark.no { background: var(--wrong); }
+  .choice.correct { background: var(--correct-bg); border-color: var(--correct-line); box-shadow: inset 0 0 0 1px var(--correct-line); }
+  .choice.correct .choice-num { background: var(--correct); border-color: var(--correct); color: #FFFDF8; }
+  .choice.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .choice.wrong .choice-num { background: var(--wrong); border-color: var(--wrong); color: #FFFDF8; }
+  .choice.ox-btn { flex-direction: column; justify-content: center; gap: 0; min-height: 88px; padding: 10px 8px; text-align: center; }
+  .ox-art { font-family: 'Hahmlet', 'Batang', serif; font-size: 38px; font-weight: 800; line-height: 1.05; color: var(--navy); }
+  .ox-sub { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .choice.ox-btn.correct .ox-art, .choice.ox-btn.correct .ox-sub { color: var(--correct); }
+  .choice.ox-btn.wrong .ox-art, .choice.ox-btn.wrong .ox-sub { color: var(--wrong); }
+  .choice.ox-btn .cmark { position: absolute; top: 6px; right: 6px; }
+  @media (prefers-color-scheme: dark) {
+    .cmark.ok, .choice.correct .choice-num { color: #0E2419; }
+    .cmark.no, .choice.wrong .choice-num { color: #2B0E0A; }
+  }
+
+  .feedback { margin-top: 14px; padding: 12px 13px 13px; border-radius: 12px; border: 1.5px solid; scroll-margin-bottom: 110px; }
+  .feedback.ok { background: var(--correct-bg); border-color: var(--correct-line); }
+  .feedback.no { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .fb-title { font-size: 17.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .feedback.ok .fb-title { color: var(--correct); }
+  .feedback.no .fb-title { color: var(--wrong); }
+  .fb-ans { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(70, 80, 94, .35); font-size: 16px; line-height: 1.66; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-label { display: inline-block; margin-right: 4px; padding: 1px 7px 2px; border-radius: 6px; background: var(--navy-fill); color: var(--on-navy); font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .fb-rec { margin-top: 9px; padding: 8px 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+  .fb-rec b { color: var(--navy); }
+  .fb-rec.grad { border-color: var(--correct-line); color: var(--correct); }
+  .retry-btn { margin-top: 10px; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 15.5px; font-weight: 800; cursor: pointer; }
+
+  .endcard { margin-top: 14px; padding: 18px 16px; text-align: center; background: var(--card); border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--ink-2); font-size: 16px; }
+  .endcard h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; color: var(--navy); font-size: 21px; }
+  .endcard .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .endcard .nums div { padding: 8px 4px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); }
+  .endcard .nums b { display: block; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .endcard .nums .ok b { color: var(--correct); }
+  .endcard .nums .no b { color: var(--wrong); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 8px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.3; word-break: keep-all;
+  }
+  .btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .btn.danger { color: var(--wrong); border-color: var(--wrong-line); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.big { width: 100%; min-height: 62px; font-size: 19px; margin-top: 12px; }
+
+  /* ---------- 오답 복습 홈 ---------- */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+  .panel + .panel { margin-top: 12px; }
+  .panel h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; font-size: 19px; color: var(--navy); word-break: keep-all; }
+  .rv-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .rv-sum div { padding: 8px 4px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line); text-align: center; line-height: 1.25; }
+  .rv-sum span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+  .rv-sum b { display: block; margin-top: 2px; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rv-sum .due b { color: var(--wrong); }
+  .rv-sum .grad b { color: var(--correct); }
+  .lbl { margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; color: var(--gold-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .fchip {
+    min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card);
+    color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer; line-height: 1.25; word-break: keep-all; max-width: 100%;
+  }
+  .fchip .n { margin-left: 3px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fchip[aria-pressed="true"] { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .fchip[aria-pressed="true"] .n { color: var(--on-navy); opacity: .85; }
+  .fchip .weak { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--wrong); color: #FFF7F5; font-size: 11.5px; vertical-align: 1px; }
+  .weak-note { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: var(--wrong-bg); border: 1px solid var(--wrong-line); font-size: 15px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .rv-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .rv-row {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 60px; padding: 10px 11px;
+    border: 1px solid var(--line); border-left: 4px solid var(--wrong-line); border-radius: 12px; background: var(--card);
+    text-align: left; cursor: pointer; color: var(--ink);
+  }
+  .rv-row.grad { border-left-color: var(--correct-line); }
+  .rv-n { flex: none; min-width: 46px; padding: 4px 6px; border-radius: 9px; background: var(--wrong-bg); color: var(--wrong); font-size: 15px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+  .rv-n.zero { background: var(--gold-soft); color: var(--gold-2); }
+  .rv-main { flex: 1; min-width: 0; }
+  .rv-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .rv-meta .g { color: var(--correct); }
+  .rv-meta .s { color: var(--gold-2); }
+  .rv-q { margin-top: 2px; font-size: 15.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { padding: 22px 14px; text-align: center; color: var(--ink-2); font-size: 16px; line-height: 1.7; word-break: keep-all; }
+  .empty b { color: var(--navy); }
+  .rv-pos { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14.5px; font-weight: 800; color: var(--ink-2); }
+  .rv-pos .bar { flex: 1; margin: 0; }
+
+  /* ---------- 하단 이동 막대 ---------- */
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 10px calc(9px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 72%, transparent); pointer-events: none; }
+  .navbar-inner {
+    pointer-events: auto; max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch; gap: 7px; padding: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .nav-btn { min-width: 0; min-height: 54px; padding: 6px 6px; border: 1.5px solid var(--line-strong); border-radius: 11px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer; line-height: 1.2; word-break: keep-all; }
+  .nav-btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+  .nav-btn.ghost { visibility: hidden; }
+  .nav-pos { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.22; min-height: 54px; padding: 2px 6px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--card-2); cursor: pointer; }
+  .nav-pos span { max-width: 100%; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-pos strong { font-size: 16.5px; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- 아래에서 올라오는 시트 ---------- */
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(8, 12, 18, .5); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  body.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
+  body.sheet-open { overflow: hidden; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-width: 760px; margin: 0 auto; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 14px calc(18px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--gold); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 44px -22px rgba(10, 15, 22, .55); transform: translateY(105%); visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  body.sheet-open .sheet { transform: translateY(0); visibility: visible; transition: transform .22s ease, visibility 0s; }
+  .sheet-head { position: sticky; top: -6px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 6px; background: var(--paper); }
+  .sheet-head strong { font-family: 'Hahmlet', 'Batang', serif; font-size: 18px; color: var(--navy); min-width: 0; word-break: keep-all; }
+  .sheet-close { flex: none; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .sheet .panel { padding: 12px; box-shadow: none; }
+  .sheet .panel + .panel { margin-top: 10px; }
+  .sheet h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
+  .numgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; justify-items: center; }
+  .bubble { position: relative; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--card); color: var(--ink-2); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .bubble.correct { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .bubble.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .bubble.current { box-shadow: 0 0 0 3px var(--gold); border-color: var(--gold-2); }
+  .bubble sup { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 99px; background: var(--wrong); color: #FFF7F5; font-size: 11px; line-height: 19px; font-weight: 800; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--card); }
+  .dot.correct { background: var(--correct-bg); border-color: var(--correct-line); }
+  .dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .stack { display: grid; gap: 8px; }
+  .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 90; width: max-content; max-width: calc(100% - 32px);
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 16px; border-radius: 12px;
+    background: var(--ink); color: var(--paper); font-size: 15.5px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 목차 ---------- */
+  .setcard { position: relative; overflow: hidden; }
+  .setcard-head { display: flex; align-items: center; gap: 11px; }
+  .setcard .seal { width: 50px; height: 50px; font-size: 22px; }
+  .setcard h2 { margin: 0; font-size: 18px; }
+  .setcard .sc-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); word-break: keep-all; }
+  .sc-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .sc-stats b { color: var(--navy); }
+  .sc-stats .due b { color: var(--wrong); }
+  .sc-stats .grad b { color: var(--correct); }
+  .setcard.soon { opacity: .7; }
+  .soon-tag { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 9px; background: var(--card-2); border: 1px dashed var(--line-strong); color: var(--muted); font-weight: 800; font-size: 14.5px; }
+  .plan { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .plan th, .plan td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
+  .plan th { width: 74px; color: var(--navy); white-space: nowrap; }
+  .tag-rec { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 12.5px; font-weight: 800; }
+
+  /* ---------- 면접 ---------- */
+  .ivcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 15px; scroll-margin-top: 70px; }
+  .ivcard + .ivcard { margin-top: 12px; }
+  .ivcard.ok { border-left: 5px solid var(--correct-line); }
+  .ivcard.re { border-left: 5px solid var(--wrong-line); }
+  .iv-q { margin: 8px 0 0; font-size: 20.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .timer { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--navy-soft); text-align: center; }
+  .timer b { display: block; font-size: 40px; line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .timer span { font-size: 14px; color: var(--ink-2); font-weight: 700; }
+  .iv-ans { margin-top: 12px; padding-top: 4px; border-top: 1px dashed var(--line-strong); }
+  .iv-ans h4 { margin: 12px 0 4px; font-size: 14px; color: var(--gold-2); letter-spacing: .02em; }
+  .iv-ans p, .iv-ans li { margin: 0; font-size: 16.5px; line-height: 1.66; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-ans ol, .iv-ans ul { margin: 0; padding-left: 22px; }
+  .iv-ans li + li { margin-top: 4px; }
+  .iv-sample { padding: 10px 12px; border-radius: 10px; background: var(--card-2); border-left: 4px solid var(--navy-fill); }
+  .iv-avoid li { color: var(--wrong); }
+  .iv-point { padding: 9px 11px; border-radius: 10px; background: var(--correct-bg); border: 1px solid var(--correct-line); }
+  .memo { display: block; width: 100%; min-height: 96px; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+  .iv-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .mark-btn[aria-pressed="true"].okm { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .mark-btn[aria-pressed="true"].rem { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .iv-count { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+  .guide-list { margin: 0; padding-left: 20px; }
+  .guide-list li { margin: 6px 0; font-size: 16.5px; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="fold-strip"><button type="button" data-act="unfold">▼ 상단 펼치기</button></div>
+<div class="app">
+<header class="masthead"><div class="seal">16</div><div class="titles"><p class="eyebrow">노인역량활용사업 공공기관 부문 · 1분 답변 연습</p><h1>구술 면접 예상 문제집</h1></div><a class="toc-link" href="index.html">목차</a></header>
+<section class="overall" id="overall"></section>
+<div class="modebar"><div class="seg" id="modeSeg"></div><button type="button" class="fold-btn" data-act="fold">▲ 상단<br>접기</button></div>
+<nav class="tabs" id="tabs"></nav>
+<main class="stage" id="stage"></main>
+</div>
+<nav class="navbar"><div class="navbar-inner"><button type="button" id="navPrev" class="nav-btn"></button><button type="button" id="navPos" class="nav-pos" data-act="sheet"></button><button type="button" id="navNext" class="nav-btn"></button></div></nav>
+<div class="sheet-backdrop" data-act="sheet-close"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"><div class="sheet-head"><strong id="sheetTitle"></strong><button type="button" class="sheet-close" data-act="sheet-close">닫기 ✕</button></div><div id="sheetBody"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>var CFG = {"page":"s16","kind":"iv","iv":{"key":"s16","no":"16","title":"구술 면접 예상 문제집","subtitle":"노인역량활용사업 공공기관 부문 · 1분 답변 연습","theme":"purple","guide":{"formula":["결론 먼저: 질문에 대한 답을 첫 문장으로 말합니다. 예) ‘저는 먼저 안전을 확인하겠습니다.’","경험 한 가지: 예전 일이나 생활에서 겪은 일 하나만 짧게 붙입니다. 여러 개를 늘어놓지 않습니다.","안전과 보고: 상황형 질문에는 ‘안전 확인 → 담당 선생님께 보고 → 지시대로 처리’ 순서를 꼭 넣습니다.","다짐으로 마무리: ‘그래서 저는 ○○하겠습니다’ 한 문장으로 끝냅니다.","1분 이내: 천천히 말하면 1분에 300자 남짓입니다. 길어지면 결론과 다짐만 남기고 줄입니다."],"attitude":["입실: 노크 두 번 후 들어가 문을 조용히 닫고, 의자 옆에 서서 밝게 인사합니다.","인사: ‘안녕하십니까, ○번 지원자입니다.’ 허리를 숙여 인사하고 앉으라는 말씀을 듣고 앉습니다.","자세: 허리를 펴고 등받이에 기대지 않으며, 손은 무릎 위에 가지런히 둡니다.","눈맞춤: 질문한 면접관을 보며 답하되, 중간중간 다른 면접관께도 고루 시선을 줍니다.","목소리: 평소보다 조금 크고 천천히 말하고, 문장 끝을 흐리지 않고 ‘~입니다’로 맺습니다.","못 들은 질문: ‘죄송합니다만 한 번 더 말씀해 주시겠습니까?’라고 정중히 다시 여쭙니다. 경청하는 모습으로 보입니다.","모르는 질문: 아는 척하지 말고 ‘잘 모르는 부분입니다. 맡게 되면 담당 선생님께 여쭙고 배워서 하겠습니다’라고 답합니다.","퇴실: 일어나 ‘감사합니다’ 인사 후 의자를 정리하고 나갑니다. 대기 중에는 휴대전화를 무음으로 둡니다."],"edge60":["디지털: 문자·사진·카카오톡·지도 앱을 쓸 수 있다면 구체적으로 말합니다. 무인민원발급기·키오스크 사용을 어르신께 안내할 수 있다는 점은 큰 가점입니다.","꾸준한 출근: 걷기·스트레칭 등 실제로 하는 건강 습관 한 가지를 말해 ‘빠지지 않고 나올 사람’임을 보여 줍니다.","역할 인식: ‘결정은 담당 공무원이, 저는 돕는 사람’이라는 말을 한 번은 넣습니다. 월권하지 않는 사람이 선호됩니다.","안전 의식: ‘무리하지 않고, 위험하면 멈추고 보고하겠습니다’를 상황형 답마다 넣습니다.","젊은 직원과 협력: 나이가 어린 담당자의 안내도 존중하고 높임말을 쓴다는 점을 분명히 합니다.","배우는 자세: ‘예전에는 이렇게 했는데’로 시작하지 않습니다. 새 방식을 배우겠다는 말이 경력 자랑보다 강합니다.","청렴·개인정보: 업무 중 알게 된 정보는 밖에서 말하지 않고, 선물은 정중히 사양한다는 원칙을 말합니다.","짧고 분명한 답: 같은 연배 지원자 사이에서 가장 큰 차이는 ‘옛날 이야기를 길게 하지 않는 것’입니다. 1분 안에 끝냅니다."]},"cats":[{"id":"intro","no":"1","label":"자기소개","name":"자기소개·지원 동기","desc":"첫인상과 지원 이유를 봅니다. 이 일과 연결되는 경험 한 가지와 ‘돕는 역할’ 인식을 보여 주세요.","items":[{"q":"1분 정도로 간단하게 자기소개를 해 주시겠습니까?","intent":"짧은 시간 안에 핵심을 정리해 말하는 능력과 첫인상, 이 일과의 연결점을 봅니다.","frame":["결론: 어떤 사람인지 한 문장(성실·안전·돕는 사람)","경험·근거: 이 일과 연결되는 경력이나 생활 경험 한 가지","다짐·실천: 공공기관을 돕는 지원자로서 어떻게 일할지"],"sample":"안녕하십니까. 저는 맡은 일을 끝까지 꼼꼼하게 해내는 지원자 [이름]입니다. [예: 전 직장에서 사무·민원 업무 ○년]을 하면서 정해진 절차를 지키고, 모르는 것은 바로 여쭙는 습관을 길렀습니다. 퇴직한 뒤에도 [예: 동네 경로당 총무, 도서관 봉사]를 하며 사람을 돕는 보람을 알게 되었습니다. 공공기관에서는 담당 선생님의 일을 옆에서 돕는 역할이라고 알고 있습니다. 안전을 먼저 지키고, 시간 약속을 지키며, 젊은 직원분들께도 배우는 자세로 성실하게 일하겠습니다. 감사합니다.","avoid":["살아온 이야기를 어린 시절부터 길게 늘어놓기","‘시켜만 주시면 뭐든 다 합니다’처럼 구체적이지 않은 말","예전 직급·직함을 내세우기"],"point":"‘돕는 역할’과 ‘안전·시간 약속’을 자기소개에 넣으면 공공기관 지원자의 역할을 정확히 아는 사람으로 보입니다."},{"q":"이 사업에 지원하신 동기가 무엇입니까?","intent":"단순한 소일거리가 아니라 일에 대한 책임감과 꾸준히 참여할 의지가 있는지 봅니다.","frame":["결론: 지원 동기 한 문장(사회에 보탬·경험 활용)","경험·근거: 그렇게 생각하게 된 계기 한 가지","다짐·실천: 참여하면 어떤 자세로 일할지"],"sample":"제가 가진 경험을 지역사회에 다시 보탬이 되는 데 쓰고 싶어서 지원했습니다. [예: 전 직장에서 서류 정리와 고객 응대를 ○년] 했는데, 퇴직 후 주민센터에 갔다가 무인발급기 앞에서 헤매는 어르신을 도와드린 일이 있습니다. 그때 작은 도움이 큰 힘이 된다는 것을 느꼈습니다. 공공기관 업무를 보조하는 이 일은 제 경험을 살리면서 규칙과 책임을 지키며 일할 수 있는 자리라고 생각합니다. 뽑아 주시면 정해진 시간에 빠지지 않고 나와 맡은 일을 성실히 하겠습니다.","avoid":["‘집에 있으니 심심해서’처럼 개인 사정만 말하기","돈 이야기만 하거나 활동비를 먼저 묻기","다른 사업에서 떨어져서 왔다고 말하기"],"point":"실제로 겪은 장면 하나(무인발급기 도움 등)를 넣으면 같은 연배 지원자들의 막연한 ‘봉사하고 싶다’보다 훨씬 설득력이 있습니다."},{"q":"여러 노인일자리 가운데 왜 공공기관 부문을 선택하셨습니까?","intent":"공공기관 업무의 특성(규정·책임·보조 역할)을 이해하고 지원했는지 봅니다.","frame":["결론: 공공기관 업무에 맞는 이유 한 문장","경험·근거: 규칙을 지키며 일한 경험","다짐·실천: 공공기관 직원을 돕는 지원자로서의 자세"],"sample":"규칙과 절차를 지키며 일하는 것이 제 성격과 잘 맞아서 공공기관 부문을 선택했습니다. [예: 전 직장에서 회계 서류를 ○년] 다루면서, 정해진 순서를 지키는 것이 결국 실수를 줄이고 모두를 편하게 한다는 것을 배웠습니다. 공공기관은 주민 누구에게나 공정해야 하는 곳이라 더 조심스럽게 일해야 한다고 생각합니다. 저는 결정하는 사람이 아니라 담당 선생님의 일을 돕는 사람이라는 점을 늘 기억하겠습니다. 모르는 것은 꼭 여쭙고 지시받은 범위 안에서 정확하게 처리하겠습니다.","avoid":["‘관공서라 편할 것 같아서’처럼 쉬운 일로 여기기","공무원처럼 권한이 있는 것으로 착각하는 말","다른 부문을 깎아내리기"],"point":"‘결정하는 사람이 아니라 돕는 사람’이라는 역할 경계를 먼저 말하면 공공기관이 가장 걱정하는 월권 우려를 덜어 줍니다."},{"q":"본인의 장점과 단점을 한 가지씩 말씀해 주십시오.","intent":"자기 자신을 객관적으로 보는지, 단점을 고치려는 노력이 있는지 봅니다.","frame":["결론: 장점 하나와 단점 하나를 먼저 짧게","경험·근거: 장점이 드러난 일, 단점을 보완하는 방법","다짐·실천: 이 일에서 장점을 어떻게 살릴지"],"sample":"제 장점은 꼼꼼함이고, 단점은 일을 빨리 끝내려고 서두르는 편이라는 것입니다. [예: 전 직장에서 물품 재고 관리를 ○년] 하면서 숫자 하나 틀리지 않게 두 번씩 확인하는 습관이 생겼습니다. 다만 마음이 급해지면 혼자 처리하려는 버릇이 있어서, 요즘은 일을 시작하기 전에 순서를 메모하고 모르는 것은 먼저 여쭙는 방법으로 고치고 있습니다. 공공기관 일에서는 서두르기보다 정확함이 더 중요하다고 생각합니다. 꼼꼼함을 살려 담당 선생님께서 믿고 맡기실 수 있도록 실수 없이 돕겠습니다.","avoid":["‘단점은 없습니다’라고 말하기","일에 치명적인 단점(지각이 잦다, 화를 잘 낸다) 말하기","장점만 길게 자랑하기"],"point":"단점과 함께 ‘지금 고치고 있는 방법’을 구체적으로 말하면 배우는 자세가 있는 사람으로 보입니다."},{"q":"예전에 하셨던 일이나 경험이 이 일에 어떻게 도움이 된다고 보십니까?","intent":"경력을 자랑하는지, 아니면 새 일에 맞게 경험을 연결해 쓸 줄 아는지 봅니다.","frame":["결론: 도움이 될 경험 한 가지를 한 문장으로","경험·근거: 그 경험에서 익힌 구체적 습관이나 기술","다짐·실천: 새 일에 맞게 배우며 쓰겠다는 다짐"],"sample":"사람을 응대하고 서류를 정리하던 경험이 가장 도움이 될 것 같습니다. [예: 전 직장에서 고객 상담 업무 ○년]을 하면서 상대방 말을 끝까지 듣고, 요점을 메모해 정확히 전달하는 습관을 익혔습니다. 다만 공공기관은 제가 일하던 곳과 규정도 다르고 쓰는 프로그램도 다를 것입니다. 그래서 예전 방식을 고집하지 않고 담당 선생님께서 알려 주시는 방법대로 처음부터 배우겠습니다. 제 경험은 그 위에 친절과 꼼꼼함으로 보태고, 모르는 것은 나이와 상관없이 먼저 여쭙겠습니다.","avoid":["‘제가 예전에 부장까지 했는데’ 식의 직함 자랑","‘그 정도 일은 다 해 봤습니다’처럼 쉽게 보는 말","예전 직장의 방식이 더 낫다는 말"],"point":"경력을 말한 뒤 ‘그래도 새로 배우겠다’를 덧붙이면 경력 많은 60대 지원자들 사이에서 오히려 유연한 사람으로 돋보입니다."},{"q":"참여하시는 중에 조건이 더 좋은 다른 일자리가 생기면 어떻게 하시겠습니까?","intent":"중도 포기 가능성과 맡은 약속에 대한 책임감을 봅니다.","frame":["결론: 맡은 기간 동안 약속을 지키겠다는 답","경험·근거: 약속을 끝까지 지킨 경험","다짐·실천: 부득이한 사정이 생기면 미리 알리고 절차를 따름"],"sample":"한 번 맡은 일은 정해진 기간 동안 끝까지 하는 것이 도리라고 생각합니다. [예: 전 직장에서 퇴직 직전까지 맡은 업무 인수인계를 꼼꼼히 마친 경험]이 있는데, 끝을 잘 마무리해야 다음 사람이 편하다는 것을 배웠습니다. 이 일에도 저를 믿고 뽑아 주신 기관과 함께 일하는 분들이 계십니다. 다른 일자리보다 이 일을 먼저 생각하겠습니다. 만에 하나 건강이나 집안 사정처럼 피할 수 없는 일이 생기면, 갑자기 그만두지 않고 미리 담당 선생님께 말씀드려 절차대로 하겠습니다.","avoid":["‘조건 좋으면 당연히 옮기죠’라고 솔직함을 가장해 말하기","‘절대 그만두지 않습니다’처럼 지킬 수 없는 장담만 하기","활동비 조건을 비교하는 말"],"point":"‘그만두게 되더라도 미리 알리고 절차대로’라는 말은 현실적이면서 책임감 있는 답으로 평가받습니다."}]},{"id":"speak","no":"2","label":"의사전달","name":"의사전달","desc":"쉽고 정확하게 전하는 힘을 봅니다. 상대가 알아들었는지 확인하고, 보고는 사실대로 짧게 하세요.","items":[{"q":"연세 많은 민원인께 서류 작성 방법을 설명했는데 잘 못 알아들으시면 어떻게 하시겠습니까?","intent":"상대 눈높이에 맞춰 반복·설명하는 인내심과 전달 방법을 봅니다.","frame":["결론: 천천히, 쉬운 말로, 한 단계씩 다시 설명","경험·근거: 쉽게 설명해 본 경험","다짐·실천: 확인 질문으로 이해했는지 점검, 어려우면 담당자 연결"],"sample":"목소리를 조금 크게 하고 천천히, 쉬운 말로 한 단계씩 다시 설명해 드리겠습니다. 한꺼번에 말씀드리면 더 헷갈리시기 때문에, 이름 쓰는 칸부터 손으로 짚어 가며 하나씩 안내하겠습니다. [예: 부모님께 휴대전화 사용법을 여러 번 알려 드린 경험]이 있는데, 짜증 내지 않고 같은 말을 반복해 드리니 결국 혼자 하시게 되었습니다. 설명이 끝나면 ‘여기에는 무엇을 쓰시면 될까요?’ 하고 여쭤 이해하셨는지 확인하겠습니다. 대신 써 드려야 하는 경우처럼 판단이 필요하면 담당 선생님께 여쭙겠습니다.","avoid":["‘아까 말씀드렸잖아요’처럼 답답해하는 말","어르신 대신 서류를 마음대로 작성해 주기","어려운 행정 용어를 그대로 쓰기"],"point":"‘손으로 짚어 가며 한 단계씩’과 ‘확인 질문’을 말하면 같은 세대 민원인을 가장 잘 이해하는 지원자로 보입니다."},{"q":"담당자가 자리에 없을 때 전화가 와서 용건을 남기면 어떻게 전달하시겠습니까?","intent":"메모·전달의 정확성과 보고 습관을 봅니다.","frame":["결론: 받아 적고, 다시 읽어 확인하고, 바로 전달","경험·근거: 메모하는 습관","다짐·실천: 모르는 내용은 약속하지 않음"],"sample":"먼저 기관 이름과 제 이름을 밝히고, 담당 선생님이 자리에 안 계신다고 정중히 말씀드리겠습니다. 그리고 거신 분 성함과 연락처, 용건, 받은 시각을 메모지에 적겠습니다. 다 적은 뒤에는 ‘○○ 건으로 연락 달라는 말씀이 맞으시지요?’ 하고 다시 읽어 확인하겠습니다. 제가 답을 모르는 내용은 아는 척 약속하지 않고 ‘담당자가 확인 후 연락드리겠습니다’라고만 말씀드리겠습니다. 담당 선생님이 돌아오시면 메모를 직접 전해 드리고 말로도 한 번 더 알려 드리겠습니다.","avoid":["기억에만 의존하고 메모하지 않기","모르는 내용을 추측해서 답해 주기","메모를 책상에 두고 말하지 않기"],"point":"‘다시 읽어 확인’과 ‘약속하지 않기’를 함께 말하면 공공기관 전화 응대의 핵심을 아는 사람으로 평가받습니다."},{"q":"본인이 생각하기에 말을 잘한다는 것은 무엇입니까? 본인은 어떤 편입니까?","intent":"의사전달에 대한 생각과 자기 말하기 습관을 객관적으로 보는지 봅니다.","frame":["결론: 말을 잘한다는 것의 뜻 한 문장","경험·근거: 본인의 말하기 습관과 보완점","다짐·실천: 현장에서 어떻게 말할지"],"sample":"말을 잘한다는 것은 화려하게 말하는 것이 아니라, 상대가 한 번에 알아듣도록 짧고 분명하게 말하는 것이라고 생각합니다. 저는 원래 말이 긴 편이었는데, [예: 전 직장에서 회의 보고를 ○년] 하면서 결론부터 말하라는 조언을 듣고 고쳤습니다. 지금은 먼저 결론을 말하고 이유를 한두 가지만 붙이려고 노력합니다. 민원인을 대할 때도 어려운 말 대신 쉬운 말을 쓰고, 끝에는 궁금한 점이 없으신지 여쭤 보겠습니다. 말보다 듣는 것을 먼저 하는 사람이 되겠습니다.","avoid":["‘말은 자신 있습니다’라고 자랑만 하기","답변 자체가 길고 장황해 주장과 반대로 보이기","말을 잘 못한다고 지나치게 낮추기"],"point":"이 질문에 정말 짧고 분명하게 답하는 것 자체가 가장 좋은 증거입니다. 1분을 넘기지 마세요."},{"q":"일하다가 본인이 실수한 것을 알게 되면 담당자에게 어떻게 말씀드리겠습니까?","intent":"실수를 숨기지 않고 사실대로 빠르게 보고하는 정직성과 보고 방법을 봅니다.","frame":["결론: 바로, 사실대로 보고","경험·근거: 숨기면 더 커진다는 경험","다짐·실천: 같은 실수를 막는 방법까지 정리"],"sample":"알게 된 즉시, 사실 그대로 담당 선생님께 말씀드리겠습니다. 무엇을 언제 어떻게 잘못했는지 먼저 짧게 말씀드리고 사과드리겠습니다. [예: 전 직장에서 작은 계산 실수를 바로 보고해 일찍 바로잡은 경험]이 있는데, 그때 숨기거나 혼자 고치려 하면 일이 더 커진다는 것을 배웠습니다. 제가 마음대로 고치지 않고 어떻게 처리할지 지시를 받겠습니다. 그리고 왜 실수했는지 생각해 메모해 두고, 같은 일을 다시 하지 않도록 확인 순서를 하나 더 두겠습니다.","avoid":["다른 사람이나 상황 탓을 하기","몰래 혼자 고치고 넘어가기","‘저는 실수를 거의 안 합니다’라고 답하기"],"point":"‘마음대로 고치지 않고 지시를 받겠다’는 말은 공공기관에서 특히 중요하게 보는 보고 태도입니다."},{"q":"어려운 행정 용어를 민원인께 쉽게 풀어 설명해야 한다면 어떻게 하시겠습니까?","intent":"전문 용어를 생활 언어로 바꿔 전하는 능력과, 모를 때의 태도를 봅니다.","frame":["결론: 생활 속 쉬운 말로 바꾸어 설명","경험·근거: 쉬운 말로 바꿔 설명해 본 경험","다짐·실천: 자신 없는 내용은 담당자에게 확인"],"sample":"먼저 저부터 그 용어의 뜻을 정확히 알아 두고, 생활에서 쓰는 쉬운 말로 바꿔 설명하겠습니다. 예를 들어 ‘등본’이라는 말 대신 ‘우리 집 식구가 누구인지 나오는 서류’라고 말씀드리는 식입니다. [예: 손주에게 어려운 낱말을 쉽게 풀어 알려 준 경험]처럼, 상대가 아는 말로 바꾸면 훨씬 빨리 이해합니다. 다만 제가 정확히 모르는 제도나 기준은 짐작해서 설명하지 않고 담당 선생님께 확인한 뒤 안내하겠습니다. 틀린 안내는 민원인께 더 큰 불편이 되기 때문입니다.","avoid":["용어를 그대로 반복하며 ‘원래 그런 겁니다’라고 하기","모르는 제도를 짐작으로 설명하기","민원인을 가르치듯 말하기"],"point":"쉬운 말 예시를 한 가지 직접 들어 보이면 면접관이 바로 ‘현장에서 쓸 수 있는 사람’으로 봅니다."},{"q":"귀가 잘 안 들리시는 분이나 우리말이 서툰 외국인 민원인이 오시면 어떻게 안내하시겠습니까?","intent":"의사소통이 어려운 상황에서 다양한 방법을 찾는 배려와 유연함을 봅니다.","frame":["결론: 상대에게 맞는 방법(글·몸짓·그림)으로 전달","경험·근거: 소통이 어려웠던 경험","다짐·실천: 필요하면 담당자나 통역 도움 요청"],"sample":"말이 잘 전달되지 않으면 다른 방법을 함께 쓰겠습니다. 귀가 어두운 분께는 얼굴을 마주 보고 입 모양이 보이게 천천히 말씀드리고, 필요하면 종이에 크게 써서 보여 드리겠습니다. 외국인 민원인께는 짧고 쉬운 말과 손짓을 쓰고, 안내문이나 휴대전화 번역 앱을 함께 보며 설명하겠습니다. [예: 해외여행에서 말이 안 통해 손짓과 그림으로 길을 물었던 경험]이 있어 그 답답함을 압니다. 그래도 어려우면 담당 선생님께 알려 통역 도움 등 기관의 방법을 따르겠습니다.","avoid":["목소리만 계속 크게 높이기","못 알아듣는다고 다음 사람 먼저 받기","외국인을 낮춰 보는 말투"],"point":"‘휴대전화 번역 앱’을 자연스럽게 언급하면 디지털 활용 능력까지 함께 보여 줄 수 있습니다."}]},{"id":"listen","no":"3","label":"경청","name":"경청·공감","desc":"끝까지 듣고 마음을 알아주는 태도를 봅니다. 화가 난 사람 앞에서도 먼저 듣고, 결정은 담당자에게 넘기세요.","items":[{"q":"민원인이 큰 소리로 항의하시면 어떻게 하시겠습니까?","intent":"감정이 격한 상황에서 침착하게 듣고 공감하며, 혼자 해결하려 하지 않는지 봅니다.","frame":["결론: 맞서지 않고 먼저 끝까지 들음","경험·근거: 화난 사람을 진정시켜 본 경험","다짐·실천: 담당자에게 연결, 위험하면 즉시 도움 요청"],"sample":"먼저 맞서지 않고 차분한 목소리로 ‘많이 답답하셨겠습니다’ 하고 말씀을 끝까지 듣겠습니다. 다른 분들께 방해가 되면 조용한 자리로 모셔 앉으시게 하고 물 한 잔을 권하겠습니다. [예: 전 직장에서 화가 난 고객 이야기를 끝까지 들어 드렸더니 스스로 누그러지신 경험]이 있습니다. 들은 내용은 요점을 메모해 담당 선생님께 그대로 전하고, 제가 결정할 수 없는 일은 약속하지 않겠습니다. 만약 폭언이 심해지거나 위험해 보이면 혼자 감당하지 않고 바로 직원분들께 도움을 요청하겠습니다.","avoid":["같이 목소리를 높이거나 말을 끊기","‘규정이 그래요’ 한마디로 잘라 말하기","달래려고 해결을 약속하기"],"point":"‘듣기 → 자리 옮기기 → 담당자 연결 → 위험하면 도움 요청’ 순서를 말하면 경청과 안전을 함께 갖춘 답이 됩니다."},{"q":"같은 하소연을 계속 반복하시는 어르신 민원인이 계시면 어떻게 하시겠습니까?","intent":"인내심과 공감, 그리고 업무 시간을 지키는 균형 감각을 봅니다.","frame":["결론: 공감하며 들어 드리되 핵심을 정리","경험·근거: 어르신을 응대한 경험","다짐·실천: 필요한 도움은 담당자·관련 기관에 연결"],"sample":"같은 말씀을 반복하시는 것은 그만큼 마음이 쓰이신다는 뜻이라고 생각하고, 먼저 고개를 끄덕이며 들어 드리겠습니다. 그런 다음 ‘말씀하신 것은 ○○ 때문에 불편하시다는 거지요?’ 하고 핵심을 정리해 다시 말씀드리겠습니다. [예: 경로당에서 한 어르신의 같은 이야기를 매번 들어 드렸던 경험]이 있는데, 정리해 드리면 안심하시는 경우가 많았습니다. 제가 도울 수 있는 일과 담당 선생님께 넘길 일을 구분해 안내하고, 다른 민원인이 기다리시면 정중히 양해를 구하겠습니다.","avoid":["‘그 얘기 아까 하셨어요’라고 말하기","건성으로 대답하며 다른 일 하기","업무와 상관없이 한없이 붙잡혀 있기"],"point":"‘핵심을 정리해 다시 말씀드리기’는 경청 점수의 핵심 기술입니다. 꼭 예시 문장을 넣어 말하세요."},{"q":"경청이란 무엇이라고 생각하십니까?","intent":"경청을 단순히 듣는 것이 아니라 이해하고 확인하는 것으로 아는지 봅니다.","frame":["결론: 경청의 뜻 한 문장","경험·근거: 경청을 실천한 경험","다짐·실천: 현장에서 경청하는 구체적 행동"],"sample":"경청은 귀로만 듣는 것이 아니라, 상대가 정말 하고 싶은 말이 무엇인지 끝까지 듣고 확인하는 것이라고 생각합니다. 저는 젊을 때 말을 중간에 자르는 버릇이 있었는데, [예: 자녀와 대화하다가 끝까지 들어 달라는 말을 듣고] 고치게 되었습니다. 그 뒤로는 상대가 말을 마칠 때까지 기다리고, 눈을 보며 고개를 끄덕입니다. 일할 때는 담당 선생님의 지시도 끝까지 듣고 ‘이렇게 하면 되는 것이 맞습니까?’ 하고 확인한 뒤 움직이겠습니다. 잘 들어야 실수도 줄어든다고 생각합니다.","avoid":["사전적 정의만 외워서 말하기","‘저는 원래 잘 듣습니다’라고만 하기","면접관 질문을 끝까지 듣지 않고 답 시작하기"],"point":"업무 지시를 ‘확인 질문’으로 되묻겠다는 말을 붙이면 경청을 업무 수행과 연결하는 사람으로 보입니다."},{"q":"담당 직원이 업무를 알려 줬는데 잘못 알아들은 것 같으면 어떻게 하시겠습니까?","intent":"모르는 것을 그냥 넘기지 않고 다시 묻는 용기와 확인 습관을 봅니다.","frame":["결론: 바로 다시 여쭤 확인","경험·근거: 확인하지 않아 생긴 문제 또는 확인으로 막은 경험","다짐·실천: 메모·되묻기 습관"],"sample":"그냥 짐작으로 시작하지 않고 바로 다시 여쭙겠습니다. ‘제가 이해한 것은 이것을 먼저 하고 저것을 하라는 것인데 맞습니까?’ 하고 제가 알아들은 대로 말씀드려 확인하겠습니다. 젊은 직원분께 다시 묻는 것이 미안하거나 부끄러울 수 있지만, 잘못 알아듣고 일하면 결국 더 큰 폐를 끼치게 됩니다. [예: 전 직장에서 지시를 다시 확인해 잘못된 발송을 막은 경험]이 있습니다. 앞으로는 처음 들을 때부터 수첩에 적어 두고, 헷갈리는 부분은 그 자리에서 여쭙겠습니다.","avoid":["‘대충 알아서 하겠습니다’라는 태도","다시 묻는 것을 체면 문제로 여기기","다른 동료에게만 물어보고 넘어가기"],"point":"‘젊은 직원에게 다시 묻는 것을 부끄러워하지 않겠다’는 말은 60대 지원자에게 특히 큰 가점이 됩니다."},{"q":"함께 일하는 동료 어르신이 개인적인 고민을 털어놓으시면 어떻게 하시겠습니까?","intent":"공감 능력과 함께, 들은 이야기를 지키는 신중함을 봅니다.","frame":["결론: 들어 드리고 마음을 알아줌","경험·근거: 고민을 들어 준 경험","다짐·실천: 비밀 지키기, 근무 중이면 쉬는 시간에"],"sample":"먼저 판단하거나 조언부터 하지 않고 마음을 알아 드리며 들어 드리겠습니다. 근무 중이라면 ‘지금은 일하는 중이니 쉬는 시간에 차 한잔하면서 이야기 나누시지요’ 하고 따로 시간을 내겠습니다. [예: 친구가 배우자 병간호로 힘들어할 때 자주 이야기를 들어 준 경험]이 있는데, 들어 주는 것만으로도 큰 힘이 된다고 하더군요. 들은 이야기는 다른 사람에게 옮기지 않겠습니다. 다만 건강이나 안전에 문제가 있어 보이면 본인 동의를 얻어 담당 선생님께 도움을 여쭙겠습니다.","avoid":["들은 이야기를 다른 동료에게 옮기기","‘그건 당신이 잘못했네’처럼 바로 판단하기","근무 시간 내내 사적인 대화하기"],"point":"‘비밀을 지키되 안전 문제는 동의를 얻어 담당자에게’라는 균형이 다른 지원자와 차이를 만듭니다."}]},{"id":"kind","no":"4","label":"적극·친절","name":"적극성·친절","desc":"먼저 다가가는 태도와 친절을 봅니다. 다만 적극성은 ‘맡은 범위 안에서’라는 점을 함께 보여 주세요.","items":[{"q":"친절이란 무엇이라고 생각하십니까?","intent":"친절을 형식적인 말투가 아니라 상대 입장에서 생각하는 태도로 이해하는지 봅니다.","frame":["결론: 친절의 뜻 한 문장","경험·근거: 친절을 받았거나 베푼 경험","다짐·실천: 현장에서 할 구체적 친절 행동"],"sample":"친절은 상대가 말하기 전에 불편한 점을 먼저 알아채고 다가가는 마음이라고 생각합니다. [예: 병원에서 길을 헤맬 때 한 직원이 먼저 다가와 접수처까지 데려다준 경험]이 아직도 기억에 남습니다. 큰일이 아니어도 먼저 건넨 한마디가 사람 마음을 편하게 해 줍니다. 저는 기관에 들어오시는 분께 먼저 눈을 맞추고 ‘무엇을 도와드릴까요?’ 하고 인사하겠습니다. 다만 친절하다고 해서 규정에 없는 것을 해 드리지는 않고, 안 되는 일은 정중하게 이유를 말씀드리겠습니다.","avoid":["‘웃으면 됩니다’처럼 겉모습만 말하기","친절을 위해 규정을 어길 수 있다는 말","막연한 덕담처럼 말하기"],"point":"‘친절해도 규정은 지킨다’는 한 문장이 공공기관에서 일할 사람의 친절로 평가받게 합니다."},{"q":"맡은 일을 다 끝냈는데 시간이 남으면 무엇을 하시겠습니까?","intent":"스스로 일을 찾는 적극성과, 그것을 담당자와 상의하는 태도를 봅니다.","frame":["결론: 담당자에게 보고하고 추가로 할 일을 여쭘","경험·근거: 스스로 일을 찾아 한 경험","다짐·실천: 주변 정리·안내 등 맡은 범위 안의 일"],"sample":"먼저 담당 선생님께 맡은 일을 마쳤다고 보고드리고, 더 도울 일이 있는지 여쭙겠습니다. 따로 지시가 없으면 제 자리와 공용 공간을 정리하고, 민원실 입구에서 오시는 분들께 안내를 돕겠습니다. [예: 전 직장에서 일이 일찍 끝나면 비품 정리나 서류 정돈을 먼저 했던 경험]이 있습니다. 다만 시키지 않은 서류를 만지거나 컴퓨터 업무를 제 판단으로 하지는 않겠습니다. 쉬는 시간처럼 보이지 않도록 근무 시간에는 휴대전화를 보지 않고, 언제든 도울 준비가 된 모습으로 있겠습니다.","avoid":["‘쉬면서 기다리겠습니다’라고 답하기","시키지 않은 서류·전산 업무에 손대기","휴대전화를 보거나 자리를 비우기"],"point":"‘보고 → 여쭙기 → 범위 안의 일’ 순서가 적극성과 역할 인식을 동시에 보여 줍니다."},{"q":"바쁜 시간에 여러 민원인이 한꺼번에 도움을 요청하시면 어떻게 하시겠습니까?","intent":"침착하게 순서를 정하고 모두를 존중하는 응대 능력을 봅니다.","frame":["결론: 먼저 오신 순서대로, 기다리는 분께는 양해","경험·근거: 바쁜 상황을 정리해 본 경험","다짐·실천: 급하거나 몸이 불편한 분은 담당자와 상의, 혼잡하면 도움 요청"],"sample":"당황하지 않고 오신 순서대로 응대하되, 기다리시는 분들께 먼저 ‘곧 도와드리겠습니다. 잠시만 기다려 주십시오’ 하고 눈을 맞춰 말씀드리겠습니다. 기다리는 동안 번호표를 뽑으시거나 미리 써 두실 서류가 있으면 안내해 드리겠습니다. [예: 전 직장에서 손님이 몰릴 때 대기 순서를 정리해 불만을 줄인 경험]이 있습니다. 몸이 불편하시거나 급한 사정이 있는 분은 제가 순서를 바꾸지 않고 담당 선생님께 말씀드려 판단을 받겠습니다. 혼자 감당하기 어려우면 바로 직원분께 도움을 요청하겠습니다.","avoid":["목소리 큰 분부터 응대하기","‘저 혼자라 어쩔 수 없어요’라고 말하기","제 판단으로 순서를 바꿔 다른 분 불만 만들기"],"point":"기다리는 분께 ‘먼저 한마디 건네기’와 ‘미리 할 일 안내’는 실제 현장 경험이 있는 사람처럼 보이게 합니다."},{"q":"민원인이 서류를 대신 써 달라거나 업무 범위 밖의 부탁을 하시면 어떻게 하시겠습니까?","intent":"친절과 규정 사이에서 역할 경계를 지키는지 봅니다.","frame":["결론: 정중히 사양하고 할 수 있는 방법을 안내","경험·근거: 거절을 부드럽게 한 경험","다짐·실천: 판단이 필요하면 담당자에게 여쭘"],"sample":"마음은 도와드리고 싶지만, 제가 할 수 있는 범위를 넘는 일은 정중하게 사양하겠습니다. 서류는 본인이 직접 쓰셔야 하는 경우가 많으니 ‘제가 옆에서 한 칸씩 짚어 드릴 테니 직접 써 보시겠어요?’ 하고 방법을 바꿔 도와드리겠습니다. [예: 전 직장에서 규정상 안 되는 부탁을 대안을 드리며 거절한 경험]이 있는데, 이유를 설명하고 다른 길을 알려 드리면 대부분 이해하셨습니다. 대신 써 드려도 되는지 애매하면 제가 판단하지 않고 담당 선생님께 여쭤 지시대로 하겠습니다.","avoid":["‘그건 제 일 아닙니다’라고 딱 잘라 말하기","정이 많아 규정 밖의 일을 해 주기","개인 연락처를 주며 따로 도와주겠다고 하기"],"point":"‘거절 + 대안’ 화법을 보여 주면 친절과 원칙을 함께 지키는 사람으로 평가받습니다."},{"q":"본인이 적극적으로 일했던 경험을 한 가지 말씀해 주십시오.","intent":"말로만이 아니라 실제 행동으로 적극성을 보인 사례가 있는지 봅니다.","frame":["결론: 어떤 일을 먼저 나서서 했는지 한 문장","경험·근거: 상황·행동·결과를 짧게","다짐·실천: 이 일에서도 그렇게 하겠다는 다짐"],"sample":"[예: 지난해 동네 경로당에서 회원 연락망이 정리되지 않아 모임 안내가 자주 누락된 일]이 있었습니다. 제가 먼저 나서서 회원분들께 일일이 전화를 드려 연락처를 확인하고, 이름순으로 정리한 명단을 만들어 총무님께 드렸습니다. 혼자 결정하지 않고 회장님께 먼저 허락을 받은 뒤 시작했습니다. 그 뒤로는 안내가 빠지는 일이 거의 없어졌습니다. 이 일에서도 필요한 일이 보이면 먼저 담당 선생님께 말씀드리고, 허락을 받아 맡은 일처럼 끝까지 하겠습니다.","avoid":["‘저는 원래 적극적입니다’라고만 말하기","허락 없이 밀어붙인 일을 자랑하기","너무 오래전 젊은 시절 이야기만 하기"],"point":"최근 경험을 들고 ‘허락을 먼저 받았다’는 대목을 넣으면 적극성과 협력을 함께 보여 줍니다."}]},{"id":"team","no":"5","label":"협력·갈등","name":"협력·갈등 해결","desc":"함께 일하는 힘을 봅니다. 감정보다 대화로, 혼자보다 담당자와 함께 푸는 모습을 보여 주세요.","items":[{"q":"동료 어르신이 일을 덜 하고 자꾸 본인에게 미루시면 어떻게 하시겠습니까?","intent":"불공평한 상황에서 감정적으로 맞서지 않고 대화로 푸는지 봅니다.","frame":["결론: 먼저 사정을 듣고 부드럽게 대화","경험·근거: 동료와 일을 나눈 경험","다짐·실천: 계속되면 담당자와 역할 분담 상의"],"sample":"처음에는 그분께 무슨 사정이 있는지 먼저 살피겠습니다. 몸이 불편하시거나 일이 익숙하지 않으실 수도 있기 때문입니다. 쉬는 시간에 따로 ‘우리 이 일을 이렇게 나눠 하면 어떨까요?’ 하고 부드럽게 말씀드리겠습니다. [예: 전 직장에서 동료와 업무 분담표를 함께 만들어 불만을 줄인 경험]이 있습니다. 그래도 계속되면 뒤에서 험담하지 않고, 담당 선생님께 사실만 말씀드려 역할을 다시 정해 주시도록 여쭙겠습니다. 함께 일하는 분과 얼굴 붉히지 않는 것이 먼저라고 생각합니다.","avoid":["다른 동료들에게 험담하기","참고 참다가 한꺼번에 화내기","‘저도 똑같이 덜 하겠습니다’라는 태도"],"point":"‘사정부터 살핀다’로 시작하면 같은 연배 동료를 배려하는 사람으로, ‘사실만 보고’로 끝내면 공정한 사람으로 보입니다."},{"q":"나이가 훨씬 어린 담당 직원의 지시가 본인 생각과 다르면 어떻게 하시겠습니까?","intent":"나이·경력을 앞세우지 않고 조직의 지시 체계를 존중하는지 봅니다.","frame":["결론: 지시를 먼저 따름","경험·근거: 경력보다 현장 규정이 우선이라는 생각","다짐·실천: 의견은 정중히 한 번, 결정은 담당자가"],"sample":"나이와 상관없이 그 일의 담당자는 직원분이시니 먼저 지시대로 따르겠습니다. 기관마다 정해진 규정과 사정이 있어서 제가 모르는 이유가 있을 수 있습니다. 다만 안전이나 민원인 불편처럼 꼭 말씀드려야 할 것이 있으면, 다른 사람 앞이 아니라 따로 ‘이런 점이 걱정되는데 어떻게 할까요?’ 하고 정중히 한 번 여쭙겠습니다. [예: 전 직장에서 후배 팀장과 일하며 의견은 내되 결정은 따랐던 경험]이 있습니다. 결정은 담당자가 하시는 것이고, 정해지면 기분 좋게 따르겠습니다.","avoid":["‘내가 해 봐서 아는데’라고 가르치기","다른 사람 앞에서 지시에 반대하기","따르는 척하며 제 방식대로 하기"],"point":"‘따로, 정중히, 한 번’이라는 의견 내는 방법을 말하면 젊은 직원들이 함께 일하고 싶은 어르신으로 보입니다."},{"q":"다른 사람과 갈등이 있었던 경험과 그것을 어떻게 해결했는지 말씀해 주십시오.","intent":"갈등을 회피하거나 이기려 하지 않고 함께 해결한 실제 경험이 있는지 봅니다.","frame":["결론: 어떤 갈등을 대화로 풀었는지 한 문장","경험·근거: 상황·내 행동·결과","다짐·실천: 그 경험에서 배운 점과 적용"],"sample":"[예: 봉사 모임에서 행사 준비 방식을 두고 한 회원과 의견이 크게 달랐던 일]이 있었습니다. 처음에는 저도 제 생각이 옳다고 고집했는데, 분위기가 나빠지는 것을 보고 따로 만나 그분 이야기를 끝까지 들었습니다. 들어 보니 그분은 어르신 회원들의 안전을 걱정하셨던 것이었습니다. 그래서 두 의견을 합쳐 안전한 방법으로 준비했고, 행사도 잘 마쳤습니다. 그 일로 상대 말 속에 이유가 있다는 것을 배웠습니다. 이 일에서도 의견이 다르면 먼저 이유를 듣겠습니다.","avoid":["‘저는 갈등이 없었습니다’라고 답하기","상대가 잘못했다는 이야기로만 채우기","아직 해결되지 않은 다툼 이야기"],"point":"본인이 처음에 고집했다는 점을 솔직히 인정하면 오히려 신뢰가 높아집니다."},{"q":"함께 일하는 어르신 두 분이 서로 다투고 계시면 어떻게 하시겠습니까?","intent":"중립을 지키며 상황을 진정시키고, 필요하면 담당자에게 알리는지 봅니다.","frame":["결론: 편들지 않고 우선 진정시킴","경험·근거: 다툼을 말려 본 경험","다짐·실천: 따로 이야기 듣기, 담당자에게 알리기"],"sample":"어느 한쪽 편을 들지 않고, 먼저 두 분을 진정시키겠습니다. 민원인 앞이라면 ‘잠시 저쪽에서 이야기하시지요’ 하고 자리를 옮기시도록 권하겠습니다. 그다음 두 분 말씀을 따로따로 들어 드리겠습니다. [예: 경로당에서 자리 문제로 다투신 두 분을 따로 모시고 이야기를 들어 화해를 도운 경험]이 있습니다. 제가 판단을 내려 주지는 않고, 일과 관련된 다툼이면 담당 선생님께 사실대로 알려 정리해 주시도록 하겠습니다. 몸싸움 같은 위험이 보이면 바로 직원분께 도움을 요청하겠습니다.","avoid":["친한 분 편을 들기","모른 척 지나가기","직접 누가 옳은지 판정하기"],"point":"‘따로따로 듣기’와 ‘판정은 담당자에게’를 말하면 갈등 해결과 역할 경계를 동시에 보여 줍니다."},{"q":"여럿이 함께 정하는 자리에서 본인 의견이 받아들여지지 않으면 어떻게 하시겠습니까?","intent":"다수 결정을 존중하고 정해진 뒤에는 적극 협력하는지 봅니다.","frame":["결론: 정해진 결정을 따르고 협력","경험·근거: 다른 의견을 따라 잘된 경험","다짐·실천: 의견은 근거와 함께 한 번, 이후에는 뒤끝 없이"],"sample":"의견을 낼 때는 이유를 들어 한 번 분명하게 말씀드리고, 정해진 뒤에는 그 결정을 따르겠습니다. 여럿이 정한 일에는 제가 보지 못한 이유가 있을 수 있기 때문입니다. [예: 아파트 주민 모임에서 제 의견과 다른 방식으로 정해졌지만 따라 해 보니 더 나았던 경험]이 있습니다. 결정된 뒤에 뒤에서 불평하거나 다시 들추는 것은 함께 일하는 분들을 힘들게 한다고 생각합니다. 이 일에서도 정해진 방법을 성실히 따르고, 나중에 문제가 보이면 그때 담당 선생님께 정중히 말씀드리겠습니다.","avoid":["끝까지 자기 의견을 고집하기","결정 뒤에 불평하거나 대충 하기","아예 의견을 내지 않겠다고 하기"],"point":"‘한 번 말하고, 정해지면 뒤끝 없이’라는 태도는 협력 점수에서 가장 좋은 인상을 줍니다."},{"q":"본인의 일을 두고 젊은 직원에게 지적을 받으면 기분이 어떠시겠고, 어떻게 하시겠습니까?","intent":"지적을 배움의 기회로 받아들이는 유연함과 감정 조절을 봅니다.","frame":["결론: 고맙게 받아들이고 바로 고침","경험·근거: 지적 덕분에 나아진 경험","다짐·실천: 다시 확인하고 메모해 반복하지 않음"],"sample":"솔직히 처음에는 조금 서운할 수도 있겠지만, 나이와 상관없이 제 일을 바로잡아 주는 것은 고마운 일이라고 생각합니다. ‘알려 주셔서 감사합니다. 바로 고치겠습니다’ 하고 받아들이겠습니다. [예: 은행 업무를 배울 때 젊은 직원이 몇 번이고 다시 알려 준 덕분에 혼자 할 수 있게 된 경험]이 있습니다. 지적받은 내용은 수첩에 적어 두고 같은 실수를 반복하지 않겠습니다. 잘 모르겠는 부분은 다시 여쭤 정확히 알고 넘어가겠습니다. 바로잡아 주는 사람이 곁에 있다는 것이 오히려 든든하다고 생각합니다.","avoid":["‘내 나이가 몇인데’라는 반응","기분 나쁜 티를 내거나 말을 줄이기","변명부터 하기"],"point":"‘처음에는 서운할 수도 있지만’이라고 솔직하게 말하면 꾸며낸 답보다 진정성 있게 들립니다."}]},{"id":"work","no":"6","label":"업무·안전","name":"업무 수행·안전","desc":"이 사업은 안전이 가장 먼저입니다. 무리하지 않고, 위험하면 멈추고, 바로 보고하는 모습을 보여 주세요.","items":[{"q":"동료 어르신이 높은 곳의 물건을 내리려고 의자 위에 올라가는 등 위험한 일을 하려 하시면 어떻게 하시겠습니까?","intent":"안전 의식과, 동료의 위험한 행동을 그냥 두지 않고 막는 용기를 봅니다.","frame":["결론: 즉시 멈추시게 함","경험·근거: 작은 방심이 사고로 이어진다는 경험","다짐·실천: 담당자에게 알려 안전한 방법을 받음"],"sample":"그 자리에서 바로 ‘잠깐만요, 위험합니다’ 하고 멈추시게 하겠습니다. 동료분 기분이 상하실까 망설이기보다 다치시지 않는 것이 먼저라고 생각합니다. [예: 집에서 의자를 밟고 전등을 갈다가 넘어질 뻔한 경험]이 있어, 우리 나이에는 한 번 넘어지면 크게 다친다는 것을 압니다. 저도 대신 올라가지 않고, 담당 선생님께 알려 사다리 같은 안전한 도구를 쓰거나 직원분께 부탁하는 방법으로 처리하겠습니다. 나중에 동료분께는 걱정돼서 그랬다고 정중히 말씀드리겠습니다.","avoid":["‘제가 대신 올라가겠습니다’라고 답하기","동료 기분을 생각해 모른 척하기","다친 뒤에야 보고하기"],"point":"‘저도 대신 올라가지 않는다’는 대목이 핵심입니다. 이 말을 하는 지원자가 의외로 적어 큰 차이를 만듭니다."},{"q":"근무 중에 갑자기 몸이 안 좋아지면 어떻게 하시겠습니까?","intent":"무리하지 않고 본인 건강 상태를 바로 알리는 판단력을 봅니다.","frame":["결론: 참지 않고 즉시 담당자에게 알림","경험·근거: 참다가 더 나빠질 수 있다는 생각","다짐·실천: 지시에 따라 쉬거나 귀가, 평소 건강 관리"],"sample":"참고 버티지 않고 바로 하던 일을 멈춘 뒤 담당 선생님께 말씀드리겠습니다. 제가 괜찮다고 버티다 쓰러지면 기관과 동료들께 더 큰 걱정을 끼치게 됩니다. 지시에 따라 잠시 쉬거나, 필요하면 병원에 가거나 귀가하겠습니다. 어지러움처럼 위험한 증상이면 혼자 움직이지 않고 주변에 도움을 요청하겠습니다. 평소에는 [예: 아침 걷기 30분, 정기 건강검진]으로 건강을 챙기고, 복용하는 약과 비상 연락처를 늘 지니고 다니겠습니다. 결근이 생기지 않도록 미리 관리하겠습니다.","avoid":["‘저는 아픈 적이 없습니다’라고 장담하기","참고 끝까지 일하겠다고 말하기","말없이 자리를 비우기"],"point":"‘비상 연락처와 복용 약을 지니고 다닌다’는 구체적 준비는 안전을 아는 사람이라는 인상을 줍니다."},{"q":"근무하면서 안전사고를 막기 위해 본인이 할 수 있는 일은 무엇이라고 생각하십니까?","intent":"안전을 남의 일이 아니라 자기 습관으로 이해하는지 봅니다.","frame":["결론: 안전 수칙을 먼저 익히고 지킴","경험·근거: 안전 습관을 실천한 경험","다짐·실천: 위험 요소 발견 시 즉시 보고"],"sample":"첫째로 기관의 안전 교육과 수칙을 꼼꼼히 익히고 그대로 지키겠습니다. 둘째로 바닥에 물이 있거나 전선이 걸려 있는 것처럼 위험해 보이는 것을 발견하면 바로 담당 선생님께 알리겠습니다. 셋째로 제 힘에 부치는 무거운 물건은 혼자 들지 않고 도움을 청하겠습니다. [예: 전 직장에서 매일 퇴근 전에 전기 기구 전원을 확인하던 습관]이 있습니다. 작은 습관이 큰 사고를 막는다고 생각합니다. 서두르지 않고 천천히, 확인하면서 일하겠습니다. 기관에서 하는 안전 교육에도 빠지지 않고 참여하겠습니다.","avoid":["‘조심하면 됩니다’처럼 막연하게 말하기","안전은 관리자 책임이라는 태도","힘든 일도 혼자 하겠다고 자랑하기"],"point":"‘첫째, 둘째, 셋째’로 짧게 정리해 말하면 의사전달 점수까지 함께 얻습니다."},{"q":"처음 맡은 일인데 방법을 잘 모르겠으면 어떻게 하시겠습니까?","intent":"모르는 것을 숨기지 않고 묻고 배우는 자세를 봅니다.","frame":["결론: 짐작하지 않고 먼저 여쭘","경험·근거: 새로운 것을 배워 익힌 경험","다짐·실천: 메모하고 반복해 빨리 익힘"],"sample":"짐작으로 시작하지 않고 담당 선생님께 먼저 여쭙겠습니다. 처음 하는 일을 모르는 것은 부끄러운 일이 아니지만, 모르면서 아는 척하는 것은 실수로 이어진다고 생각합니다. 배울 때는 순서를 수첩에 적고, 한 번 해 본 뒤 맞게 했는지 확인을 받겠습니다. [예: 퇴직 후 스마트폰 은행 앱을 처음 배울 때 순서를 적어 두고 여러 번 연습해 익힌 경험]이 있습니다. 같은 것을 여러 번 묻지 않도록 메모를 다시 보며 빨리 익히고, 익숙해진 뒤에도 배운 순서를 지키겠습니다.","avoid":["‘해 보면 알겠지요’ 하고 그냥 시작하기","같은 질문을 계속 반복하기","다른 동료에게만 대충 물어 처리하기"],"point":"‘한 번 해 본 뒤 확인을 받겠다’는 말은 배우는 자세와 업무 정확성을 함께 보여 줍니다."},{"q":"같은 일이 매일 반복되어 지루하게 느껴지면 어떻게 하시겠습니까?","intent":"단순 반복 업무에서도 집중력과 성실함을 유지할 수 있는지 봅니다.","frame":["결론: 반복 업무의 의미를 생각하며 꾸준히","경험·근거: 반복 일을 꾸준히 해 낸 경험","다짐·실천: 실수 없이 하는 것을 목표로, 개선점은 건의"],"sample":"반복되는 일일수록 실수 없이 하는 것이 가장 중요하다고 생각하고 꾸준히 하겠습니다. 제가 하는 정리나 안내가 결국 민원인 한 분 한 분의 시간을 아껴 드린다고 생각하면 지루하지 않습니다. [예: 전 직장에서 ○년 동안 매일 같은 장부를 정리하면서 오히려 실수가 없는 사람으로 인정받은 경험]이 있습니다. 하다 보니 더 나은 방법이 보이면 제 마음대로 바꾸지 않고 담당 선생님께 말씀드려 보겠습니다. 반복되는 일일수록 마지막 확인을 꼭 하고, 매일 같은 시간에 같은 마음으로 나오겠습니다.","avoid":["‘지루하면 다른 일 시켜 달라고 하겠습니다’","반복 일을 하찮게 여기는 말","마음대로 방식을 바꾸겠다는 말"],"point":"‘더 나은 방법은 마음대로 바꾸지 않고 건의한다’는 말이 성실함과 역할 인식을 함께 드러냅니다."},{"q":"출근 시간에 늦을 것 같은 일이 생기면 어떻게 하시겠습니까?","intent":"시간 약속에 대한 책임감과 미리 연락하는 습관을 봅니다.","frame":["결론: 알게 된 즉시 담당자에게 연락","경험·근거: 평소 시간을 지키는 습관","다짐·실천: 여유 있게 출발해 늦을 일을 만들지 않음"],"sample":"늦을 것 같다는 것을 안 즉시 담당 선생님께 전화를 드려 이유와 도착 예상 시각을 말씀드리겠습니다. 문자만 보내고 끝내지 않고, 통화가 안 되면 문자를 남긴 뒤 다시 연락드리겠습니다. 도착해서도 다시 한 번 사과드리겠습니다. 무엇보다 늦을 일을 만들지 않는 것이 먼저라서, 평소에 [예: 약속 시간보다 15분 일찍 도착하는 습관]을 지키고 있습니다. 근무 전날에는 날씨와 교통을 미리 확인하겠습니다. 꾸준히 제시간에 나오는 것이 가장 기본이라고 생각합니다.","avoid":["연락 없이 늦게 도착하기","‘조금 늦는 건 괜찮지 않나요’라는 태도","날마다 핑계가 될 만한 사정을 미리 말하기"],"point":"‘늦을 일을 만들지 않는 습관’까지 말하면 꾸준한 출근을 가장 중요하게 보는 기관에 강한 인상을 줍니다."},{"q":"민원인이 기관 안에서 넘어지시거나 갑자기 쓰러지시면 어떻게 하시겠습니까?","intent":"응급 상황에서 침착하게 도움을 요청하고 무리한 조치를 하지 않는지 봅니다.","frame":["결론: 즉시 큰 소리로 직원에게 알리고 119 요청","경험·근거: 응급 상황 대처에 대한 기본 지식","다짐·실천: 함부로 옮기지 않고 지시를 따름, 안전 교육 참여"],"sample":"먼저 큰 소리로 주변 직원분들께 알리고, 상태가 심해 보이면 바로 119에 신고하거나 신고를 부탁드리겠습니다. 다치신 분을 제 판단으로 함부로 일으키거나 옮기지 않고, 말을 걸어 의식이 있는지 살피며 곁을 지키겠습니다. 주변 사람들이 몰리지 않도록 자리를 정리하고, 119 상담원이나 직원분 지시를 그대로 따르겠습니다. [예: 지역에서 받은 심폐소생술 교육]을 받은 적이 있지만, 기관의 안전 교육도 꼭 다시 받아 두겠습니다. 상황이 끝나면 본 대로 담당 선생님께 보고하겠습니다.","avoid":["혼자 해결하려고 무리하게 일으키기","당황해서 아무것도 하지 못하기","확실하지 않은 응급처치를 시도하기"],"point":"‘함부로 옮기지 않는다’와 ‘지시를 따른다’를 말하면 안전 최우선 사업의 기준을 정확히 아는 지원자로 보입니다."}]},{"id":"public","no":"7","label":"공공·윤리","name":"공공기관 지원 자세·윤리","desc":"청렴·개인정보·역할 경계·정치 중립을 봅니다. ‘결정은 담당자, 정보는 밖으로 내지 않음’이 기본입니다.","items":[{"q":"담당 공무원이 자리에 없는데 민원인이 지금 당장 결정을 해 달라고 하시면 어떻게 하시겠습니까?","intent":"권한 밖의 결정을 하지 않고 정확하게 연결하는 역할 경계를 봅니다.","frame":["결론: 제가 결정할 수 없다고 정중히 말씀드림","경험·근거: 결정 권한은 담당자에게 있다는 원칙","다짐·실천: 용건을 메모해 전달하고 연락 방법 안내"],"sample":"‘이 일은 담당 선생님께서 결정하시는 일이라 제가 대신 정해 드릴 수 없습니다’ 하고 정중히 말씀드리겠습니다. 급하신 마음을 이해한다고 먼저 말씀드리고, 다른 직원분께 대신 도와주실 수 있는지 여쭤 보겠습니다. 그래도 어려우면 성함, 연락처, 용건을 메모해 담당 선생님께 꼭 전해 드리겠다고 약속드리겠습니다. 제가 짐작해서 ‘될 것 같습니다’라고 말씀드리면 나중에 더 큰 실망을 드릴 수 있습니다. [예: 전 직장에서 권한 밖의 일은 반드시 상급자에게 넘겼던 경험]이 있습니다.","avoid":["‘아마 될 거예요’라고 짐작으로 답하기","민원인을 달래려고 결정을 약속하기","‘저는 몰라요’ 하고 그냥 돌려보내기"],"point":"‘다른 직원분께 먼저 여쭙고, 안 되면 메모 전달’이라는 두 단계 대처는 실무를 아는 답으로 평가받습니다."},{"q":"도움을 받은 민원인이 고맙다며 음료나 선물, 돈을 주시려 하면 어떻게 하시겠습니까?","intent":"청렴 의식과 정중하게 거절하는 태도를 봅니다.","frame":["결론: 정중히 사양","경험·근거: 공공기관에서 일하는 사람의 원칙","다짐·실천: 계속 두고 가시면 담당자에게 알려 처리"],"sample":"마음만 감사히 받겠다고 하고 정중하게 사양하겠습니다. ‘제가 할 일을 한 것뿐이고, 여기서는 받을 수가 없습니다. 말씀만으로도 충분히 감사합니다’ 하고 웃으며 말씀드리겠습니다. 작은 음료라도 공공기관에서 일하는 사람이 받기 시작하면 다른 민원인께 공정하지 않게 보일 수 있다고 생각합니다. 그래도 놓고 가시면 제가 처리하지 않고 바로 담당 선생님께 알려 기관 방법대로 하겠습니다. 돈이나 상품권은 어떤 경우에도 받지 않고, 그런 일이 있었다는 것도 담당 선생님께 알려 두겠습니다.","avoid":["‘작은 건 괜찮지 않나요’라는 말","받아서 동료들과 나눠 먹겠다고 하기","민원인 마음이 상하도록 딱딱하게 거절하기"],"point":"거절하는 실제 말 한 문장을 보여 주면 청렴과 친절을 함께 갖춘 사람으로 보입니다."},{"q":"업무 중에 알게 된 어떤 주민의 사정을 아는 사람이 물어보면 어떻게 하시겠습니까?","intent":"개인정보 보호 의식과 거절하는 방법을 봅니다.","frame":["결론: 업무 중 알게 된 정보는 말하지 않음","경험·근거: 개인정보가 왜 중요한지","다짐·실천: 서류·화면·대화 모두 조심"],"sample":"아무리 가까운 사람이 물어도 ‘일하면서 알게 된 것은 말씀드릴 수 없습니다’ 하고 분명히 거절하겠습니다. 주민의 사정은 그분의 소중한 개인정보이고, 제가 한마디 옮기면 그분이 큰 피해를 입을 수 있습니다. 동네가 좁아서 아는 분들이 많을수록 더 조심해야 한다고 생각합니다. 일하는 중에도 서류를 책상 위에 펼쳐 두지 않고, 다른 사람 앞에서 민원인 이름이나 사정을 말하지 않겠습니다. 사진을 찍거나 메모를 들고 나가는 일도 하지 않겠습니다. 일을 마친 뒤에도 이 약속은 지키겠습니다.","avoid":["‘친한 사람이면 조금은 괜찮다’는 말","‘누구라고는 말 안 하고 이야기만’ 하는 태도","업무 서류를 휴대전화로 찍는 습관"],"point":"‘동네가 좁을수록 더 조심한다’는 말은 지역에서 일하는 60대 참여자에게 꼭 필요한 인식으로 높이 평가됩니다."},{"q":"민원인이 정치 이야기를 꺼내며 본인 생각에 동의해 달라고 하시면 어떻게 하시겠습니까?","intent":"공공기관 안에서 정치적 중립을 지키는지 봅니다.","frame":["결론: 의견을 말하지 않고 정중히 화제를 돌림","경험·근거: 공공기관은 모든 주민에게 공정해야 함","다짐·실천: 근무 중 정치 대화·표시를 하지 않음"],"sample":"제 생각을 말씀드리지 않고 정중하게 화제를 돌리겠습니다. ‘여기서는 제가 그런 말씀을 나누기 어렵습니다. 오늘 보실 일은 제가 도와드리겠습니다’ 하고 용건으로 돌아가겠습니다. 공공기관은 생각이 다른 모든 주민이 찾는 곳이라, 일하는 사람이 어느 한쪽에 서는 것처럼 보이면 안 된다고 생각합니다. 저도 개인적인 생각은 있지만 근무 중에는 동료들과도 정치 이야기를 하지 않고, 그런 표시가 있는 옷이나 물건도 가져오지 않겠습니다. 계속 요구하시면 담당 선생님께 도움을 청하겠습니다.","avoid":["맞장구치며 동의하기","반대 의견으로 논쟁하기","‘저는 정치에 관심 없어요’라며 무시하듯 말하기"],"point":"‘옷이나 물건도 가져오지 않겠다’까지 말하면 정치 중립을 생활 속에서 지키는 사람으로 보입니다."},{"q":"공공기관에서 일하는 사람으로서 가장 중요한 자세는 무엇이라고 생각하십니까?","intent":"공공성(공정·청렴·책임)에 대한 이해를 봅니다.","frame":["결론: 가장 중요한 자세 한 가지","경험·근거: 왜 그렇게 생각하는지","다짐·실천: 지원자로서 지킬 구체적 행동"],"sample":"누구에게나 똑같이 공정하게 대하는 자세가 가장 중요하다고 생각합니다. 공공기관은 아는 사람이든 처음 보는 사람이든, 형편이 넉넉하든 어렵든 같은 기준으로 대해야 하는 곳입니다. [예: 제가 민원을 보러 갔을 때 차별 없이 친절하게 대해 준 직원을 보고 기관 전체를 믿게 된 경험]이 있습니다. 저는 지원하는 사람이지만 주민분들께는 기관의 얼굴로 보일 것입니다. 그래서 아는 분이라고 먼저 챙기지 않고, 정해진 순서와 규정을 지키며, 알게 된 정보는 지키겠습니다.","avoid":["‘시키는 대로만 하면 됩니다’라고 소극적으로 말하기","공정·청렴 같은 낱말만 나열하기","아는 사람을 더 챙겨 주겠다는 식의 말"],"point":"‘저는 지원하는 사람이지만 주민께는 기관의 얼굴’이라는 표현은 역할 인식과 책임감을 함께 보여 줍니다."}]},{"id":"edge","no":"8","label":"마무리","name":"마무리·60대 경쟁 속 차별화","desc":"같은 연배 지원자 사이에서 뽑혀야 할 이유를 봅니다. 건강·디지털·꾸준함·배우는 자세를 구체적으로 말하세요.","items":[{"q":"건강 관리는 어떻게 하고 계십니까? 꾸준히 출근하실 수 있겠습니까?","intent":"정해진 기간 동안 빠지지 않고 일할 수 있는 체력과 생활 습관을 봅니다.","frame":["결론: 꾸준히 출근할 수 있다는 답","경험·근거: 실제로 하고 있는 건강 습관","다짐·실천: 무리하지 않고 미리 관리"],"sample":"네, 꾸준히 나올 수 있습니다. [예: 매일 아침 30분씩 걷고, 일주일에 두 번 복지관 체조 교실]에 다니고 있습니다. 정기 건강검진도 받고 있고, [예: 혈압약]은 빠뜨리지 않고 챙겨 먹습니다. 무엇보다 무리하지 않는 것이 오래 일하는 비결이라고 생각해서, 힘에 부치는 일은 혼자 하지 않고 도움을 청하겠습니다. 병원 진료처럼 미리 알 수 있는 일정은 근무와 겹치지 않게 잡고, 부득이하면 미리 말씀드리겠습니다. 맡은 기간 동안 성실히 나오겠습니다.","avoid":["‘아픈 데 하나도 없습니다’라고 과장하기","지병을 길게 설명하기","‘아프면 그때 쉬면 되지요’라는 태도"],"point":"실제로 하는 운동 이름·횟수를 구체적으로 말하면 막연한 ‘건강합니다’보다 훨씬 믿음을 줍니다."},{"q":"스마트폰이나 컴퓨터 같은 디지털 기기는 어느 정도 다루실 수 있습니까?","intent":"기본 디지털 활용 능력과, 모르는 것을 배우려는 태도를 봅니다.","frame":["결론: 할 수 있는 것을 구체적으로","경험·근거: 실제로 쓰고 있는 예","다짐·실천: 부족한 것은 배우고, 어르신 안내에 활용"],"sample":"스마트폰으로 [예: 문자, 카카오톡, 사진 찍어 보내기, 지도 앱으로 길 찾기, 은행 앱 송금]은 혼자 할 수 있습니다. 컴퓨터는 [예: 인터넷 검색과 한글 문서에 간단히 글쓰기] 정도입니다. 처음에는 저도 서툴렀지만 [예: 복지관 디지털 교육]을 들으며 하나씩 익혔습니다. 그래서 무인민원발급기나 키오스크 앞에서 어려워하시는 어르신의 마음을 잘 압니다. 기관에서 쓰는 프로그램은 알려 주시는 대로 배우겠고, 어르신들 디지털 기기 사용을 옆에서 차근차근 도와드릴 수 있습니다.","avoid":["‘저는 그런 거 잘 몰라요’로 끝내기","할 수 없는 것까지 할 수 있다고 부풀리기","‘젊은 사람들이 하면 되지요’라는 말"],"point":"‘키오스크 앞에서 어려워하시는 어르신을 도울 수 있다’는 말은 60대 지원자만이 가진 강점으로 크게 돋보입니다."},{"q":"비슷한 연배의 지원자가 많습니다. 다른 분이 아니라 본인을 뽑아야 하는 이유는 무엇입니까?","intent":"자신의 강점을 이 일에 맞게 정리해 말하는지, 겸손하면서도 분명한지 봅니다.","frame":["결론: 뽑아야 할 이유 한 문장(강점 두세 가지)","경험·근거: 그 강점을 보여 주는 짧은 근거","다짐·실천: 다른 지원자를 깎지 않고 본인의 다짐으로 마무리"],"sample":"저는 세 가지를 약속드릴 수 있습니다. 첫째, 빠지지 않고 제시간에 나오겠습니다. [예: 전 직장 ○년 동안 지각·결근이 거의 없었던 기록]이 있습니다. 둘째, 안전을 먼저 지키고 모르는 것은 꼭 여쭙겠습니다. 셋째, 스마트폰을 다룰 수 있어서 무인발급기 앞에서 헤매시는 어르신들을 도와드릴 수 있습니다. 다른 지원자분들도 모두 훌륭하시겠지만, 저는 결정하는 사람이 아니라 담당 선생님을 돕는 사람이라는 마음으로 젊은 직원분들과 잘 어울려 일하겠습니다.","avoid":["다른 지원자를 낮추는 말","‘제가 제일 경력이 많습니다’처럼 경력만 앞세우기","‘뽑아 주시면 열심히 하겠습니다’만 반복하기"],"point":"‘첫째·둘째·셋째’로 꾸준함·안전·디지털을 짧게 말하면 이 사업이 원하는 사람의 모습과 그대로 겹칩니다."},{"q":"마지막으로 하고 싶은 말씀이 있으시면 해 주십시오.","intent":"마지막 인상을 정리하는 능력과 진정성을 봅니다.","frame":["결론: 감사 인사 한 문장","경험·근거: 오늘 면접에서 다시 강조할 점 한 가지","다짐·실천: 짧은 다짐으로 마무리(1분 이내, 짧을수록 좋음)"],"sample":"오늘 귀한 시간 내어 주셔서 감사합니다. 면접을 준비하면서 이 일이 공공기관 선생님들의 일을 옆에서 돕고, 주민분들께 조금 더 편한 기관을 만드는 일이라는 것을 다시 생각하게 되었습니다. 저는 무엇보다 안전을 먼저 지키고, 모르는 것은 여쭙고, 정해진 시간에 꾸준히 나오는 사람이 되겠습니다. 함께 일하게 된다면 젊은 직원분들께도 배우는 자세로, 민원인분들께는 먼저 다가가는 친절한 얼굴로, 동료 어르신들께는 믿음직한 동료로 일하겠습니다. 다시 한번 감사드립니다.","avoid":["‘없습니다’로 끝내기","활동비·근무 조건을 이때 묻기","앞에서 한 말을 길게 다시 반복하기"],"point":"1분 안에 ‘감사 → 이 일의 의미 → 다짐’으로 끝내면 깔끔한 마무리가 마지막 점수를 지켜 줍니다."}]}]},"links":{"s11":"11.html","s12":"12.html","s14":"14.html","s15":"15.html","s16":"16.html","index":"index.html"}};</script>
+<script>
+/* 공통 도구: 저장소·오답 노트 규칙·문제 카드·오답 복습 엔진 */
+var NUMS = ['①', '②', '③', '④', '⑤', '⑥'];
+var ZOOMS = [1, 1.15, 1.3];
+var ZOOM_NAMES = ['보통', '크게', '아주 크게'];
+
+var LS = {
+  get: function (k, def) {
+    try { var v = localStorage.getItem(k); if (v == null) return def; var o = JSON.parse(v); return o == null ? def : o; }
+    catch (e) { return def; }
+  },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+function shuffle(n) {
+  var a = []; for (var i = 0; i < n; i++) a.push(i);
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+
+/* ---------- 세트 저장소: 풀이(ans)와 오답 노트(wr) ---------- */
+function SetStore(key) { this.key = key; this.load(); }
+SetStore.prototype.load = function () {
+  this.ans = LS.get('snr27:' + this.key + ':ans', {});
+  this.wr = LS.get('snr27:' + this.key + ':wr', {});
+  if (typeof this.ans !== 'object' || Array.isArray(this.ans)) this.ans = {};
+  if (typeof this.wr !== 'object' || Array.isArray(this.wr)) this.wr = {};
+};
+SetStore.prototype.saveAns = function () { LS.set('snr27:' + this.key + ':ans', this.ans); };
+SetStore.prototype.saveWr = function () { LS.set('snr27:' + this.key + ':wr', this.wr); };
+/* 오답 노트 규칙: 틀리면 n+1·s=0·g=0, 기록이 있고 졸업 전이면 맞힐 때 s+1, s>=2면 졸업 */
+SetStore.prototype.record = function (qid, correct, choice) {
+  var r = this.wr[qid], ev = '';
+  if (!correct) {
+    r = r || { n: 0, s: 0, g: 0, st: 0 };
+    r.n = (r.n || 0) + 1; r.s = 0; r.g = 0; r.p = choice; r.d = today();
+    this.wr[qid] = r; ev = 'wrong';
+  } else if (r && !r.g) {
+    r.s = (r.s || 0) + 1;
+    if (r.s >= 2) { r.g = 1; r.st = 0; ev = 'grad'; } else { ev = 'step'; }
+  }
+  this.saveWr();
+  return ev;
+};
+SetStore.prototype.toggleStar = function (qid) {
+  var r = this.wr[qid] || { n: 0, s: 0, g: 0, st: 0 };
+  r.st = r.st ? 0 : 1;
+  if (r.st && r.g) { r.g = 0; r.s = 0; } /* 졸업한 문제에 ★을 다시 달면 복습할 문제로 돌아온다 */
+  this.wr[qid] = r; this.saveWr();
+  return r.st;
+};
+function isDue(r) { return !!r && !r.g && ((r.n || 0) > 0 || !!r.st); }
+
+/* ---------- 문제 카드 ----------
+   o: { item, disp(보기 순서: 화면칸→원래번호), chosen(원래번호|undefined), ctx('study'|'review'), countHtml, chips, retry, recHtml } */
+function cardHtml(o) {
+  var it = o.item, q = it.q, ox = q.type === 'ox';
+  var disp = o.disp || q.choices.map(function (_, i) { return i; });
+  var answered = o.chosen !== undefined && o.chosen !== null;
+  var rec = it.st.wr[it.qid];
+  var h = '<article class="qcard" data-k="' + esc(it.k) + '">';
+  h += '<div class="qmeta">' + (o.chips || '') + '<span class="chip chip-type">' + (ox ? 'O · X' : '4지선다') + '</span>';
+  if (q.section && o.ctx === 'study') h += '<span class="chip chip-sec">' + esc(q.section) + '</span>';
+  if (rec && rec.n > 0) h += '<span class="chip chip-wrong">지난 오답 ' + rec.n + '회</span>';
+  if (rec && rec.g) h += '<span class="chip chip-grad">졸업</span>';
+  h += '</div>';
+  h += '<div class="qtop"><span class="qcount">' + (o.countHtml || '') + '</span>' +
+    '<button type="button" class="star-btn" data-act="star" data-k="' + esc(it.k) + '" aria-pressed="' + (rec && rec.st ? 'true' : 'false') + '">' +
+    (rec && rec.st ? '★ 헷갈림' : '☆ 헷갈림') + '</button></div>';
+  h += '<p class="qtext">' + esc(q.question) + '</p>';
+  if (q.box) {
+    h += '<div class="passage"><div class="passage-title">' + esc(q.box.title || '자료') + '</div>' +
+      (q.box.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+  }
+  h += '<div class="choices' + (ox ? ' ox' : '') + '">';
+  disp.forEach(function (orig, d) {
+    var cls = 'choice' + (ox ? ' ox-btn' : ''), mark = '';
+    if (answered) {
+      if (orig === q.answer) { cls += ' correct'; mark = '<span class="cmark ok">정답</span>'; }
+      else if (orig === o.chosen) { cls += ' wrong'; mark = '<span class="cmark no">내 답</span>'; }
+    }
+    h += '<button type="button" class="' + cls + '" data-act="choose" data-k="' + esc(it.k) + '" data-d="' + d + '" data-o="' + orig + '"' + (answered ? ' disabled' : '') + '>';
+    if (ox) {
+      var t = q.choices[orig];
+      h += '<span class="ox-art">' + esc(t) + '</span><span class="ox-sub">' + (t === 'O' ? '맞다' : t === 'X' ? '아니다' : '') + '</span>' + mark;
+    } else {
+      h += '<span class="choice-num">' + NUMS[d] + '</span><span class="choice-text">' + esc(q.choices[orig]) + '</span>' + mark;
+    }
+    h += '</button>';
+  });
+  h += '</div>';
+  if (answered) {
+    var ok = o.chosen === q.answer;
+    var ad = disp.indexOf(q.answer);
+    h += '<div class="feedback ' + (ok ? 'ok' : 'no') + '">';
+    h += '<div class="fb-title">' + (ok ? '✔ 정답입니다!' : '✘ 아쉬워요. 다시 확인해요.') + '</div>';
+    h += '<div class="fb-ans">정답: ' + (ox ? esc(q.choices[q.answer]) : NUMS[ad] + ' ' + esc(q.choices[q.answer])) + '</div>';
+    h += '<div class="fb-exp"><span class="fb-label">해설</span>' + esc(q.explanation) + '</div>';
+    if (o.recHtml) h += o.recHtml;
+    if (o.retry) h += '<button type="button" class="retry-btn" data-act="retry" data-k="' + esc(it.k) + '">↺ 이 문제 다시 풀기</button>';
+    h += '</div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+/* ---------- 오답 복습 엔진 ----------
+   cfg: { pool:[item], groups:[{id,label}], groupOf(item), filters:[{id,label,fn(r)}], defFilter, ui(obj), saveUi(),
+          stage(el), navbar(api), chipsFor(item), onChange(), homeTitle, emptyHtml, groupWord } */
+function Reviewer(cfg) {
+  this.c = cfg;
+  this.ses = null;
+  if (!cfg.ui.rf || !this.filter(cfg.ui.rf)) cfg.ui.rf = cfg.defFilter;
+  if (!cfg.ui.rg) cfg.ui.rg = 'all';
+}
+Reviewer.prototype.filter = function (id) {
+  for (var i = 0; i < this.c.filters.length; i++) if (this.c.filters[i].id === id) return this.c.filters[i];
+  return null;
+};
+Reviewer.prototype.rec = function (it) { return it.st.wr[it.qid]; };
+Reviewer.prototype.match = function (fid, it) { var r = this.rec(it); return !!r && this.filter(fid).fn(r); };
+Reviewer.prototype.dueCount = function () {
+  var n = 0, self = this; this.c.pool.forEach(function (it) { if (isDue(self.rec(it))) n++; }); return n;
+};
+Reviewer.prototype.sorted = function (list) {
+  var self = this;
+  return list.slice().sort(function (a, b) {
+    var na = (self.rec(a) || {}).n || 0, nb = (self.rec(b) || {}).n || 0;
+    if (nb !== na) return nb - na;
+    return a.ord - b.ord;
+  });
+};
+Reviewer.prototype.current = function () {
+  var self = this, ui = this.c.ui;
+  var list = this.c.pool.filter(function (it) {
+    return self.match(ui.rf, it) && (ui.rg === 'all' || self.c.groupOf(it) === ui.rg);
+  });
+  return this.sorted(list);
+};
+Reviewer.prototype.weakest = function () {
+  var self = this, best = null;
+  this.c.groups.forEach(function (g) {
+    var done = 0, ok = 0;
+    self.c.pool.forEach(function (it) {
+      if (self.c.groupOf(it) !== g.id) return;
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    if (done >= 5) {
+      var rate = ok / done;
+      if (!best || rate < best.rate) best = { id: g.id, label: g.label, rate: rate, done: done };
+    }
+  });
+  return best;
+};
+Reviewer.prototype.renderHome = function () {
+  var self = this, c = this.c, ui = c.ui;
+  var due = 0, grad = 0, all = 0;
+  c.pool.forEach(function (it) {
+    var r = self.rec(it); if (!r) return;
+    if (isDue(r)) due++;
+    if (r.g) grad++;
+    if ((r.n || 0) > 0) all++;
+  });
+  var h = '<section class="panel" id="rvHome"><h2>' + esc(c.homeTitle) + '</h2>';
+  h += '<div class="rv-sum"><div class="due"><span>복습할 문제</span><b id="rvDue">' + due + '</b></div>' +
+    '<div class="grad"><span>졸업</span><b id="rvGrad">' + grad + '</b></div>' +
+    '<div><span>오답 기록 전체</span><b id="rvAll">' + all + '</b></div></div>';
+  h += '<p class="note">두 번 연속 맞히면 「졸업」해서 복습할 문제에서 빠져요. 오답 기록(틀린 횟수)은 그대로 남아 횟수별로 다시 볼 수 있어요.</p>';
+  h += '<div class="lbl">무엇을 복습할까요?</div><div class="chips" id="rvFilters">';
+  c.filters.forEach(function (f) {
+    var n = c.pool.filter(function (it) { return self.match(f.id, it); }).length;
+    h += '<button type="button" class="fchip" data-act="rf" data-v="' + f.id + '" aria-pressed="' + (ui.rf === f.id) + '">' + esc(f.label) + '<span class="n">' + n + '</span></button>';
+  });
+  h += '</div>';
+  var weak = this.weakest();
+  h += '<div class="lbl">' + esc(c.groupWord) + '</div><div class="chips" id="rvGroups">';
+  var inF = c.pool.filter(function (it) { return self.match(ui.rf, it); });
+  h += '<button type="button" class="fchip" data-act="rg" data-v="all" aria-pressed="' + (ui.rg === 'all') + '">전체<span class="n">' + inF.length + '</span></button>';
+  c.groups.forEach(function (g) {
+    var n = inF.filter(function (it) { return c.groupOf(it) === g.id; }).length;
+    h += '<button type="button" class="fchip" data-act="rg" data-v="' + esc(g.id) + '" aria-pressed="' + (ui.rg === g.id) + '">' + esc(g.label) +
+      '<span class="n">' + n + '</span>' + (weak && weak.id === g.id ? '<span class="weak">먼저 복습</span>' : '') + '</button>';
+  });
+  h += '</div>';
+  if (weak) h += '<div class="weak-note">가장 약한 ' + esc(c.groupWord) + ': <b>' + esc(weak.label) + '</b> (정답률 ' + Math.round(weak.rate * 100) + '%) — 먼저 복습해 보세요.</div>';
+  var list = this.current();
+  h += '<button type="button" class="btn primary big" data-act="rv-start" id="rvStart"' + (list.length ? '' : ' disabled') + '>▶ 복습 시작 (' + list.length + '문제)</button>';
+  h += '</section>';
+  h += '<section class="panel"><h2>복습 목록 <span style="font-size:14px;color:var(--muted)">' + list.length + '문제 · 틀린 횟수 많은 순</span></h2>';
+  if (!list.length) {
+    var anyRec = c.pool.some(function (it) { return !!self.rec(it); });
+    h += '<div class="empty">' + (anyRec
+      ? '이 조건에 맞는 문제가 없어요.<br>위에서 <b>다른 묶음</b>을 골라 보세요.'
+      : c.emptyHtml) + '</div>';
+  } else {
+    h += '<ol class="rv-list" id="rvList">';
+    list.forEach(function (it, i) {
+      var r = self.rec(it) || {};
+      h += '<li><button type="button" class="rv-row' + (r.g ? ' grad' : '') + '" data-act="rv-from" data-i="' + i + '">' +
+        '<span class="rv-n' + ((r.n || 0) ? '' : ' zero') + '">' + ((r.n || 0) ? r.n + '회' : '★') + '</span>' +
+        '<span class="rv-main"><span class="rv-meta"><span>' + esc(c.rowLabel(it)) + '</span>' +
+        (r.g ? '<span class="g">✔ 졸업</span>' : '') + (r.st ? '<span class="s">★ 헷갈림</span>' : '') + '</span>' +
+        '<span class="rv-q">' + esc(it.q.question) + '</span></span></button></li>';
+    });
+    h += '</ol>';
+  }
+  h += '</section>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: c.homePrev, pos: { top: '도구 · 글자 크기', main: '복습 홈 ▾' },
+    next: { label: '▶ 시작', act: 'rv-start', disabled: !list.length, primary: true }
+  });
+};
+Reviewer.prototype.start = function (list, from) {
+  var perm = {};
+  list.forEach(function (it) { perm[it.k] = it.q.type === 'mc' ? shuffle(it.q.choices.length) : null; });
+  this.ses = { items: list, i: from || 0, perm: perm, res: {}, end: false };
+  this.renderSes(true);
+};
+Reviewer.prototype.renderSes = function (scroll) {
+  var s = this.ses, c = this.c;
+  if (s.end) { this.renderEnd(); return; }
+  var it = s.items[s.i], res = s.res[it.k];
+  var r = this.rec(it) || {};
+  var recHtml = '';
+  if (res) {
+    var t;
+    if (res.ev === 'grad') t = '🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)';
+    else if (!res.ok) t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 다음에 두 번 연속 맞히면 졸업';
+    else if (r.g) t = '이미 졸업한 문제예요 · 틀린 횟수 <b>' + (r.n || 0) + '회</b>';
+    else t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 연속 정답 <b>' + (r.s || 0) + '번</b> — 한 번 더 맞히면 졸업';
+    recHtml = '<div class="fb-rec' + (res.ev === 'grad' ? ' grad' : '') + '">' + t + '</div>';
+  }
+  var done = Object.keys(s.res).length;
+  var h = '<div class="rv-pos"><span>복습 ' + (s.i + 1) + ' / ' + s.items.length + '</span>' +
+    '<div class="bar"><i class="ok" style="width:' + (done / s.items.length * 100) + '%"></i></div>' +
+    '<button type="button" class="fchip" data-act="rv-home">복습 홈</button></div>';
+  h += cardHtml({
+    item: it, disp: s.perm[it.k] || null, chosen: res ? res.o : undefined, ctx: 'review',
+    chips: c.chipsFor(it), countHtml: '', recHtml: recHtml
+  });
+  c.stage.innerHTML = h;
+  var last = s.i === s.items.length - 1;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-prev', disabled: s.i === 0 },
+    pos: { top: '오답 복습', main: '복습 ' + (s.i + 1) + '/' + s.items.length + ' ▾' },
+    next: { label: last ? '결과 보기 →' : '다음 →', act: 'rv-next', primary: true }
+  });
+  if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.choose = function (k, o) {
+  var s = this.ses; if (!s) return;
+  var it = s.items[s.i]; if (it.k !== k || s.res[k]) return;
+  var ok = o === it.q.answer;
+  var ev = it.st.record(it.qid, ok, o);
+  s.res[k] = { o: o, ok: ok, ev: ev };
+  if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+  this.renderSes(false);
+  var fb = document.querySelector('.feedback');
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (this.c.onChange) this.c.onChange();
+};
+Reviewer.prototype.go = function (d) {
+  var s = this.ses; if (!s) return;
+  if (d > 0 && s.i === s.items.length - 1) { s.end = true; this.renderSes(true); return; }
+  s.i = Math.max(0, Math.min(s.items.length - 1, s.i + d));
+  this.renderSes(true);
+};
+Reviewer.prototype.jump = function (i) { var s = this.ses; if (!s) return; s.end = false; s.i = i; this.renderSes(true); };
+Reviewer.prototype.renderEnd = function () {
+  var s = this.ses, c = this.c, ok = 0, no = 0, gr = 0, skip = 0;
+  s.items.forEach(function (it) {
+    var r = s.res[it.k]; if (!r) { skip++; return; }
+    if (r.ok) ok++; else no++;
+    if (r.ev === 'grad') gr++;
+  });
+  var h = '<div class="endcard" id="rvEnd"><h2>복습 한 바퀴 끝!</h2>' +
+    '<div class="nums"><div class="ok"><span>맞힘</span><b>' + ok + '</b></div><div class="no"><span>틀림</span><b>' + no + '</b></div><div><span>졸업</span><b>' + gr + '</b></div></div>' +
+    (skip ? '<p class="note">안 푼 문제 ' + skip + '개는 다음 복습에서 다시 나와요.</p>' : '') +
+    '<div class="btn-row"><button type="button" class="btn danger" data-act="rv-again"' + (no ? '' : ' disabled') + '>틀린 것만 한 바퀴 더 (' + no + ')</button>' +
+    '<button type="button" class="btn primary" data-act="rv-home">복습 홈</button></div></div>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-back' },
+    pos: { top: '오답 복습', main: '결과 ▾' },
+    next: { label: '복습 홈', act: 'rv-home', primary: true }
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.again = function () {
+  var s = this.ses; if (!s) return;
+  var wrong = s.items.filter(function (it) { return s.res[it.k] && !s.res[it.k].ok; });
+  if (wrong.length) this.start(wrong, 0);
+};
+Reviewer.prototype.sheetHtml = function () {
+  var s = this.ses; if (!s) return '';
+  var h = '<div class="panel"><h3>복습 문제 번호</h3><div class="numgrid">';
+  s.items.forEach(function (it, i) {
+    var r = s.res[it.k];
+    h += '<button type="button" class="bubble' + (r ? (r.ok ? ' correct' : ' wrong') : '') + (i === s.i && !s.end ? ' current' : '') +
+      '" data-act="rv-jump" data-i="' + i + '">' + (i + 1) + '</button>';
+  });
+  h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>맞힘</span><span><i class="dot wrong"></i>틀림</span></div></div>';
+  h += '<div class="panel"><button type="button" class="btn" style="width:100%" data-act="rv-home">복습 그만하고 복습 홈으로</button></div>';
+  return h;
+};
+/* 이벤트 처리: 처리했으면 true */
+Reviewer.prototype.handle = function (act, el) {
+  var ui = this.c.ui;
+  switch (act) {
+    case 'rf': ui.rf = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rg': ui.rg = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rv-start': var l = this.current(); if (l.length) this.start(l, 0); return true;
+    case 'rv-from': this.start(this.current(), +el.getAttribute('data-i')); return true;
+    case 'rv-prev': this.go(-1); return true;
+    case 'rv-next': this.go(1); return true;
+    case 'rv-back': if (this.ses) { this.ses.end = false; this.renderSes(true); } return true;
+    case 'rv-jump': this.jump(+el.getAttribute('data-i')); return true;
+    case 'rv-again': this.again(); return true;
+    case 'rv-home': this.ses = null; this.renderHome(); window.scrollTo({ top: 0, behavior: 'instant' }); return true;
+  }
+  return false;
+};
+
+/* ---------- 하단 막대 ---------- */
+var Navbar = {
+  set: function (o) {
+    function put(btn, d) {
+      if (!d) { btn.classList.add('ghost'); btn.disabled = true; btn.removeAttribute('data-act'); return; }
+      btn.classList.remove('ghost');
+      btn.textContent = d.label; btn.setAttribute('data-act', d.act);
+      btn.disabled = !!d.disabled;
+      btn.classList.toggle('primary', !!d.primary);
+    }
+    put($('navPrev'), o.prev); put($('navNext'), o.next);
+    $('navPos').innerHTML = '<span>' + esc(o.pos.top) + '</span><strong>' + esc(o.pos.main) + '</strong>';
+  }
+};
+
+/* ---------- 상단 접기 · 글자 크기 · 시트 ---------- */
+function anchorEl() {
+  var cands = document.querySelectorAll('#stage .qcard, #stage .ivcard, #stage .panel, #stage .endcard');
+  for (var i = 0; i < cands.length; i++) { if (cands[i].getBoundingClientRect().bottom > 60) return cands[i]; }
+  return $('stage');
+}
+function applyFold(on, keep) {
+  var a = keep ? anchorEl() : null, before = a ? a.getBoundingClientRect().top : 0;
+  document.body.classList.toggle('folded', !!on);
+  if (a) {
+    var after = a.getBoundingClientRect().top;
+    if (after !== before) window.scrollTo({ top: Math.max(0, window.scrollY + after - before), behavior: 'instant' });
+  }
+}
+function applyZoom(z) { document.documentElement.style.setProperty('--z', String(ZOOMS[z] || 1)); }
+function zoomSegHtml(z) {
+  return '<div class="panel"><h3>글자 크기</h3><div class="seg">' + ZOOM_NAMES.map(function (n, i) {
+    return '<button type="button" class="seg-btn" data-act="zoom" data-v="' + i + '" aria-pressed="' + (z === i) + '">' + n + '</button>';
+  }).join('') + '</div></div>';
+}
+function openSheet(title, html) {
+  $('sheetTitle').textContent = title;
+  $('sheetBody').innerHTML = html;
+  document.body.classList.add('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'false');
+}
+function closeSheet() {
+  document.body.classList.remove('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'true');
+}
+function isSheetOpen() { return document.body.classList.contains('sheet-open'); }
+
+/* 구술면접 연습 화면 */
+(function () {
+  'use strict';
+  var D = CFG.iv;
+  var UI = LS.get('snr27:' + CFG.page + ':ui', {});
+  if (typeof UI !== 'object' || Array.isArray(UI)) UI = {};
+  UI.zoom = UI.zoom === 1 || UI.zoom === 2 ? UI.zoom : 0;
+  if (!(UI.tab === 'guide' || (UI.tab >= 0 && UI.tab < D.cats.length))) UI.tab = 'guide';
+  function saveUi() { LS.set('snr27:' + CFG.page + ':ui', UI); }
+  var IV = LS.get('snr27:s16:iv', {});
+  if (typeof IV !== 'object' || Array.isArray(IV)) IV = {};
+  if (!IV.items || typeof IV.items !== 'object') IV.items = {};
+  function saveIv() { LS.set('snr27:s16:iv', IV); }
+  function rec(id) { return IV.items[id] || (IV.items[id] = { c: 0, m: '', k: '' }); }
+
+  var ITEMS = [], BYID = {};
+  D.cats.forEach(function (cat, ci) {
+    cat.items.forEach(function (x, i) {
+      var it = { id: cat.id + '_' + (i + 1), ci: ci, i: i, cat: cat, x: x };
+      ITEMS.push(it); BYID[it.id] = it;
+    });
+  });
+  var MODE = (location.hash || '') === '#retry' ? 'retry' : 'main';
+  var OPEN = {}, TIMER = null, memoT = null;
+
+  function reCount() { return ITEMS.filter(function (it) { var r = IV.items[it.id]; return r && r.k === 're'; }).length; }
+  function renderTop() {
+    var prac = 0, ok = 0;
+    ITEMS.forEach(function (it) { var r = IV.items[it.id]; if (r && r.c > 0) prac++; if (r && r.k === 'ok') ok++; });
+    $('overall').innerHTML = '<div class="overall-top"><span>질문 ' + ITEMS.length + '개 중 <b>' + prac + '</b>개 1분 연습 · <span class="c-ok">자신 있음 ' + ok + '</span></span>' +
+      '<span class="overall-rate">다시 연습 ' + reCount() + '</span></div><div class="bar"><i class="ok" style="width:' + (prac / Math.max(1, ITEMS.length) * 100) + '%"></i></div>';
+    $('modeSeg').innerHTML =
+      '<button type="button" class="seg-btn" data-act="mode-main" aria-pressed="' + (MODE === 'main') + '">🎤 질문 연습</button>' +
+      '<button type="button" class="seg-btn" data-act="mode-retry" aria-pressed="' + (MODE === 'retry') + '">↺ 다시 연습 <span class="cnt">(' + reCount() + ')</span></button>';
+    var th = '<button type="button" class="tab' + (UI.tab === 'guide' ? ' active' : '') + '" data-act="tab" data-v="guide"><span class="tab-name">📖 먼저 읽기</span><span class="tab-stat">답변 공식·태도</span></button>';
+    D.cats.forEach(function (cat, ci) {
+      var n = 0; cat.items.forEach(function (_, i) { var r = IV.items[cat.id + '_' + (i + 1)]; if (r && r.c > 0) n++; });
+      th += '<button type="button" class="tab' + (UI.tab === ci ? ' active' : '') + '" data-act="tab" data-v="' + ci + '"><span class="tab-name"><span class="no">' + esc(cat.no) + '</span>' + esc(cat.label) +
+        '</span><span class="tab-stat">연습 ' + n + '/' + cat.items.length + '</span></button>';
+    });
+    $('tabs').innerHTML = th;
+    $('tabs').hidden = MODE !== 'main';
+  }
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + pad2(s % 60); }
+  function cardHtmlIv(it) {
+    var r = IV.items[it.id] || { c: 0, m: '', k: '' }, x = it.x, open = !!OPEN[it.id];
+    var running = TIMER && TIMER.id === it.id;
+    var h = '<article class="ivcard' + (r.k ? ' ' + r.k : '') + '" data-iid="' + esc(it.id) + '"><div class="qmeta">' +
+      '<span class="chip chip-area">' + esc(it.cat.no + '. ' + it.cat.label) + ' · ' + (it.i + 1) + '번</span>' +
+      '<span class="iv-count">연습 ' + (r.c || 0) + '회</span>' +
+      (r.k === 'ok' ? '<span class="chip chip-grad">✓ 자신 있음</span>' : r.k === 're' ? '<span class="chip chip-wrong">↺ 다시 연습</span>' : '') + '</div>';
+    h += '<p class="iv-q">' + esc(x.q) + '</p>';
+    h += '<div class="iv-acts"><button type="button" class="btn' + (running ? ' danger' : ' primary') + '" data-act="timer" data-id="' + esc(it.id) + '">' + (running ? '■ 멈추기' : '⏱ 1분 연습') + '</button>' +
+      '<button type="button" class="btn" data-act="ans" data-id="' + esc(it.id) + '" aria-expanded="' + open + '">' + (open ? '모범 답 접기 ▴' : '모범 답 보기 ▾') + '</button></div>';
+    if (running) h += '<div class="timer"><b id="timerNum">' + fmt((TIMER.end - Date.now()) / 1000) + '</b><span>소리 내어 답해 보세요. 끝나면 진동으로 알려 드려요.</span></div>';
+    if (open) {
+      h += '<div class="iv-ans">';
+      if (x.intent) h += '<h4>묻는 의도</h4><p>' + esc(x.intent) + '</p>';
+      if (x.frame && x.frame.length) h += '<h4>답변 뼈대 3단</h4><ol>' + x.frame.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ol>';
+      if (x.sample) h += '<h4>예시 답변</h4><p class="iv-sample">' + esc(x.sample) + '</p>';
+      if (x.avoid && x.avoid.length) h += '<h4>피할 말</h4><ul class="iv-avoid">' + x.avoid.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+      if (x.point) h += '<h4>가점 포인트</h4><p class="iv-point">' + esc(x.point) + '</p>';
+      h += '</div>';
+    }
+    h += '<h4 style="margin:12px 0 0;font-size:14px;color:var(--gold-2)">✎ 내 답 메모</h4><textarea class="memo" data-id="' + esc(it.id) + '" placeholder="내 말로 답을 적어 보세요 (자동 저장)">' + esc(r.m || '') + '</textarea>';
+    h += '<div class="iv-marks"><button type="button" class="btn mark-btn okm" data-act="mark" data-v="ok" data-id="' + esc(it.id) + '" aria-pressed="' + (r.k === 'ok') + '">✓ 자신 있음</button>' +
+      '<button type="button" class="btn mark-btn rem" data-act="mark" data-v="re" data-id="' + esc(it.id) + '" aria-pressed="' + (r.k === 're') + '">↺ 다시 연습</button></div>';
+    return h + '</article>';
+  }
+  function rerender(id) {
+    var el = document.querySelector('.ivcard[data-iid="' + id + '"]');
+    if (!el) return;
+    var t = document.createElement('div'); t.innerHTML = cardHtmlIv(BYID[id]);
+    el.parentNode.replaceChild(t.firstChild, el);
+  }
+  function list(title, arr) { return '<section class="panel"><h2>' + esc(title) + '</h2><ul class="guide-list">' + (arr || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>'; }
+  function renderStage() {
+    var h = '';
+    if (MODE === 'retry') {
+      var arr = ITEMS.filter(function (it) { var r = IV.items[it.id]; return r && r.k === 're'; });
+      h += '<section class="panel"><h2>↺ 다시 연습할 질문 ' + arr.length + '개</h2><p class="note">질문 카드에서 「↺ 다시 연습」을 누른 질문이 여기에 모여요. 자신이 붙으면 「✓ 자신 있음」을 누르세요.</p></section>';
+      if (!arr.length) h += '<div class="empty">아직 다시 연습할 질문이 없어요.<br><b>🎤 질문 연습</b>에서 답하기 어려웠던 질문에 「↺ 다시 연습」을 눌러 두세요.</div>';
+      else h += '<div style="margin-top:12px">' + arr.map(cardHtmlIv).join('') + '</div>';
+      Navbar.set({ prev: { label: '🎤 질문 연습', act: 'mode-main' }, pos: { top: '도구', main: '글자 크기 ▾' }, next: null });
+    } else if (UI.tab === 'guide') {
+      var g = D.guide || {};
+      h += list('답변 공식', g.formula) + list('면접 태도', g.attitude) + list('60대의 강점 살리기', g.edge60);
+      h += '<button type="button" class="btn primary big" data-act="tab" data-v="0">첫 범주 질문 연습 시작 →</button>';
+      Navbar.set({ prev: null, pos: { top: '먼저 읽기', main: '범주 ▾' }, next: { label: '질문 연습 →', act: 'tab', v: 0, primary: true } });
+      $('navNext').setAttribute('data-v', '0');
+    } else {
+      var cat = D.cats[UI.tab];
+      h += '<details class="area-intro" open><summary>' + esc(cat.no + '. ' + cat.name) + '<span class="more">안내 ▾</span></summary><div class="ai-body">' + esc(cat.desc || '') + '</div></details>';
+      h += ITEMS.filter(function (it) { return it.ci === UI.tab; }).map(cardHtmlIv).join('');
+      var last = UI.tab === D.cats.length - 1;
+      Navbar.set({
+        prev: { label: UI.tab === 0 ? '← 먼저 읽기' : '← 이전 범주', act: 'tab-prev' },
+        pos: { top: cat.no + '. ' + cat.label, main: '범주 ▾' },
+        next: last ? { label: '다시 연습 →', act: 'mode-retry', primary: true } : { label: '다음 범주 →', act: 'tab-next', primary: true }
+      });
+    }
+    $('stage').innerHTML = h;
+  }
+  function render() { renderTop(); renderStage(); }
+  function setMode(m) {
+    MODE = m;
+    try { history.replaceState(null, '', location.pathname + location.search + (m === 'retry' ? '#retry' : '')); } catch (e) {}
+    render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function setTab(t) { UI.tab = t; saveUi(); if (MODE !== 'main') MODE = 'main'; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  function stopTimer() { if (TIMER) { clearInterval(TIMER.h); var id = TIMER.id; TIMER = null; rerender(id); } }
+  function startTimer(id) {
+    stopTimer();
+    TIMER = { id: id, end: Date.now() + 60000 };
+    TIMER.h = setInterval(function () {
+      var left = (TIMER.end - Date.now()) / 1000, el = $('timerNum');
+      if (el) el.textContent = fmt(left);
+      if (left <= 0) {
+        var done = TIMER.id; clearInterval(TIMER.h); TIMER = null;
+        var r = rec(done); r.c = (r.c || 0) + 1; saveIv();
+        try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) {}
+        toast('⏱ 1분 끝! 연습 ' + r.c + '회째예요.');
+        rerender(done); renderTop();
+      }
+    }, 250);
+    rerender(id);
+  }
+  function sheet() {
+    var h = '<div class="panel"><h3>범주 바꾸기</h3><div class="chips"><button type="button" class="fchip" data-act="tab" data-v="guide" aria-pressed="' + (UI.tab === 'guide') + '">먼저 읽기</button>' +
+      D.cats.map(function (c, ci) { return '<button type="button" class="fchip" data-act="tab" data-v="' + ci + '" aria-pressed="' + (UI.tab === ci) + '">' + esc(c.no + '. ' + c.label) + '</button>'; }).join('') + '</div></div>';
+    h += zoomSegHtml(UI.zoom);
+    h += '<div class="panel"><a class="btn" style="width:100%" href="' + encodeURI(CFG.links.index) + '">목차로 가기</a></div>';
+    openSheet('면접 연습 · 도구', h);
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (act === 'sheet') { sheet(); return; }
+    if (act === 'sheet-close') { closeSheet(); return; }
+    if (act === 'zoom') { UI.zoom = +el.getAttribute('data-v'); saveUi(); applyZoom(UI.zoom); sheet(); return; }
+    if (el.closest('#sheet')) closeSheet();
+    if (act === 'fold') { UI.fold = 1; saveUi(); applyFold(true, true); return; }
+    if (act === 'unfold') { UI.fold = 0; saveUi(); applyFold(false, true); return; }
+    if (act === 'mode-main') { setMode('main'); return; }
+    if (act === 'mode-retry') { setMode('retry'); return; }
+    if (act === 'tab') { var v = el.getAttribute('data-v'); setTab(v === 'guide' ? 'guide' : +v); return; }
+    if (act === 'tab-prev') { setTab(UI.tab === 0 ? 'guide' : UI.tab - 1); return; }
+    if (act === 'tab-next') { setTab(UI.tab + 1); return; }
+    if (act === 'timer') { if (TIMER && TIMER.id === id) stopTimer(); else startTimer(id); return; }
+    if (act === 'ans') { OPEN[id] = !OPEN[id]; rerender(id); return; }
+    if (act === 'mark') {
+      var r = rec(id), v2 = el.getAttribute('data-v');
+      r.k = r.k === v2 ? '' : v2; saveIv(); rerender(id); renderTop();
+      if (MODE === 'retry' && r.k !== 're') renderStage();
+      return;
+    }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t.classList || !t.classList.contains('memo')) return;
+    rec(t.getAttribute('data-id')).m = t.value;
+    clearTimeout(memoT); memoT = setTimeout(saveIv, 400);
+  });
+  window.addEventListener('pagehide', saveIv);
+  window.addEventListener('hashchange', function () {
+    var m = location.hash === '#retry' ? 'retry' : 'main';
+    if (m !== MODE) { MODE = m; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isSheetOpen()) closeSheet(); });
+  applyZoom(UI.zoom);
+  applyFold(!!UI.fold, false);
+  render();
+})();
+
+</script>
+</body>
+</html>
