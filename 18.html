@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ko" class="t-green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>18 엑셀 실무 예상문제 100선</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    color-scheme: light dark;
+    --paper: #F2ECDF;
+    --card: #FFFCF4;
+    --card-2: #F8F2E4;
+    --ink: #1B2430;
+    --ink-2: #46505E;
+    --muted: #6C7480;
+    --navy: #1F3864;
+    --navy-fill: #1F3864;
+    --on-navy: #FFF8E8;
+    --navy-soft: #E4E9F2;
+    --gold: #B18333;
+    --gold-2: #8A6220;
+    --gold-soft: #F0E3C4;
+    --line: #D9CFBA;
+    --line-strong: #BEB096;
+    --correct: #1C6A4B;
+    --correct-bg: #E3F0E7;
+    --correct-line: #8DC2A5;
+    --wrong: #A8382B;
+    --wrong-bg: #FAE6E1;
+    --wrong-line: #DCA296;
+    --shadow: 0 1px 2px rgba(27,36,48,.06), 0 10px 24px -14px rgba(27,36,48,.30);
+    --radius: 14px;
+    --z: 1;
+  }
+  html.t-green { --navy: #1D4E4A; --navy-fill: #1D4E4A; --navy-soft: #DFEEEB; }
+  html.t-brick { --navy: #8A3324; --navy-fill: #8A3324; --navy-soft: #F4E2DB; }
+  html.t-purple { --navy: #4B3A78; --navy-fill: #4B3A78; --navy-soft: #E8E3F3; }
+  html.t-teal { --navy: #0A6478; --navy-fill: #0A6478; --navy-soft: #DCEFF3; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10151C;
+      --card: #1A222D;
+      --card-2: #151C26;
+      --ink: #EFE9DA;
+      --ink-2: #BEC5CD;
+      --muted: #8E97A4;
+      --navy: #A9C0EC;
+      --navy-fill: #2B4372;
+      --on-navy: #F7F0DF;
+      --navy-soft: #22314A;
+      --gold: #D9B46A;
+      --gold-2: #E7C988;
+      --gold-soft: #372C18;
+      --line: #303B4A;
+      --line-strong: #46546A;
+      --correct: #84DBB0;
+      --correct-bg: #153327;
+      --correct-line: #2F6B52;
+      --wrong: #FFA392;
+      --wrong-bg: #3F201B;
+      --wrong-line: #7E3A30;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 26px -14px rgba(0,0,0,.75);
+    }
+    html.t-green { --navy: #A9D8D2; --navy-fill: #245C58; --navy-soft: #1E3B39; }
+    html.t-brick { --navy: #F2B4A4; --navy-fill: #7E3427; --navy-soft: #3B231E; }
+    html.t-purple { --navy: #CBBCF2; --navy-fill: #4D3F80; --navy-soft: #2A2442; }
+    html.t-teal { --navy: #8ED3E2; --navy-fill: #17626F; --navy-soft: #163A42; }
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: 17px;
+    line-height: 1.62;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(31, 56, 100, .035) 31px 32px),
+      var(--paper);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  button { font: inherit; color: inherit; }
+  a { color: var(--navy); }
+  button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  [hidden] { display: none !important; }
+  .app { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- 접었을 때 남는 한 줄 ---------- */
+  .fold-strip {
+    display: none; position: sticky; top: 0; z-index: 50;
+    background: var(--navy-fill); border-bottom: 2px solid var(--gold); box-shadow: var(--shadow);
+  }
+  .fold-strip button {
+    display: block; width: 100%; height: 44px; padding: 0 12px; border: 0; background: transparent;
+    color: var(--on-navy); font-size: 16px; font-weight: 800; text-align: center; cursor: pointer;
+  }
+  body.folded .fold-strip { display: block; }
+  body.folded .masthead, body.folded .overall, body.folded .modebar, body.folded .tabs { display: none !important; }
+  body.folded .stage { margin-top: 10px; }
+
+  /* ---------- 머리말 ---------- */
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 16px 2px 12px; }
+  .seal {
+    flex: none; width: 58px; height: 58px; display: grid; place-items: center;
+    font-family: 'Hahmlet', 'Batang', serif; font-weight: 900; font-size: 27px; line-height: 1;
+    color: var(--gold-2); background: var(--gold-soft);
+    border: 2px solid var(--gold); border-radius: 11px;
+    box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--gold);
+  }
+  .seal.small { font-size: 16px; }
+  .titles { flex: 1; min-width: 0; }
+  .eyebrow { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: var(--gold-2); word-break: keep-all; }
+  h1 {
+    margin: 0; font-family: 'Hahmlet', 'Batang', serif; font-size: clamp(20px, 5.4vw, 28px);
+    font-weight: 800; line-height: 1.25; color: var(--navy); word-break: keep-all;
+  }
+  .toc-link {
+    flex: none; display: grid; place-items: center; min-width: 52px; min-height: 48px; padding: 4px 8px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card);
+    color: var(--navy); font-size: 14px; font-weight: 800; text-decoration: none; line-height: 1.2; text-align: center;
+  }
+
+  .overall { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 11px 14px 12px; }
+  .overall-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; font-size: 14.5px; color: var(--ink-2); }
+  .overall-top b { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .overall-top .c-ok { color: var(--correct); }
+  .overall-top .c-no { color: var(--wrong); }
+  .overall-rate { font-weight: 800; font-size: 15px; color: var(--gold-2); white-space: nowrap; }
+  .bar { position: relative; height: 9px; margin-top: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { position: absolute; top: 0; bottom: 0; display: block; }
+  .bar .ok { left: 0; background: var(--correct); opacity: .88; }
+  .bar .no { background: var(--wrong); opacity: .82; }
+
+  /* ---------- 고정 막대 (학습/복습 전환 + 상단 접기) ---------- */
+  .modebar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: stretch; gap: 8px;
+    margin: 10px -14px 0; padding: 8px 14px;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
+  .modebar .seg { flex: 1 1 auto; min-width: 0; }
+  .seg-btn {
+    min-height: 46px; padding: 4px 6px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--ink-2); font-size: 15.5px; font-weight: 800; cursor: pointer; line-height: 1.25;
+    word-break: keep-all;
+  }
+  .seg-btn[aria-pressed="true"] { background: var(--navy-fill); color: var(--on-navy); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .seg-btn .cnt { font-variant-numeric: tabular-nums; }
+  .fold-btn {
+    flex: none; width: 58px; min-height: 54px; padding: 4px 2px;
+    border: 1.5px solid var(--gold); border-radius: 12px; background: var(--gold-soft); color: var(--gold-2);
+    font-size: 13px; font-weight: 800; line-height: 1.2; text-align: center; cursor: pointer;
+  }
+
+  /* ---------- 영역 탭 (휴대폰 3열) ---------- */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .tab {
+    min-width: 0; min-height: 60px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--ink); cursor: pointer; text-align: left; line-height: 1.22;
+  }
+  .tab-name { display: block; max-width: 100%; font-size: 14px; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+  .tab-name .no { color: var(--gold-2); margin-right: 3px; }
+  .tab-name .sub { display: inline-block; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 11.5px; font-weight: 800; vertical-align: 1px; }
+  .tab-stat { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tab.active { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .tab.active .tab-name .no { color: var(--gold-soft); }
+  .tab.active .tab-stat { color: var(--on-navy); opacity: .82; }
+
+  /* ---------- 본문 ---------- */
+  .stage { margin-top: 12px; min-width: 0; zoom: var(--z); }
+  .area-intro { margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .area-intro summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; font-weight: 800; color: var(--navy); font-size: 15.5px; }
+  .area-intro summary::-webkit-details-marker { display: none; }
+  .area-intro summary .more { margin-left: auto; flex: none; font-size: 13px; color: var(--gold-2); }
+  .area-intro .ai-body { padding: 0 14px 12px; font-size: 15px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
+  .area-intro ul { margin: 8px 0 0; padding-left: 18px; }
+  .area-intro li { margin: 4px 0; }
+  .area-intro li strong { color: var(--ink); }
+
+  .qcard {
+    position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow); padding: 18px 15px 16px; scroll-margin-top: 70px;
+  }
+  .qcard + .qcard { margin-top: 12px; }
+  .qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--navy-fill) 0 68%, var(--gold) 68% 100%); }
+  .qmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+  .chip-area { background: var(--navy-soft); color: var(--navy); border: 1px solid var(--line); }
+  .chip-type { background: var(--gold-soft); color: var(--gold-2); border: 1px solid var(--gold); }
+  .chip-sec { background: var(--card-2); color: var(--ink-2); border: 1px solid var(--line); font-weight: 700; }
+  .chip-wrong { background: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong-line); }
+  .chip-grad { background: var(--correct-bg); color: var(--correct); border: 1px solid var(--correct-line); }
+  .qtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .qcount { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qcount b { color: var(--navy); font-size: 17px; }
+  .star-btn {
+    flex: none; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px;
+    background: var(--card); color: var(--muted); font-size: 14.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .star-btn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-2); }
+  .qtext { margin: 12px 0 0; font-size: 20px; font-weight: 800; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .passage { margin: 12px 0 0; padding: 11px 13px; background: var(--card-2); border: 1px dashed var(--line-strong); border-left: 4px solid var(--gold); border-radius: 10px; font-size: 16.5px; line-height: 1.62; }
+  .passage-title { margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--gold-2); }
+  .passage p { margin: 2px 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .choices { display: grid; gap: 10px; margin-top: 14px; }
+  .choices.ox { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice {
+    position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 58px; padding: 10px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    text-align: left; font-size: 17px; line-height: 1.48; cursor: pointer; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .choice:disabled { cursor: default; }
+  .choice-num { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); font-size: 16px; font-weight: 800; }
+  .choice-text { flex: 1; min-width: 0; }
+  .cmark { flex: none; padding: 3px 8px 4px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; color: #FFFDF8; }
+  .cmark.ok { background: var(--correct); }
+  .cmark.no { background: var(--wrong); }
+  .choice.correct { background: var(--correct-bg); border-color: var(--correct-line); box-shadow: inset 0 0 0 1px var(--correct-line); }
+  .choice.correct .choice-num { background: var(--correct); border-color: var(--correct); color: #FFFDF8; }
+  .choice.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .choice.wrong .choice-num { background: var(--wrong); border-color: var(--wrong); color: #FFFDF8; }
+  .choice.ox-btn { flex-direction: column; justify-content: center; gap: 0; min-height: 88px; padding: 10px 8px; text-align: center; }
+  .ox-art { font-family: 'Hahmlet', 'Batang', serif; font-size: 38px; font-weight: 800; line-height: 1.05; color: var(--navy); }
+  .ox-sub { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .choice.ox-btn.correct .ox-art, .choice.ox-btn.correct .ox-sub { color: var(--correct); }
+  .choice.ox-btn.wrong .ox-art, .choice.ox-btn.wrong .ox-sub { color: var(--wrong); }
+  .choice.ox-btn .cmark { position: absolute; top: 6px; right: 6px; }
+  @media (prefers-color-scheme: dark) {
+    .cmark.ok, .choice.correct .choice-num { color: #0E2419; }
+    .cmark.no, .choice.wrong .choice-num { color: #2B0E0A; }
+  }
+
+  .feedback { margin-top: 14px; padding: 12px 13px 13px; border-radius: 12px; border: 1.5px solid; scroll-margin-bottom: 110px; }
+  .feedback.ok { background: var(--correct-bg); border-color: var(--correct-line); }
+  .feedback.no { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .fb-title { font-size: 17.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .feedback.ok .fb-title { color: var(--correct); }
+  .feedback.no .fb-title { color: var(--wrong); }
+  .fb-ans { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-exp { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(70, 80, 94, .35); font-size: 16px; line-height: 1.66; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .fb-label { display: inline-block; margin-right: 4px; padding: 1px 7px 2px; border-radius: 6px; background: var(--navy-fill); color: var(--on-navy); font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .fb-rec { margin-top: 9px; padding: 8px 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+  .fb-rec b { color: var(--navy); }
+  .fb-rec.grad { border-color: var(--correct-line); color: var(--correct); }
+  .retry-btn { margin-top: 10px; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 15.5px; font-weight: 800; cursor: pointer; }
+
+  .endcard { margin-top: 14px; padding: 18px 16px; text-align: center; background: var(--card); border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--ink-2); font-size: 16px; }
+  .endcard h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; color: var(--navy); font-size: 21px; }
+  .endcard .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .endcard .nums div { padding: 8px 4px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); }
+  .endcard .nums b { display: block; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .endcard .nums .ok b { color: var(--correct); }
+  .endcard .nums .no b { color: var(--wrong); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 8px 12px;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.3; word-break: keep-all;
+  }
+  .btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .btn.danger { color: var(--wrong); border-color: var(--wrong-line); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.big { width: 100%; min-height: 62px; font-size: 19px; margin-top: 12px; }
+
+  /* ---------- 오답 복습 홈 ---------- */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+  .panel + .panel { margin-top: 12px; }
+  .panel h2 { margin: 0 0 8px; font-family: 'Hahmlet', 'Batang', serif; font-size: 19px; color: var(--navy); word-break: keep-all; }
+  .rv-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .rv-sum div { padding: 8px 4px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line); text-align: center; line-height: 1.25; }
+  .rv-sum span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; word-break: keep-all; }
+  .rv-sum b { display: block; margin-top: 2px; font-size: 24px; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rv-sum .due b { color: var(--wrong); }
+  .rv-sum .grad b { color: var(--correct); }
+  .lbl { margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; color: var(--gold-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .fchip {
+    min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card);
+    color: var(--ink); font-size: 15px; font-weight: 800; cursor: pointer; line-height: 1.25; word-break: keep-all; max-width: 100%;
+  }
+  .fchip .n { margin-left: 3px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fchip[aria-pressed="true"] { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .fchip[aria-pressed="true"] .n { color: var(--on-navy); opacity: .85; }
+  .fchip .weak { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--wrong); color: #FFF7F5; font-size: 11.5px; vertical-align: 1px; }
+  .weak-note { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: var(--wrong-bg); border: 1px solid var(--wrong-line); font-size: 15px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .rv-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .rv-row {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 60px; padding: 10px 11px;
+    border: 1px solid var(--line); border-left: 4px solid var(--wrong-line); border-radius: 12px; background: var(--card);
+    text-align: left; cursor: pointer; color: var(--ink);
+  }
+  .rv-row.grad { border-left-color: var(--correct-line); }
+  .rv-n { flex: none; min-width: 46px; padding: 4px 6px; border-radius: 9px; background: var(--wrong-bg); color: var(--wrong); font-size: 15px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+  .rv-n.zero { background: var(--gold-soft); color: var(--gold-2); }
+  .rv-main { flex: 1; min-width: 0; }
+  .rv-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .rv-meta .g { color: var(--correct); }
+  .rv-meta .s { color: var(--gold-2); }
+  .rv-q { margin-top: 2px; font-size: 15.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .empty { padding: 22px 14px; text-align: center; color: var(--ink-2); font-size: 16px; line-height: 1.7; word-break: keep-all; }
+  .empty b { color: var(--navy); }
+  .rv-pos { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14.5px; font-weight: 800; color: var(--ink-2); }
+  .rv-pos .bar { flex: 1; margin: 0; }
+
+  /* ---------- 하단 이동 막대 ---------- */
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 10px calc(9px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--paper) 72%, transparent); pointer-events: none; }
+  .navbar-inner {
+    pointer-events: auto; max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch; gap: 7px; padding: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .nav-btn { min-width: 0; min-height: 54px; padding: 6px 6px; border: 1.5px solid var(--line-strong); border-radius: 11px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer; line-height: 1.2; word-break: keep-all; }
+  .nav-btn.primary { background: var(--navy-fill); border-color: var(--navy-fill); color: var(--on-navy); }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+  .nav-btn.ghost { visibility: hidden; }
+  .nav-pos { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.22; min-height: 54px; padding: 2px 6px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--card-2); cursor: pointer; }
+  .nav-pos span { max-width: 100%; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-pos strong { font-size: 16.5px; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- 아래에서 올라오는 시트 ---------- */
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(8, 12, 18, .5); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  body.sheet-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
+  body.sheet-open { overflow: hidden; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-width: 760px; margin: 0 auto; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 14px calc(18px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--gold); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 44px -22px rgba(10, 15, 22, .55); transform: translateY(105%); visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  body.sheet-open .sheet { transform: translateY(0); visibility: visible; transition: transform .22s ease, visibility 0s; }
+  .sheet-head { position: sticky; top: -6px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 6px; background: var(--paper); }
+  .sheet-head strong { font-family: 'Hahmlet', 'Batang', serif; font-size: 18px; color: var(--navy); min-width: 0; word-break: keep-all; }
+  .sheet-close { flex: none; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .sheet .panel { padding: 12px; box-shadow: none; }
+  .sheet .panel + .panel { margin-top: 10px; }
+  .sheet h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
+  .numgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 4px; justify-items: center; }
+  .bubble { position: relative; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--card); color: var(--ink-2); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .bubble.correct { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .bubble.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .bubble.current { box-shadow: 0 0 0 3px var(--gold); border-color: var(--gold-2); }
+  .bubble sup { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 99px; background: var(--wrong); color: #FFF7F5; font-size: 11px; line-height: 19px; font-weight: 800; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--card); }
+  .dot.correct { background: var(--correct-bg); border-color: var(--correct-line); }
+  .dot.wrong { background: var(--wrong-bg); border-color: var(--wrong-line); }
+  .stack { display: grid; gap: 8px; }
+  .note { margin: 6px 0 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 90; width: max-content; max-width: calc(100% - 32px);
+    transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 16px; border-radius: 12px;
+    background: var(--ink); color: var(--paper); font-size: 15.5px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 목차 ---------- */
+  .setcard { position: relative; overflow: hidden; }
+  .setcard-head { display: flex; align-items: center; gap: 11px; }
+  .setcard .seal { width: 50px; height: 50px; font-size: 22px; }
+  .setcard h2 { margin: 0; font-size: 18px; }
+  .setcard .sc-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); word-break: keep-all; }
+  .sc-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .sc-stats b { color: var(--navy); }
+  .sc-stats .due b { color: var(--wrong); }
+  .sc-stats .grad b { color: var(--correct); }
+  .setcard.soon { opacity: .7; }
+  .soon-tag { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 9px; background: var(--card-2); border: 1px dashed var(--line-strong); color: var(--muted); font-weight: 800; font-size: 14.5px; }
+  .plan { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .plan th, .plan td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
+  .plan th { width: 74px; color: var(--navy); white-space: nowrap; }
+  .tag-rec { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--gold-soft); color: var(--gold-2); font-size: 12.5px; font-weight: 800; }
+
+  /* ---------- 면접 ---------- */
+  .ivcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 15px; scroll-margin-top: 70px; }
+  .ivcard + .ivcard { margin-top: 12px; }
+  .ivcard.ok { border-left: 5px solid var(--correct-line); }
+  .ivcard.re { border-left: 5px solid var(--wrong-line); }
+  .iv-q { margin: 8px 0 0; font-size: 20.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .timer { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--navy-soft); text-align: center; }
+  .timer b { display: block; font-size: 40px; line-height: 1.1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .timer span { font-size: 14px; color: var(--ink-2); font-weight: 700; }
+  .iv-ans { margin-top: 12px; padding-top: 4px; border-top: 1px dashed var(--line-strong); }
+  .iv-ans h4 { margin: 12px 0 4px; font-size: 14px; color: var(--gold-2); letter-spacing: .02em; }
+  .iv-ans p, .iv-ans li { margin: 0; font-size: 16.5px; line-height: 1.66; word-break: keep-all; overflow-wrap: anywhere; }
+  .iv-ans ol, .iv-ans ul { margin: 0; padding-left: 22px; }
+  .iv-ans li + li { margin-top: 4px; }
+  .iv-sample { padding: 10px 12px; border-radius: 10px; background: var(--card-2); border-left: 4px solid var(--navy-fill); }
+  .iv-avoid li { color: var(--wrong); }
+  .iv-point { padding: 9px 11px; border-radius: 10px; background: var(--correct-bg); border: 1px solid var(--correct-line); }
+  .memo { display: block; width: 100%; min-height: 96px; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--card-2); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+  .iv-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .mark-btn[aria-pressed="true"].okm { background: var(--correct-bg); border-color: var(--correct-line); color: var(--correct); }
+  .mark-btn[aria-pressed="true"].rem { background: var(--wrong-bg); border-color: var(--wrong-line); color: var(--wrong); }
+  .iv-count { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+  .guide-list { margin: 0; padding-left: 20px; }
+  .guide-list li { margin: 6px 0; font-size: 16.5px; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="fold-strip"><button type="button" data-act="unfold">▼ 상단 펼치기</button></div>
+<div class="app">
+<header class="masthead"><div class="seal">15</div><div class="titles"><p class="eyebrow">공공기관 사무 보조 기준 · 60대 첫 엑셀</p><h1>엑셀 실무 예상문제 100선</h1></div><a class="toc-link" href="index.html">목차</a></header>
+<section class="overall" id="overall"></section>
+<div class="modebar"><div class="seg" id="modeSeg"></div><button type="button" class="fold-btn" data-act="fold">▲ 상단<br>접기</button></div>
+<nav class="tabs" id="tabs"></nav>
+<main class="stage" id="stage"></main>
+</div>
+<nav class="navbar"><div class="navbar-inner"><button type="button" id="navPrev" class="nav-btn"></button><button type="button" id="navPos" class="nav-pos" data-act="sheet"></button><button type="button" id="navNext" class="nav-btn"></button></div></nav>
+<div class="sheet-backdrop" data-act="sheet-close"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"><div class="sheet-head"><strong id="sheetTitle"></strong><button type="button" class="sheet-close" data-act="sheet-close">닫기 ✕</button></div><div id="sheetBody"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>var CFG = {"page": "s18", "kind": "quiz", "sets": [{"key": "s18", "no": "18", "short": "엑셀", "theme": "green", "title": "엑셀 실무 예상문제 100선", "subtitle": "공공기관 사무 보조 기준 · 60대 첫 엑셀", "areas": [{"id": "basic", "no": 1, "label": "기초·화면", "name": "엑셀 기초 · 화면 구성", "desc": "출석부를 열어 필요한 칸을 찾고 원본을 보관하는 법을 익힙니다.", "tips": ["행은 가로, 열은 세로입니다.", "C5는 C열과 5행이 만나는 칸입니다.", "이름 상자는 위치를, 수식 입력줄은 입력한 내용을 보여 줍니다.", "원본을 남기려면 먼저 다른 이름으로 저장합니다."], "questions": [{"type": "mc", "question": "출석부에서 한 사람의 이름을 입력하는 한 칸을 무엇이라고 합니까?", "choices": ["셀", "열", "행", "시트"], "answer": 0, "explanation": "행과 열이 만나는 한 칸이 셀입니다. 이름과 연락처는 각각 다른 셀에 넣으세요."}, {"type": "ox", "question": "통합 문서 한 개에 여러 워크시트를 넣을 수 있다.", "choices": ["O", "X"], "answer": 0, "explanation": "통합 문서는 여러 시트를 담을 수 있는 파일입니다. 한 해의 월별 명단을 한 파일에 모을 수 있습니다."}, {"type": "mc", "question": "명단에서 7행 전체를 선택하려면 어디를 클릭합니까?", "choices": ["아래쪽 시트 탭", "왼쪽의 숫자 7", "위쪽의 글자 G", "가운데 셀 A7"], "answer": 1, "explanation": "왼쪽 행 번호를 누르면 가로 한 줄이 선택됩니다. 선택한 줄에 원하는 사람의 이름이 있는지 확인하세요."}, {"type": "mc", "question": "B열 전체에 있는 연락처를 선택하려면 어디를 클릭합니까?", "choices": ["위쪽의 B 머리글", "첫 번째 칸 B1", "마지막 연락처 칸", "왼쪽의 2행 번호"], "answer": 0, "explanation": "열 머리글을 누르면 세로 한 열이 선택됩니다. 열의 맨 위에서 항목 이름을 확인하세요."}, {"type": "mc", "question": "기본 주소 표시 방식에서 D열과 6행이 만나는 셀의 주소는 무엇입니까?", "choices": ["D4", "D6", "F6", "F4"], "answer": 1, "explanation": "주소는 열 문자 뒤에 행 번호를 씁니다. 위에서 D를, 왼쪽에서 6을 찾아보세요."}, {"type": "mc", "question": "B3에서 같은 행을 따라 오른쪽으로 두 칸 가면 어디입니까?", "choices": ["C3", "D5", "D3", "B5"], "answer": 2, "explanation": "오른쪽으로 가면 열 문자만 바뀝니다. B에서 C를 거쳐 D에 도착합니다."}, {"type": "mc", "question": "B2부터 B6까지 연속된 다섯 칸을 나타낸 것은 무엇입니까?", "choices": ["B2:B6", "B1:B6", "B2:B5", "B2:C6"], "answer": 0, "explanation": "콜론은 시작 셀부터 끝 셀까지를 뜻합니다. 양 끝을 모두 포함해 칸 수를 세어 보세요."}, {"type": "mc", "question": "한 파일 안에서 ‘1월’과 ‘2월’로 나누어 쓰는 각각의 작업 화면을 무엇이라고 합니까?", "choices": ["파일 폴더", "인쇄 영역", "워크시트", "통합 문서"], "answer": 2, "explanation": "워크시트는 행과 열로 된 작업 공간입니다. 월별로 시트 이름을 붙이면 찾기 쉽습니다."}, {"type": "ox", "question": "‘1월’과 ‘2월’ 시트의 A1은 주소가 같으므로 언제나 같은 내용이 들어 있어야 한다.", "choices": ["O", "X"], "answer": 1, "explanation": "시트가 다르면 주소가 같아도 별개의 셀입니다. 입력할 때 아래쪽 시트 이름을 확인하세요."}, {"type": "mc", "question": "현재 파일에서 ‘접수’ 시트를 보다가 ‘출석’ 시트로 가려면 무엇을 누릅니까?", "choices": ["위쪽 열 문자", "왼쪽 행 번호", "위쪽 [홈] 탭", "‘출석’ 시트 탭"], "answer": 3, "explanation": "아래쪽 시트 탭을 누르면 해당 시트가 열립니다. 입력하기 전에 월이나 업무명이 맞는지 확인하세요."}, {"type": "mc", "question": "이름을 따로 지정하지 않은 셀을 하나 선택했습니다. 셀 주소를 바로 확인할 곳은 어디입니까?", "choices": ["이름 상자", "시트 탭", "상태 표시줄", "페이지 번호"], "answer": 0, "explanation": "이름 상자에는 선택한 셀의 주소가 나타납니다. 입력할 칸이 맞는지 주소로 확인하세요."}, {"type": "mc", "question": "합계 칸에 320이 보입니다. 이 값을 계산한 수식을 확인하려면 셀을 선택하고 어디를 봅니까?", "choices": ["시트 이름", "행 머리글", "수식 입력줄", "이름 상자"], "answer": 2, "explanation": "셀에는 계산 결과가 보이고 수식 입력줄에는 입력한 수식이 보입니다. 합계에 포함된 범위를 점검하세요."}, {"type": "mc", "question": "[홈] 탭을 누르면 글꼴이나 맞춤 같은 명령이 모여 나타나는 화면 위쪽 부분은 무엇입니까?", "choices": ["세로 스크롤 막대", "시트 탭", "리본 메뉴", "상태 표시줄"], "answer": 2, "explanation": "리본 메뉴는 탭마다 관련 명령을 모아 둔 곳입니다. 글자 모양을 바꿀 때는 [홈] 탭을 여세요."}, {"type": "mc", "question": "저장해 둔 출석부 파일을 찾아 불러오려 합니다. [파일]에서 어떤 명령을 선택합니까?", "choices": ["인쇄", "새로 만들기", "닫기", "열기"], "answer": 3, "explanation": "열기는 기존 파일을 불러옵니다. 이름이 비슷하면 폴더와 수정 날짜도 살펴보세요."}, {"type": "ox", "question": "화면 아래쪽의 확대 비율을 높여도 셀에 입력한 숫자 자체는 그대로다.", "choices": ["O", "X"], "answer": 0, "explanation": "확대 비율은 화면에서 보이는 크기를 조절합니다. 작은 글씨가 읽기 어려울 때 활용하세요."}, {"type": "mc", "question": "이미 저장한 출석부에 오늘 출석 표시를 더했습니다. 같은 파일에 변경 내용을 기록할 명령은 무엇입니까?", "choices": ["인쇄", "저장", "열기", "닫기"], "answer": 1, "explanation": "저장은 현재 파일에 변경 내용을 기록합니다. 작업 중간에도 자주 저장하세요."}, {"type": "mc", "question": "자동 저장을 사용하지 않는 사무실 PC에서 지난달 양식을 그대로 보관하며 이번 달 파일을 만들려 합니다. 수정 전에 무엇을 합니까?", "choices": ["현재 파일에 저장", "다른 이름으로 저장", "머리글 날짜 변경", "시트 이름만 변경"], "answer": 1, "explanation": "다른 이름으로 저장하면 별도 파일을 만들 수 있습니다. 새 파일 이름을 확인한 뒤 이번 달 내용을 입력하세요."}, {"type": "mc", "question": "일반적인 엑셀 통합 문서를 저장할 때 쓰는 기본 확장자는 무엇입니까?", "choices": [".pptx", ".txt", ".docx", ".xlsx"], "answer": 3, "explanation": ".xlsx는 일반 엑셀 통합 문서 형식입니다. 저장 창에서 파일 형식도 확인하세요."}, {"type": "mc", "question": "같은 폴더에 매달 출석부를 보관합니다. 파일 이름만 보고 2027년 3월 자료임을 알 수 있는 것은 무엇입니까?", "choices": ["이번달최종_출석부.xlsx", "최종수정본_출석부.xlsx", "2027년상반기_출석부.xlsx", "2027년03월_출석부.xlsx"], "answer": 3, "explanation": "연도와 월을 함께 적으면 어느 달 자료인지 분명합니다. 월을 두 자리로 맞추면 이름순으로 정리하기도 편합니다."}, {"type": "ox", "question": "시트 탭의 이름을 바꾸면 저장한 파일 이름도 함께 바뀐다.", "choices": ["O", "X"], "answer": 1, "explanation": "시트 이름과 파일 이름은 각각 따로 정합니다. 파일을 찾을 때는 저장한 파일 이름을 확인하세요."}]}, {"id": "edit", "no": 2, "label": "입력·편집", "name": "자료 입력 · 복사와 수정", "desc": "명단을 입력하고 순번을 채우며 잘못 입력한 내용을 고쳐 봅니다.", "tips": ["복사는 Ctrl+C, 잘라내기는 Ctrl+X, 붙여넣기는 Ctrl+V입니다.", "직전 편집을 취소할 때는 Ctrl+Z를 누릅니다.", "연속 번호는 첫 두 숫자를 선택하고 채우기 핸들을 끕니다.", "Windows에서 셀 안 줄바꿈은 Alt+Enter입니다."], "questions": [{"type": "mc", "question": "Windows에서 선택한 기관명을 원래 칸에도 남겨 두고 복사할 때 누르는 키는 무엇입니까?", "choices": ["Ctrl+Z", "Ctrl+C", "Ctrl+V", "Ctrl+X"], "answer": 1, "explanation": "Ctrl+C는 선택한 내용을 복사합니다. 같은 기관명을 여러 칸에 넣을 때 사용하세요."}, {"type": "mc", "question": "Windows에서 담당자 이름을 다른 칸으로 옮기려고 합니다. 원래 칸을 선택하고 잘라내려면 어떤 키를 누릅니까?", "choices": ["Ctrl+F", "Ctrl+H", "Ctrl+C", "Ctrl+X"], "answer": 3, "explanation": "Ctrl+X는 선택한 내용을 잘라낼 준비를 합니다. 옮길 칸에 붙여넣은 뒤 원래 칸도 확인하세요."}, {"type": "mc", "question": "Windows에서 복사한 명단을 새 시트에 붙여넣으려 합니다. 시작할 칸을 선택한 뒤 어떤 키를 누릅니까?", "choices": ["Ctrl+C", "Ctrl+V", "Ctrl+F", "Ctrl+X"], "answer": 1, "explanation": "Ctrl+V는 복사한 내용을 붙여넣습니다. 여러 칸을 붙일 때는 덮어쓸 자료가 없는지 먼저 살펴보세요."}, {"type": "mc", "question": "Windows에서 방금 실수로 명단 내용을 지웠습니다. 편집을 한 단계 되돌리는 키는 무엇입니까?", "choices": ["Ctrl+X", "Ctrl+Z", "Ctrl+F", "Ctrl+V"], "answer": 1, "explanation": "Ctrl+Z는 직전 작업을 취소합니다. 다른 편집을 하기 전에 지운 내용이 돌아왔는지 확인하세요."}, {"type": "ox", "question": "여러 칸을 한꺼번에 복사하려면 붙여넣을 때도 반드시 한 칸씩 따로 붙여야 한다.", "choices": ["O", "X"], "answer": 1, "explanation": "연속된 여러 칸은 한 번에 복사해 붙여넣을 수 있습니다. 붙일 영역의 왼쪽 위 칸을 먼저 선택하세요."}, {"type": "mc", "question": "Windows에서 한 셀 안에 ‘오전반’을 쓰고 바로 다음 줄에 ‘회의실’을 쓰려 합니다. ‘오전반’ 뒤에서 어떤 키를 누릅니까?", "choices": ["Ctrl+Enter", "Enter", "Alt+Enter", "Shift+Enter"], "answer": 2, "explanation": "Alt+Enter는 같은 셀 안에서 줄을 바꿉니다. 두 줄이 다 보이도록 행 높이도 확인하세요."}, {"type": "mc", "question": "선택한 셀의 내용을 아래로 자동 채우기 할 때 끄는 작은 네모는 어디에 있습니까?", "choices": ["시트 이름표 왼쪽 끝", "수식 입력줄 오른쪽 끝", "선택 테두리 오른쪽 아래", "선택 테두리 왼쪽 위"], "answer": 2, "explanation": "선택 테두리 오른쪽 아래의 작은 네모가 채우기 핸들입니다. 이곳에 마우스를 대고 아래로 끌어 보세요."}, {"type": "mc", "question": "A2에 1, A3에 2가 있습니다. 기본 자동 채우기로 A4부터 3, 4, 5를 이어 넣으려면 어느 범위를 선택해 아래로 끕니까?", "choices": ["A2와 A3 두 칸", "A3 한 칸만", "A2 한 칸만", "빈 A4 한 칸만"], "answer": 0, "explanation": "두 숫자를 함께 선택하면 엑셀이 1씩 늘어나는 규칙을 읽습니다. 채운 뒤 마지막 순번을 확인하세요."}, {"type": "mc", "question": "B2 한 칸에만 ‘오전반’이라고 입력했습니다. 이 칸의 채우기 핸들을 B5까지 아래로 끌면 기본적으로 어떻게 채워집니까?", "choices": ["오후반으로 바뀐다", "첫 글자만 복사된다", "반 번호가 늘어난다", "오전반이 반복된다"], "answer": 3, "explanation": "일반 글자 한 칸을 끌면 같은 내용이 복사됩니다. 같은 반이 이어지는 명단에서 활용하세요."}, {"type": "ox", "question": "금액 칸에 합계 수식이 있다. 복사한 뒤 [값]으로 붙여넣으면 그때의 계산 결과만 옮길 수 있다.", "choices": ["O", "X"], "answer": 0, "explanation": "값 붙여넣기는 수식 대신 현재 결과를 넣습니다. 나중에 원래 금액을 고쳐도 옮긴 값은 그대로입니다."}, {"type": "mc", "question": "기존 5행 바로 위에 빈 행을 하나 넣으려 합니다. 어디를 마우스 오른쪽 단추로 클릭해 [삽입]을 선택합니까?", "choices": ["6행 번호", "5행 번호", "4행 번호", "A열 문자"], "answer": 1, "explanation": "행 전체를 선택해 삽입하면 그 행 위에 새 행이 생깁니다. 원래 5행의 내용은 6행으로 내려갑니다."}, {"type": "mc", "question": "B열과 C열 사이에 ‘연락처’ 열을 넣으려 합니다. 어느 열 머리글을 마우스 오른쪽 단추로 클릭해 [삽입]을 선택합니까?", "choices": ["C열", "A열", "B열", "D열"], "answer": 0, "explanation": "새 열은 선택한 열 왼쪽에 생깁니다. 원래 C열은 D열로 이동합니다."}, {"type": "mc", "question": "중복된 사람의 8행 전체를 없애고 아래 행을 위로 올리려 합니다. 이 행을 선택한 뒤 어떤 작업을 합니까?", "choices": ["행 번호에서 [삭제] 선택", "키보드의 Delete 누르기", "[홈]에서 [내용 지우기] 선택", "행 번호에서 [숨기기] 선택"], "answer": 0, "explanation": "행 번호에서 [삭제]를 선택하면 행 자체가 없어집니다. 같은 줄의 다른 자료까지 지워도 되는지 먼저 확인하세요."}, {"type": "mc", "question": "불필요한 D열을 없애면서 E열을 D열 자리로 당기려 합니다. D열 머리글을 마우스 오른쪽 단추로 클릭하고 무엇을 선택합니까?", "choices": ["삽입", "숨기기", "삭제", "열 너비"], "answer": 2, "explanation": "열을 삭제하면 오른쪽 열들이 왼쪽으로 이동합니다. 삭제할 열의 제목을 먼저 읽어 보세요."}, {"type": "ox", "question": "셀을 한 번 클릭한 뒤 새 이름을 입력하고 Enter를 누르면 원래 이름 뒤에 새 이름이 이어 붙는다.", "choices": ["O", "X"], "answer": 1, "explanation": "선택한 셀에 바로 입력하면 기존 내용이 새 내용으로 바뀝니다. 덧붙일 때는 편집 상태에서 끝에 커서를 두세요."}, {"type": "mc", "question": "접수 번호 0017을 네 자리 그대로 보관하려 합니다. 입력 전에 어떤 표시 형식을 선택하면 좋습니까?", "choices": ["일반", "백분율", "텍스트", "통화"], "answer": 2, "explanation": "텍스트 형식은 번호 앞의 0까지 문자로 보관합니다. 사번처럼 계산하지 않는 번호에 쓰세요."}, {"type": "mc", "question": "식비를 합산할 예정입니다. 일반 형식의 셀에 5천 원을 계산용 숫자로 입력하는 방법은 무엇입니까?", "choices": ["5000원씩", "오천 원", "약 5000", "5000"], "answer": 3, "explanation": "숫자만 입력하면 합계 계산에 사용할 수 있습니다. 원 표시는 나중에 통화 형식으로 붙이세요."}, {"type": "mc", "question": "행사일을 날짜로 입력하려고 합니다. 연도와 월과 일이 모두 분명한 입력 예는 무엇입니까?", "choices": ["2027-03-05", "올해 3월 첫째 주", "다음 달 첫 금요일", "2027년 봄 무렵"], "answer": 0, "explanation": "연도를 네 자리로 적고 월과 일을 구분하면 날짜를 분명히 알 수 있습니다. 입력 후 날짜가 맞게 표시되는지 확인하세요."}, {"type": "mc", "question": "주소 한 글자만 고치려 합니다. 기존 내용을 보면서 해당 셀 안에 입력 커서를 놓는 방법은 무엇입니까?", "choices": ["행 번호를 두 번 클릭", "시트 탭을 한 번 클릭", "열 문자를 한 번 클릭", "셀 안을 두 번 클릭"], "answer": 3, "explanation": "셀 안을 두 번 클릭하면 내용을 편집할 수 있습니다. 틀린 글자만 고친 뒤 Enter로 확정하세요."}, {"type": "ox", "question": "셀을 편집하는 도중 아직 확정하지 않은 입력을 취소하려면 Esc를 누르면 된다.", "choices": ["O", "X"], "answer": 0, "explanation": "Esc는 편집 중인 입력을 취소합니다. 확정하기 전에 잘못 입력한 것을 알아챘을 때 쓰세요."}]}, {"id": "format", "no": 3, "label": "서식·표", "name": "셀 서식 · 읽기 쉬운 표", "desc": "금액과 날짜를 보기 좋게 표시하고 중요한 항목이 눈에 띄도록 꾸밉니다.", "tips": ["숫자의 표시 형식을 바꿔도 저장된 값은 보통 그대로입니다.", "0.25를 백분율로 표시하면 25%입니다.", "숫자가 ####로 보이면 먼저 열을 넓혀 봅니다.", "여러 칸을 병합하기 전에 각 칸의 내용을 확인합니다."], "questions": [{"type": "mc", "question": "예산액 1250000을 1,250,000으로 보이게 하려 합니다. [홈] 탭에서 어떤 표시 형식을 사용합니까?", "choices": ["백분율 스타일", "쉼표 스타일", "텍스트", "짧은 날짜"], "answer": 1, "explanation": "쉼표 스타일은 천 단위로 자릿수를 구분합니다. 큰 금액을 읽을 때 0의 개수를 확인하기 쉽습니다."}, {"type": "ox", "question": "조건부 서식으로 10만 원을 넘는 금액에 색을 넣었다. 금액이 8만 원으로 바뀌면 이 규칙으로 붙은 색도 사라진다.", "choices": ["O", "X"], "answer": 0, "explanation": "값이 바뀌면 조건을 다시 판단합니다. 기준 위아래의 금액을 하나씩 넣어 색이 맞게 바뀌는지 확인하세요."}, {"type": "mc", "question": "지출액을 숫자로 유지하면서 원화 기호를 표시하려 합니다. 기호를 선택할 수 있는 알맞은 형식은 무엇입니까?", "choices": ["시간", "통화", "일반", "날짜"], "answer": 1, "explanation": "통화 형식에서 원화 기호를 선택할 수 있습니다. 지출액 열 전체에 같은 형식을 적용하세요."}, {"type": "mc", "question": "참여율을 계산한 값이 0.75입니다. 소수 자릿수가 0인 백분율 형식으로 표시하면 어떻게 보입니까?", "choices": ["75%", "7500%", "750%", "0%"], "answer": 0, "explanation": "백분율은 값에 100을 곱한 크기에 %를 붙여 보여 줍니다. 0.75는 100명 중 75명에 해당합니다."}, {"type": "mc", "question": "일반 형식의 빈 칸에 15퍼센트를 기호까지 한 번에 입력하려면 무엇이라고 씁니까?", "choices": ["1.5%", "150%", "15", "15%"], "answer": 3, "explanation": "15%라고 입력하면 계산에는 0.15가 쓰입니다. 참여율을 입력할 때 % 기호를 확인하세요."}, {"type": "mc", "question": "이미 날짜로 입력된 행사일을 연도와 월과 일이 보이는 모양으로 바꾸려 합니다. 어떤 표시 형식을 고릅니까?", "choices": ["분수", "통화", "백분율", "날짜"], "answer": 3, "explanation": "날짜 형식에서 원하는 연월일 표시 예를 고를 수 있습니다. 같은 열은 한 가지 모양으로 통일하세요."}, {"type": "mc", "question": "직접 입력한 숫자 12.346을 값은 유지한 채 화면에서 12.35로 보이게 하려 합니다. 무엇을 조절합니까?", "choices": ["행 높이", "글꼴 크기", "소수 자릿수", "셀 테두리"], "answer": 2, "explanation": "소수점 아래 두 자리까지 표시하면 셋째 자리에서 반올림해 보입니다. 실제 값은 수식 입력줄에서 확인하세요."}, {"type": "mc", "question": "인쇄한 출석부에서 선택한 범위의 모든 칸을 선으로 구분하려 합니다. [테두리]에서 무엇을 고릅니까?", "choices": ["아래쪽 테두리", "바깥쪽 테두리", "위쪽 테두리", "모든 테두리"], "answer": 3, "explanation": "모든 테두리는 안쪽과 바깥쪽에 선을 넣습니다. 서명 칸의 경계가 잘 보이는지 인쇄 전에 살펴보세요."}, {"type": "mc", "question": "제목 행의 글자색은 그대로 두고 바탕만 연한 노란색으로 칠하려면 무엇을 사용합니까?", "choices": ["채우기 색", "글꼴 색", "테두리 색", "시트 탭 색"], "answer": 0, "explanation": "채우기 색은 셀의 바탕색을 바꿉니다. 글자가 잘 읽히도록 바탕과 글자의 밝기 차이를 두세요."}, {"type": "ox", "question": "셀 테두리를 없애면 그 안에 적힌 이름도 지워진다.", "choices": ["O", "X"], "answer": 1, "explanation": "테두리는 셀에 그린 선입니다. 선을 지운 뒤에도 이름은 그대로 남습니다."}, {"type": "mc", "question": "A1에만 제목이 있고 B1부터 D1까지는 비어 있습니다. 네 칸을 하나로 합쳐 제목을 가운데 놓을 명령은 무엇입니까?", "choices": ["행 높이 자동 맞춤", "열 너비 자동 맞춤", "셀 안에서 줄 바꿈", "병합하고 가운데 맞춤"], "answer": 3, "explanation": "병합하고 가운데 맞춤은 선택한 칸을 합쳐 내용을 가운데 놓습니다. 표 위의 큰 제목에 활용하세요."}, {"type": "mc", "question": "A1에 ‘성명’, B1에 ‘주소’가 있습니다. 두 셀을 병합한다는 경고를 확인하고 계속하면 어느 내용이 남습니까?", "choices": ["두 항목 다 남는다", "두 항목 다 지워진다", "성명만 남는다", "주소만 남는다"], "answer": 2, "explanation": "왼쪽에서 오른쪽으로 쓰는 일반 시트에서는 왼쪽 위 셀의 내용만 남습니다. 두 항목이 모두 필요하면 병합하지 마세요."}, {"type": "ox", "question": "목록 중간에 여러 행을 합친 셀이 있으면 정렬할 때 문제가 생길 수 있다.", "choices": ["O", "X"], "answer": 0, "explanation": "병합한 셀의 크기가 서로 다르면 정렬이 제한될 수 있습니다. 명단은 한 사람당 한 행으로 나누세요."}, {"type": "mc", "question": "주소가 길어 C열을 내용에 맞게 넓히려 합니다. 열 머리글에서 어디를 두 번 클릭합니까?", "choices": ["C와 D 사이 경계선", "C라는 글자 한가운데", "1행과 2행 사이 경계선", "B와 C 사이 경계선"], "answer": 0, "explanation": "열 머리글의 오른쪽 경계선을 두 번 클릭하면 그 열의 너비가 내용에 맞춰집니다. 긴 주소가 다 보이는지 확인하세요."}, {"type": "mc", "question": "정상적으로 보이던 양수 금액이 열을 좁힌 직후 ####로 보입니다. 먼저 할 일은 무엇입니까?", "choices": ["금액 다시 입력하기", "해당 열 넓히기", "해당 셀 지우기", "해당 행 높이기"], "answer": 1, "explanation": "열이 좁으면 숫자를 다 보여 줄 수 없어 ####가 나타날 수 있습니다. 값을 고치기 전에 열 너비부터 확인하세요."}, {"type": "mc", "question": "안내문을 한 셀 안에서 두 줄로 표시했는데 아래쪽 줄이 가려졌습니다. 열 너비를 유지하면서 두 줄을 모두 보이게 하려면 어떻게 합니까?", "choices": ["들여쓰기를 늘린다", "테두리를 굵게 한다", "행 높이를 늘린다", "글꼴을 더 키운다"], "answer": 2, "explanation": "행 높이가 부족하면 아래쪽 글자가 가려집니다. 행 번호 아래쪽 경계선을 아래로 끌어 보세요."}, {"type": "mc", "question": "출석 횟수가 5회 미만인 칸만 자동으로 색칠하려 합니다. [홈] 탭에서 어떤 기능을 선택합니까?", "choices": ["조건부 서식", "셀 병합", "서식 복사", "표시 형식"], "answer": 0, "explanation": "조건부 서식은 정한 기준에 맞는 칸의 모양을 바꿉니다. ‘보다 작음’ 규칙에 5를 넣으세요."}, {"type": "ox", "question": "셀 안의 글자를 가운데로 맞추려면 반드시 옆 칸과 병합해야 한다.", "choices": ["O", "X"], "answer": 1, "explanation": "한 셀에서도 가운데 맞춤을 쓸 수 있습니다. 짧은 순번은 병합 없이 가운데 정렬해 보세요."}, {"type": "mc", "question": "‘중복 값’ 규칙으로 접수 번호 두 칸에 색이 나타났습니다. 이 표시는 무슨 뜻입니까?", "choices": ["번호가 자동 삭제됨", "번호 입력이 누락됨", "같은 번호가 반복됨", "번호 순서가 바뀜"], "answer": 2, "explanation": "선택한 범위에서 같은 값이 다시 나왔다는 뜻입니다. 두 행이 실제로 중복 접수인지 대조하세요."}, {"type": "mc", "question": "잘 꾸민 제목 칸의 글꼴과 배경색만 다른 제목 칸에 적용하려 합니다. 어떤 기능이 알맞습니까?", "choices": ["셀 이동", "서식 복사", "내용 지우기", "값 붙여넣기"], "answer": 1, "explanation": "서식 복사는 대상 칸의 내용을 유지하며 모양을 옮깁니다. 여러 시트의 제목을 같은 모양으로 맞출 때 쓰세요."}]}, {"id": "func", "no": 4, "label": "수식·함수", "name": "기본 계산 · 함수와 오류", "desc": "식비와 출석 기록을 계산하며 수식을 복사하는 법과 오류의 원인을 익힙니다.", "tips": ["수식은 =로 시작하고 곱셈은 *, 나눗셈은 /를 씁니다.", "SUM은 합계, AVERAGE는 평균을 구합니다.", "COUNT는 숫자 셀을, COUNTA는 비어 있지 않은 셀을 셉니다.", "$B$1은 수식을 복사해도 열과 행이 모두 고정됩니다."], "questions": [{"type": "mc", "question": "엑셀에서 계산 수식을 입력할 때 맨 앞에 쓰는 기본 기호는 무엇입니까?", "choices": ["&", "=", "#", "%"], "answer": 1, "explanation": "등호로 시작하면 엑셀이 뒤에 오는 식을 계산합니다. 빈칸에 =2+3을 입력해 5가 나오는지 확인하세요."}, {"type": "ox", "question": "수식이 직접 가리키던 열을 삭제해 참조할 칸이 사라지면 #REF! 오류가 나타날 수 있다.", "choices": ["O", "X"], "answer": 0, "explanation": "#REF!는 수식의 참조가 유효하지 않다는 뜻입니다. 방금 잘못 삭제했다면 실행 취소 후 수식을 확인하세요."}, {"type": "mc", "question": "B2에 식권 한 장의 가격, C2에 장수가 있습니다. 총금액을 구하는 수식은 무엇입니까?", "choices": ["=B2-C2", "=B2+C2", "=B2*C2", "=B2/C2"], "answer": 2, "explanation": "곱셈 기호 *로 단가와 수량을 곱합니다. 한 장에 5000원인 식권 3장은 15000원입니다."}, {"type": "mc", "question": "B2에 전날 잔액, C2에 오늘 입금액, D2에 오늘 지출액이 있습니다. 남은 돈을 구하는 수식은 무엇입니까?", "choices": ["=B2+C2+D2", "=B2-C2+D2", "=B2+C2-D2", "=B2-C2-D2"], "answer": 2, "explanation": "잔액에 들어온 돈을 더하고 나간 돈을 뺍니다. 입금과 지출 열을 바꾸지 않았는지 살펴보세요."}, {"type": "mc", "question": "C2부터 C8까지 적힌 일주일의 방문 인원을 모두 더하는 수식은 무엇입니까?", "choices": ["=SUM(C2:C8)", "=MAX(C2:C8)", "=MIN(C2:C8)", "=COUNT(C2:C8)"], "answer": 0, "explanation": "SUM은 범위 안의 숫자를 더합니다. 첫날과 마지막 날이 모두 포함됐는지 확인하세요."}, {"type": "mc", "question": "세 반의 출석 인원이 8명, 10명, 12명입니다. 세 숫자가 담긴 B2부터 B4까지의 평균을 구할 수식은 무엇입니까?", "choices": ["=COUNT(B2:B4)", "=SUM(B2:B4)", "=COUNTA(B2:B4)", "=AVERAGE(B2:B4)"], "answer": 3, "explanation": "AVERAGE는 숫자를 더한 뒤 숫자의 개수로 나눕니다. 세 반의 평균은 30을 3으로 나눈 10명입니다."}, {"type": "mc", "question": "A1부터 A4까지 차례로 숫자 5, 문자 ‘결석’, 빈칸, 숫자 0이 있습니다. =COUNT(A1:A4)의 결과는 무엇입니까?", "choices": ["3", "4", "1", "2"], "answer": 3, "explanation": "COUNT는 범위에서 숫자가 든 칸을 셉니다. 0도 숫자이므로 5와 0 두 칸이 포함됩니다."}, {"type": "mc", "question": "B2부터 B6까지 이름 세 개와 ‘미정’이라는 글자 한 개가 있고 한 칸은 비어 있습니다. =COUNTA(B2:B6)의 결과는 무엇입니까?", "choices": ["4", "3", "0", "5"], "answer": 0, "explanation": "COUNTA는 내용이 있는 칸을 세므로 ‘미정’도 포함합니다. 실제 확정 인원과 다를 수 있으니 기록을 확인하세요."}, {"type": "mc", "question": "D2부터 D9까지 기록한 하루별 방문 인원 중 가장 큰 값을 찾는 수식은 무엇입니까?", "choices": ["=MIN(D2:D9)", "=COUNT(D2:D9)", "=MAX(D2:D9)", "=SUM(D2:D9)"], "answer": 2, "explanation": "MAX는 가장 큰 숫자를 찾습니다. 방문객이 가장 많았던 날의 인원과 대조해 보세요."}, {"type": "ox", "question": "A1에 10, A2에 20이 있고 A3은 비어 있다. =AVERAGE(A1:A3)의 결과는 빈칸을 0으로 계산한 10이다.", "choices": ["O", "X"], "answer": 1, "explanation": "AVERAGE는 빈칸을 제외하므로 30을 2로 나눈 15가 나옵니다. 실제로 0명인 날과 기록이 빠진 날을 구분하세요."}, {"type": "mc", "question": "세 업체의 견적 금액이 E2부터 E4까지 있습니다. 가장 낮은 금액을 구하는 수식은 무엇입니까?", "choices": ["=SUM(E2:E4)", "=MIN(E2:E4)", "=MAX(E2:E4)", "=COUNT(E2:E4)"], "answer": 1, "explanation": "MIN은 가장 작은 숫자를 찾습니다. 미제출 업체의 금액이 0으로 입력되지 않았는지 확인하세요."}, {"type": "ox", "question": "Windows용 엑셀에서 수식을 편집할 때 셀 참조를 선택하고 F4를 누르면 상대 참조와 절대 참조 등 참조 방식이 바뀐다.", "choices": ["O", "X"], "answer": 0, "explanation": "F4를 반복해서 누르면 $의 위치가 바뀝니다. 열과 행을 모두 고정하려면 $A$1과 같은 모양에서 멈추세요."}, {"type": "mc", "question": "B2에 숫자 8이 있습니다. =IF(B2>=8,\"수료\",\"보충\")의 결과는 무엇입니까?", "choices": ["보충", "수료", "8일", "공란"], "answer": 1, "explanation": "IF는 조건이 맞으면 첫 번째 결과를 표시합니다. >=는 ‘이상’이므로 8도 수료에 포함됩니다."}, {"type": "mc", "question": "=ROUND(12.67,1)의 계산 결과는 무엇입니까?", "choices": ["12.0", "12.6", "12.7", "13.0"], "answer": 2, "explanation": "ROUND의 두 번째 숫자 1은 소수 첫째 자리까지 남기라는 뜻입니다. 둘째 자리가 7이므로 첫째 자리를 6에서 7로 올립니다."}, {"type": "mc", "question": "C2의 수식 =A2+B2를 바로 아래 C3에 복사했습니다. C3에 들어갈 수식은 무엇입니까?", "choices": ["=A3+B3", "=B2+C2", "=A3+B2", "=A2+B2"], "answer": 0, "explanation": "상대 참조는 복사한 거리만큼 주소가 바뀝니다. 한 행 아래로 복사했으므로 두 행 번호가 모두 3이 됩니다."}, {"type": "mc", "question": "모든 사람에게 같은 단가를 적용합니다. 수식을 아래나 오른쪽으로 복사해도 단가가 있는 B1을 계속 가리키는 표기는 무엇입니까?", "choices": ["$B1", "B1", "B$1", "$B$1"], "answer": 3, "explanation": "열 문자와 행 번호 앞에 각각 $를 붙이면 둘 다 고정됩니다. 수식을 복사한 뒤에도 단가 칸이 같은지 확인하세요."}, {"type": "mc", "question": "총비용을 인원수로 나누는 수식 =B2/C2에서 B2는 30000이고 C2는 0입니다. 어떤 오류가 나타납니까?", "choices": ["#VALUE!", "#REF!", "#NAME?", "#DIV/0!"], "answer": 3, "explanation": "0으로 나눌 수 없어 #DIV/0!이 표시됩니다. 인원수가 빠졌는지 실제로 0명인지 확인하세요."}, {"type": "mc", "question": "A2에 ‘미정’이라는 글자가 있습니다. =A2+1000을 계산할 때 나타나는 오류는 무엇입니까?", "choices": ["#VALUE!", "#NAME?", "#REF!", "#DIV/0!"], "answer": 0, "explanation": "숫자로 바꿀 수 없는 글자에 1000을 더하면 #VALUE!가 나타납니다. 금액과 메모는 다른 칸에 적으세요."}, {"type": "ox", "question": "수식 =2+3*4의 결과는 20이다.", "choices": ["O", "X"], "answer": 1, "explanation": "곱셈을 먼저 하므로 2에 12를 더한 14가 됩니다. 덧셈을 먼저 하려면 =(2+3)*4처럼 괄호를 쓰세요."}, {"type": "mc", "question": "합계 함수 SUM의 철자를 잘못 입력해 엑셀이 함수 이름을 알아보지 못했습니다. 어떤 오류가 나타납니까?", "choices": ["#DIV/0!", "#NAME?", "#REF!", "#VALUE!"], "answer": 1, "explanation": "함수 이름을 알아보지 못하면 #NAME?이 나타납니다. 수식 입력줄에서 SUM의 철자를 확인하세요."}]}, {"id": "data", "no": 5, "label": "정렬·필터·차트·인쇄·보안", "name": "명단 정리 · 차트와 인쇄 · 개인정보 보호", "desc": "필요한 자료를 골라 보고 보고서를 인쇄하거나 보낼 때 확인할 사항을 익힙니다.", "tips": ["정렬할 때는 한 사람의 정보가 한 행에 남도록 표 전체를 함께 정렬합니다.", "필터는 조건에 맞지 않는 행을 잠시 숨깁니다.", "인쇄 전에 미리보기로 잘린 열과 글자 크기를 확인합니다.", "발송 전 받는 사람과 첨부 파일의 내용을 다시 확인합니다."], "questions": [{"type": "mc", "question": "[데이터] 탭에서 접수 번호를 1, 2, 3 순으로 정리하려 합니다. 어떤 기능을 선택합니까?", "choices": ["중복 항목 제거", "내림차순 정렬", "필터 지우기", "오름차순 정렬"], "answer": 3, "explanation": "숫자의 오름차순은 작은 수부터 시작합니다. 정렬 후 맨 위와 맨 아래의 번호를 확인하세요."}, {"type": "mc", "question": "날짜로 입력된 접수일 중 가장 최근 날짜를 첫 줄에 놓으려 합니다. 어떤 순서를 고릅니까?", "choices": ["오래된 날짜부터", "번호가 작은 순", "이름 가나다순", "최신 날짜부터"], "answer": 3, "explanation": "날짜를 내림차순으로 정렬하면 최근 날짜가 먼저 나옵니다. 정렬 기준 열이 접수일인지 확인하세요."}, {"type": "mc", "question": "이름 열만 골라 정렬하자 옆에 다른 데이터가 있다는 경고가 나왔습니다. 전화번호도 같은 사람을 따라 움직이게 하려면 어떻게 합니까?", "choices": ["이름 열을 복사해 정렬", "선택 영역을 확장해 정렬", "전화번호만 따로 정렬", "이름 열만 그대로 정렬"], "answer": 1, "explanation": "같은 사람의 정보는 한 행으로 함께 움직여야 합니다. 정렬 뒤 이름과 전화번호가 여전히 짝을 이루는지 확인하세요."}, {"type": "mc", "question": "명단 첫 행의 ‘이름’, ‘연락처’가 사람 이름과 섞여 정렬되지 않게 하려 합니다. 정렬 창에서 무엇을 확인합니까?", "choices": ["첫 행을 머리글로 지정", "첫 행의 높이를 조절", "첫 행의 글꼴을 변경", "첫 행의 바탕색을 변경"], "answer": 0, "explanation": "첫 행을 머리글로 인식하면 제목을 정렬 대상에서 제외합니다. 정렬 기준 목록에 항목 이름이 보이는지 확인하세요."}, {"type": "ox", "question": "개인정보가 든 파일에서 시트 탭을 숨기면 파일을 열 때 암호를 요구하도록 설정한 것과 같다.", "choices": ["O", "X"], "answer": 1, "explanation": "숨긴 시트는 다시 표시할 수 있습니다. 파일 열기를 제한할 때는 기관 지침에 따라 파일을 암호로 보호하세요."}, {"type": "mc", "question": "전체 명단에서 ‘오전반’만 잠시 보려 합니다. [데이터] 탭의 어떤 기능을 사용합니까?", "choices": ["소계", "필터", "그룹", "정렬"], "answer": 1, "explanation": "필터를 켜면 열 제목에 선택 단추가 생깁니다. 반 이름 열에서 ‘오전반’만 선택하세요."}, {"type": "mc", "question": "지역 열에는 ‘금천구’, 출석 열에는 ‘참석’ 필터를 동시에 적용했습니다. 어떤 사람이 보입니까?", "choices": ["금천구의 참석자만", "모든 지역의 참석자", "금천구의 결석자만", "금천구의 모든 사람"], "answer": 0, "explanation": "서로 다른 열의 필터를 함께 쓰면 두 조건을 모두 만족하는 행이 보입니다. 인원을 보고할 때 적용된 조건을 확인하세요."}, {"type": "mc", "question": "1행에 있는 제목을 아래로 스크롤해도 계속 보려 합니다. [보기] 탭의 [틀 고정]에서 무엇을 고릅니까?", "choices": ["첫 열 고정", "첫 행 고정", "창 나누기", "모두 정렬"], "answer": 1, "explanation": "첫 행 고정은 위쪽 제목 줄을 화면에 남깁니다. 긴 명단에서 어느 항목을 입력하는지 확인하기 좋습니다."}, {"type": "ox", "question": "개인정보가 든 파일을 메일에 첨부했다면 보내기 전에 받는 사람의 주소와 실제 첨부한 파일을 모두 확인한다.", "choices": ["O", "X"], "answer": 0, "explanation": "자동 완성으로 다른 주소가 들어가거나 비슷한 이름의 파일이 붙을 수 있습니다. 첨부본을 직접 열어 필요한 항목만 있는지 살펴보세요."}, {"type": "mc", "question": "1행과 A열을 동시에 화면에 고정하려 합니다. 화면의 맨 위 왼쪽에 A1이 보이고 기존 고정이 없을 때 어느 셀을 선택하고 [보기]에서 [틀 고정]을 실행합니까?", "choices": ["A2", "A1", "B2", "B1"], "answer": 2, "explanation": "선택한 칸 위의 행과 왼쪽 열이 고정됩니다. B2를 선택하면 위에는 1행, 왼쪽에는 A열이 있습니다."}, {"type": "mc", "question": "Windows에서 명단에 ‘김민수’라는 이름이 있는지 찾는 단축키는 무엇입니까?", "choices": ["Ctrl+F", "Ctrl+C", "Ctrl+H", "Ctrl+V"], "answer": 0, "explanation": "Ctrl+F는 찾기 창을 엽니다. 같은 이름이 또 있을 수 있으니 다음 항목도 확인하세요."}, {"type": "ox", "question": "파일을 암호로 보호했다면 그 파일과 암호를 같은 메일에 적어 보내도 잘못 받은 사람이 파일을 열 수 없다.", "choices": ["O", "X"], "answer": 1, "explanation": "같은 메일에 암호가 있으면 잘못 받은 사람도 파일을 열 수 있습니다. 암호는 기관이 허용한 별도 경로로 전달하세요."}, {"type": "mc", "question": "Windows에서 문서의 ‘소회의실’을 찾아 ‘교육실’로 고치려 합니다. 바꾸기 창을 여는 단축키는 무엇입니까?", "choices": ["Ctrl+Z", "Ctrl+H", "Ctrl+F", "Ctrl+X"], "answer": 1, "explanation": "Ctrl+H는 찾을 내용과 바꿀 내용을 입력하는 창을 엽니다. 모두 바꾸기 전에 한 건을 먼저 확인하세요."}, {"type": "mc", "question": "이름이 긴 네 복지관을 왼쪽에 나열하고, 참여 인원을 오른쪽으로 뻗는 길이로 비교하려 합니다. 어떤 차트가 알맞습니까?", "choices": ["꺾은선형", "도넛형", "가로 막대형", "세로 막대형"], "answer": 2, "explanation": "가로 막대는 길이로 수량을 비교합니다. 기관 이름이 길어도 왼쪽에 적어 읽기 좋습니다."}, {"type": "mc", "question": "1월부터 12월까지 월별 이용자 수가 오르내리는 흐름을 한눈에 보려 합니다. 어떤 차트가 알맞습니까?", "choices": ["꺾은선형", "도넛형", "방사형", "원형"], "answer": 0, "explanation": "꺾은선형은 시간에 따른 변화를 보여 줍니다. 가로축의 월이 순서대로 놓였는지 확인하세요."}, {"type": "mc", "question": "전체 예산을 세 항목으로 나눴습니다. 각 항목의 비중을 하나의 둥근 판을 나눈 조각으로 나타낼 차트는 무엇입니까?", "choices": ["세로 막대형", "분산형", "원형", "꺾은선형"], "answer": 2, "explanation": "원형 차트에서 원 전체는 전체 예산을 뜻합니다. 항목과 합계 행을 함께 넣어 금액이 두 번 세어지지 않도록 하세요."}, {"type": "mc", "question": "실제로 종이를 쓰기 전에 페이지가 어디서 나뉘는지 미리 보려 합니다. [파일] 탭에서 무엇을 선택합니까?", "choices": ["저장", "열기", "정보", "인쇄"], "answer": 3, "explanation": "[파일]에서 [인쇄]를 누르면 미리보기가 나타납니다. 다음 페이지도 넘겨 마지막 열이 잘리지 않았는지 확인하세요."}, {"type": "mc", "question": "열이 많은 표를 인쇄하려고 합니다. 용지의 긴 쪽이 좌우로 놓이게 하려면 페이지 설정에서 무엇을 고릅니까?", "choices": ["세로 방향", "좁은 여백", "넓은 여백", "가로 방향"], "answer": 3, "explanation": "가로 방향은 좌우로 쓸 수 있는 폭이 더 넓습니다. 방향을 바꾼 뒤 미리보기로 열이 다 들어가는지 확인하세요."}, {"type": "mc", "question": "짧은 표의 마지막 열과 마지막 행이 각각 다음 장으로 넘어갑니다. 시트 전체를 한 장에 넣을 인쇄 배율 설정은 무엇입니까?", "choices": ["한 페이지에 모든 행 맞추기", "크기 조정 없이 인쇄하기", "한 페이지에 시트 맞추기", "한 페이지에 모든 열 맞추기"], "answer": 2, "explanation": "시트 맞추기는 너비와 높이를 모두 한 페이지에 맞춥니다. 글자가 읽기 어려울 만큼 작아지지 않았는지 살펴보세요."}, {"type": "ox", "question": "필터 조건을 지우면 그 조건 때문에 보이지 않던 행을 다시 볼 수 있다.", "choices": ["O", "X"], "answer": 0, "explanation": "필터는 해당 행을 잠시 숨깁니다. 전체 명단을 인쇄할 때는 다른 열에 남은 필터도 확인하세요."}]}]}], "links": {"s11": "11.html", "s13": "13.html", "s12": "12.html", "s14": "14.html", "s15": "15.html", "s16": "16.html", "index": "index.html", "s18": "18.html"}};</script>
+<script>
+/* 공통 도구: 저장소·오답 노트 규칙·문제 카드·오답 복습 엔진 */
+var NUMS = ['①', '②', '③', '④', '⑤', '⑥'];
+var ZOOMS = [1, 1.15, 1.3];
+var ZOOM_NAMES = ['보통', '크게', '아주 크게'];
+
+var LS = {
+  get: function (k, def) {
+    try { var v = localStorage.getItem(k); if (v == null) return def; var o = JSON.parse(v); return o == null ? def : o; }
+    catch (e) { return def; }
+  },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+function shuffle(n) {
+  var a = []; for (var i = 0; i < n; i++) a.push(i);
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+
+/* ---------- 세트 저장소: 풀이(ans)와 오답 노트(wr) ---------- */
+function SetStore(key) { this.key = key; this.load(); }
+SetStore.prototype.load = function () {
+  this.ans = LS.get('snr27:' + this.key + ':ans', {});
+  this.wr = LS.get('snr27:' + this.key + ':wr', {});
+  if (typeof this.ans !== 'object' || Array.isArray(this.ans)) this.ans = {};
+  if (typeof this.wr !== 'object' || Array.isArray(this.wr)) this.wr = {};
+};
+SetStore.prototype.saveAns = function () { LS.set('snr27:' + this.key + ':ans', this.ans); };
+SetStore.prototype.saveWr = function () { LS.set('snr27:' + this.key + ':wr', this.wr); };
+/* 오답 노트 규칙: 틀리면 n+1·s=0·g=0, 기록이 있고 졸업 전이면 맞힐 때 s+1, s>=2면 졸업 */
+SetStore.prototype.record = function (qid, correct, choice) {
+  var r = this.wr[qid], ev = '';
+  if (!correct) {
+    r = r || { n: 0, s: 0, g: 0, st: 0 };
+    r.n = (r.n || 0) + 1; r.s = 0; r.g = 0; r.p = choice; r.d = today();
+    this.wr[qid] = r; ev = 'wrong';
+  } else if (r && !r.g) {
+    r.s = (r.s || 0) + 1;
+    if (r.s >= 2) { r.g = 1; r.st = 0; ev = 'grad'; } else { ev = 'step'; }
+  }
+  this.saveWr();
+  return ev;
+};
+SetStore.prototype.toggleStar = function (qid) {
+  var r = this.wr[qid] || { n: 0, s: 0, g: 0, st: 0 };
+  r.st = r.st ? 0 : 1;
+  if (r.st && r.g) { r.g = 0; r.s = 0; } /* 졸업한 문제에 ★을 다시 달면 복습할 문제로 돌아온다 */
+  this.wr[qid] = r; this.saveWr();
+  return r.st;
+};
+function isDue(r) { return !!r && !r.g && ((r.n || 0) > 0 || !!r.st); }
+
+/* ---------- 문제 카드 ----------
+   o: { item, disp(보기 순서: 화면칸→원래번호), chosen(원래번호|undefined), ctx('study'|'review'), countHtml, chips, retry, recHtml } */
+function cardHtml(o) {
+  var it = o.item, q = it.q, ox = q.type === 'ox';
+  var disp = o.disp || q.choices.map(function (_, i) { return i; });
+  var answered = o.chosen !== undefined && o.chosen !== null;
+  var rec = it.st.wr[it.qid];
+  var h = '<article class="qcard" data-k="' + esc(it.k) + '">';
+  h += '<div class="qmeta">' + (o.chips || '') + '<span class="chip chip-type">' + (ox ? 'O · X' : '4지선다') + '</span>';
+  if (q.section && o.ctx === 'study') h += '<span class="chip chip-sec">' + esc(q.section) + '</span>';
+  if (rec && rec.n > 0) h += '<span class="chip chip-wrong">지난 오답 ' + rec.n + '회</span>';
+  if (rec && rec.g) h += '<span class="chip chip-grad">졸업</span>';
+  h += '</div>';
+  h += '<div class="qtop"><span class="qcount">' + (o.countHtml || '') + '</span>' +
+    '<button type="button" class="star-btn" data-act="star" data-k="' + esc(it.k) + '" aria-pressed="' + (rec && rec.st ? 'true' : 'false') + '">' +
+    (rec && rec.st ? '★ 헷갈림' : '☆ 헷갈림') + '</button></div>';
+  h += '<p class="qtext">' + esc(q.question) + '</p>';
+  if (q.box) {
+    h += '<div class="passage"><div class="passage-title">' + esc(q.box.title || '자료') + '</div>' +
+      (q.box.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
+  }
+  h += '<div class="choices' + (ox ? ' ox' : '') + '">';
+  disp.forEach(function (orig, d) {
+    var cls = 'choice' + (ox ? ' ox-btn' : ''), mark = '';
+    if (answered) {
+      if (orig === q.answer) { cls += ' correct'; mark = '<span class="cmark ok">정답</span>'; }
+      else if (orig === o.chosen) { cls += ' wrong'; mark = '<span class="cmark no">내 답</span>'; }
+    }
+    h += '<button type="button" class="' + cls + '" data-act="choose" data-k="' + esc(it.k) + '" data-d="' + d + '" data-o="' + orig + '"' + (answered ? ' disabled' : '') + '>';
+    if (ox) {
+      var t = q.choices[orig];
+      h += '<span class="ox-art">' + esc(t) + '</span><span class="ox-sub">' + (t === 'O' ? '맞다' : t === 'X' ? '아니다' : '') + '</span>' + mark;
+    } else {
+      h += '<span class="choice-num">' + NUMS[d] + '</span><span class="choice-text">' + esc(q.choices[orig]) + '</span>' + mark;
+    }
+    h += '</button>';
+  });
+  h += '</div>';
+  if (answered) {
+    var ok = o.chosen === q.answer;
+    var ad = disp.indexOf(q.answer);
+    h += '<div class="feedback ' + (ok ? 'ok' : 'no') + '">';
+    h += '<div class="fb-title">' + (ok ? '✔ 정답입니다!' : '✘ 아쉬워요. 다시 확인해요.') + '</div>';
+    h += '<div class="fb-ans">정답: ' + (ox ? esc(q.choices[q.answer]) : NUMS[ad] + ' ' + esc(q.choices[q.answer])) + '</div>';
+    h += '<div class="fb-exp"><span class="fb-label">해설</span>' + esc(q.explanation) + '</div>';
+    if (o.recHtml) h += o.recHtml;
+    if (o.retry) h += '<button type="button" class="retry-btn" data-act="retry" data-k="' + esc(it.k) + '">↺ 이 문제 다시 풀기</button>';
+    h += '</div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+/* ---------- 오답 복습 엔진 ----------
+   cfg: { pool:[item], groups:[{id,label}], groupOf(item), filters:[{id,label,fn(r)}], defFilter, ui(obj), saveUi(),
+          stage(el), navbar(api), chipsFor(item), onChange(), homeTitle, emptyHtml, groupWord } */
+function Reviewer(cfg) {
+  this.c = cfg;
+  this.ses = null;
+  if (!cfg.ui.rf || !this.filter(cfg.ui.rf)) cfg.ui.rf = cfg.defFilter;
+  if (!cfg.ui.rg) cfg.ui.rg = 'all';
+}
+Reviewer.prototype.filter = function (id) {
+  for (var i = 0; i < this.c.filters.length; i++) if (this.c.filters[i].id === id) return this.c.filters[i];
+  return null;
+};
+Reviewer.prototype.rec = function (it) { return it.st.wr[it.qid]; };
+Reviewer.prototype.match = function (fid, it) { var r = this.rec(it); return !!r && this.filter(fid).fn(r); };
+Reviewer.prototype.dueCount = function () {
+  var n = 0, self = this; this.c.pool.forEach(function (it) { if (isDue(self.rec(it))) n++; }); return n;
+};
+Reviewer.prototype.sorted = function (list) {
+  var self = this;
+  return list.slice().sort(function (a, b) {
+    var na = (self.rec(a) || {}).n || 0, nb = (self.rec(b) || {}).n || 0;
+    if (nb !== na) return nb - na;
+    return a.ord - b.ord;
+  });
+};
+Reviewer.prototype.current = function () {
+  var self = this, ui = this.c.ui;
+  var list = this.c.pool.filter(function (it) {
+    return self.match(ui.rf, it) && (ui.rg === 'all' || self.c.groupOf(it) === ui.rg);
+  });
+  return this.sorted(list);
+};
+Reviewer.prototype.weakest = function () {
+  var self = this, best = null;
+  this.c.groups.forEach(function (g) {
+    var done = 0, ok = 0;
+    self.c.pool.forEach(function (it) {
+      if (self.c.groupOf(it) !== g.id) return;
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    if (done >= 5) {
+      var rate = ok / done;
+      if (!best || rate < best.rate) best = { id: g.id, label: g.label, rate: rate, done: done };
+    }
+  });
+  return best;
+};
+Reviewer.prototype.renderHome = function () {
+  var self = this, c = this.c, ui = c.ui;
+  var due = 0, grad = 0, all = 0;
+  c.pool.forEach(function (it) {
+    var r = self.rec(it); if (!r) return;
+    if (isDue(r)) due++;
+    if (r.g) grad++;
+    if ((r.n || 0) > 0) all++;
+  });
+  var h = '<section class="panel" id="rvHome"><h2>' + esc(c.homeTitle) + '</h2>';
+  h += '<div class="rv-sum"><div class="due"><span>복습할 문제</span><b id="rvDue">' + due + '</b></div>' +
+    '<div class="grad"><span>졸업</span><b id="rvGrad">' + grad + '</b></div>' +
+    '<div><span>오답 기록 전체</span><b id="rvAll">' + all + '</b></div></div>';
+  h += '<p class="note">두 번 연속 맞히면 「졸업」해서 복습할 문제에서 빠져요. 오답 기록(틀린 횟수)은 그대로 남아 횟수별로 다시 볼 수 있어요.</p>';
+  h += '<div class="lbl">무엇을 복습할까요?</div><div class="chips" id="rvFilters">';
+  c.filters.forEach(function (f) {
+    var n = c.pool.filter(function (it) { return self.match(f.id, it); }).length;
+    h += '<button type="button" class="fchip" data-act="rf" data-v="' + f.id + '" aria-pressed="' + (ui.rf === f.id) + '">' + esc(f.label) + '<span class="n">' + n + '</span></button>';
+  });
+  h += '</div>';
+  var weak = this.weakest();
+  h += '<div class="lbl">' + esc(c.groupWord) + '</div><div class="chips" id="rvGroups">';
+  var inF = c.pool.filter(function (it) { return self.match(ui.rf, it); });
+  h += '<button type="button" class="fchip" data-act="rg" data-v="all" aria-pressed="' + (ui.rg === 'all') + '">전체<span class="n">' + inF.length + '</span></button>';
+  c.groups.forEach(function (g) {
+    var n = inF.filter(function (it) { return c.groupOf(it) === g.id; }).length;
+    h += '<button type="button" class="fchip" data-act="rg" data-v="' + esc(g.id) + '" aria-pressed="' + (ui.rg === g.id) + '">' + esc(g.label) +
+      '<span class="n">' + n + '</span>' + (weak && weak.id === g.id ? '<span class="weak">먼저 복습</span>' : '') + '</button>';
+  });
+  h += '</div>';
+  if (weak) h += '<div class="weak-note">가장 약한 ' + esc(c.groupWord) + ': <b>' + esc(weak.label) + '</b> (정답률 ' + Math.round(weak.rate * 100) + '%) — 먼저 복습해 보세요.</div>';
+  var list = this.current();
+  h += '<button type="button" class="btn primary big" data-act="rv-start" id="rvStart"' + (list.length ? '' : ' disabled') + '>▶ 복습 시작 (' + list.length + '문제)</button>';
+  h += '</section>';
+  h += '<section class="panel"><h2>복습 목록 <span style="font-size:14px;color:var(--muted)">' + list.length + '문제 · 틀린 횟수 많은 순</span></h2>';
+  if (!list.length) {
+    var anyRec = c.pool.some(function (it) { return !!self.rec(it); });
+    h += '<div class="empty">' + (anyRec
+      ? '이 조건에 맞는 문제가 없어요.<br>위에서 <b>다른 묶음</b>을 골라 보세요.'
+      : c.emptyHtml) + '</div>';
+  } else {
+    h += '<ol class="rv-list" id="rvList">';
+    list.forEach(function (it, i) {
+      var r = self.rec(it) || {};
+      h += '<li><button type="button" class="rv-row' + (r.g ? ' grad' : '') + '" data-act="rv-from" data-i="' + i + '">' +
+        '<span class="rv-n' + ((r.n || 0) ? '' : ' zero') + '">' + ((r.n || 0) ? r.n + '회' : '★') + '</span>' +
+        '<span class="rv-main"><span class="rv-meta"><span>' + esc(c.rowLabel(it)) + '</span>' +
+        (r.g ? '<span class="g">✔ 졸업</span>' : '') + (r.st ? '<span class="s">★ 헷갈림</span>' : '') + '</span>' +
+        '<span class="rv-q">' + esc(it.q.question) + '</span></span></button></li>';
+    });
+    h += '</ol>';
+  }
+  h += '</section>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: c.homePrev, pos: { top: '도구 · 글자 크기', main: '복습 홈 ▾' },
+    next: { label: '▶ 시작', act: 'rv-start', disabled: !list.length, primary: true }
+  });
+};
+Reviewer.prototype.start = function (list, from) {
+  var perm = {};
+  list.forEach(function (it) { perm[it.k] = it.q.type === 'mc' ? shuffle(it.q.choices.length) : null; });
+  this.ses = { items: list, i: from || 0, perm: perm, res: {}, end: false };
+  this.renderSes(true);
+};
+Reviewer.prototype.renderSes = function (scroll) {
+  var s = this.ses, c = this.c;
+  if (s.end) { this.renderEnd(); return; }
+  var it = s.items[s.i], res = s.res[it.k];
+  var r = this.rec(it) || {};
+  var recHtml = '';
+  if (res) {
+    var t;
+    if (res.ev === 'grad') t = '🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)';
+    else if (!res.ok) t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 다음에 두 번 연속 맞히면 졸업';
+    else if (r.g) t = '이미 졸업한 문제예요 · 틀린 횟수 <b>' + (r.n || 0) + '회</b>';
+    else t = '틀린 횟수 <b>' + (r.n || 0) + '회</b> · 연속 정답 <b>' + (r.s || 0) + '번</b> — 한 번 더 맞히면 졸업';
+    recHtml = '<div class="fb-rec' + (res.ev === 'grad' ? ' grad' : '') + '">' + t + '</div>';
+  }
+  var done = Object.keys(s.res).length;
+  var h = '<div class="rv-pos"><span>복습 ' + (s.i + 1) + ' / ' + s.items.length + '</span>' +
+    '<div class="bar"><i class="ok" style="width:' + (done / s.items.length * 100) + '%"></i></div>' +
+    '<button type="button" class="fchip" data-act="rv-home">복습 홈</button></div>';
+  h += cardHtml({
+    item: it, disp: s.perm[it.k] || null, chosen: res ? res.o : undefined, ctx: 'review',
+    chips: c.chipsFor(it), countHtml: '', recHtml: recHtml
+  });
+  c.stage.innerHTML = h;
+  var last = s.i === s.items.length - 1;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-prev', disabled: s.i === 0 },
+    pos: { top: '오답 복습', main: '복습 ' + (s.i + 1) + '/' + s.items.length + ' ▾' },
+    next: { label: last ? '결과 보기 →' : '다음 →', act: 'rv-next', primary: true }
+  });
+  if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.choose = function (k, o) {
+  var s = this.ses; if (!s) return;
+  var it = s.items[s.i]; if (it.k !== k || s.res[k]) return;
+  var ok = o === it.q.answer;
+  var ev = it.st.record(it.qid, ok, o);
+  s.res[k] = { o: o, ok: ok, ev: ev };
+  if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+  this.renderSes(false);
+  var fb = document.querySelector('.feedback');
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (this.c.onChange) this.c.onChange();
+  if (ok) {
+    if (ev !== 'grad') toast('⭕ 정답! 다음 문제로 넘어가요');
+    var self = this, i0 = s.i;
+    setTimeout(function () { if (self.ses === s && s.i === i0 && !s.end) self.go(1); }, 700);
+  }
+};
+Reviewer.prototype.go = function (d) {
+  var s = this.ses; if (!s) return;
+  if (d > 0 && s.i === s.items.length - 1) { s.end = true; this.renderSes(true); return; }
+  s.i = Math.max(0, Math.min(s.items.length - 1, s.i + d));
+  this.renderSes(true);
+};
+Reviewer.prototype.jump = function (i) { var s = this.ses; if (!s) return; s.end = false; s.i = i; this.renderSes(true); };
+Reviewer.prototype.renderEnd = function () {
+  var s = this.ses, c = this.c, ok = 0, no = 0, gr = 0, skip = 0;
+  s.items.forEach(function (it) {
+    var r = s.res[it.k]; if (!r) { skip++; return; }
+    if (r.ok) ok++; else no++;
+    if (r.ev === 'grad') gr++;
+  });
+  var h = '<div class="endcard" id="rvEnd"><h2>복습 한 바퀴 끝!</h2>' +
+    '<div class="nums"><div class="ok"><span>맞힘</span><b>' + ok + '</b></div><div class="no"><span>틀림</span><b>' + no + '</b></div><div><span>졸업</span><b>' + gr + '</b></div></div>' +
+    (skip ? '<p class="note">안 푼 문제 ' + skip + '개는 다음 복습에서 다시 나와요.</p>' : '') +
+    '<div class="btn-row"><button type="button" class="btn danger" data-act="rv-again"' + (no ? '' : ' disabled') + '>틀린 것만 한 바퀴 더 (' + no + ')</button>' +
+    '<button type="button" class="btn primary" data-act="rv-home">복습 홈</button></div></div>';
+  c.stage.innerHTML = h;
+  c.navbar.set({
+    prev: { label: '← 이전', act: 'rv-back' },
+    pos: { top: '오답 복습', main: '결과 ▾' },
+    next: { label: '복습 홈', act: 'rv-home', primary: true }
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+};
+Reviewer.prototype.again = function () {
+  var s = this.ses; if (!s) return;
+  var wrong = s.items.filter(function (it) { return s.res[it.k] && !s.res[it.k].ok; });
+  if (wrong.length) this.start(wrong, 0);
+};
+Reviewer.prototype.sheetHtml = function () {
+  var s = this.ses; if (!s) return '';
+  var h = '<div class="panel"><h3>복습 문제 번호</h3><div class="numgrid">';
+  s.items.forEach(function (it, i) {
+    var r = s.res[it.k];
+    h += '<button type="button" class="bubble' + (r ? (r.ok ? ' correct' : ' wrong') : '') + (i === s.i && !s.end ? ' current' : '') +
+      '" data-act="rv-jump" data-i="' + i + '">' + (i + 1) + '</button>';
+  });
+  h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>맞힘</span><span><i class="dot wrong"></i>틀림</span></div></div>';
+  h += '<div class="panel"><button type="button" class="btn" style="width:100%" data-act="rv-home">복습 그만하고 복습 홈으로</button></div>';
+  return h;
+};
+/* 이벤트 처리: 처리했으면 true */
+Reviewer.prototype.handle = function (act, el) {
+  var ui = this.c.ui;
+  switch (act) {
+    case 'rf': ui.rf = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rg': ui.rg = el.getAttribute('data-v'); this.c.saveUi(); this.renderHome(); return true;
+    case 'rv-start': var l = this.current(); if (l.length) this.start(l, 0); return true;
+    case 'rv-from': this.start(this.current(), +el.getAttribute('data-i')); return true;
+    case 'rv-prev': this.go(-1); return true;
+    case 'rv-next': this.go(1); return true;
+    case 'rv-back': if (this.ses) { this.ses.end = false; this.renderSes(true); } return true;
+    case 'rv-jump': this.jump(+el.getAttribute('data-i')); return true;
+    case 'rv-again': this.again(); return true;
+    case 'rv-home': this.ses = null; this.renderHome(); window.scrollTo({ top: 0, behavior: 'instant' }); return true;
+  }
+  return false;
+};
+
+/* ---------- 하단 막대 ---------- */
+var Navbar = {
+  set: function (o) {
+    function put(btn, d) {
+      if (!d) { btn.classList.add('ghost'); btn.disabled = true; btn.removeAttribute('data-act'); return; }
+      btn.classList.remove('ghost');
+      btn.textContent = d.label; btn.setAttribute('data-act', d.act);
+      btn.disabled = !!d.disabled;
+      btn.classList.toggle('primary', !!d.primary);
+    }
+    put($('navPrev'), o.prev); put($('navNext'), o.next);
+    $('navPos').innerHTML = '<span>' + esc(o.pos.top) + '</span><strong>' + esc(o.pos.main) + '</strong>';
+  }
+};
+
+/* ---------- 상단 접기 · 글자 크기 · 시트 ---------- */
+function anchorEl() {
+  var cands = document.querySelectorAll('#stage .qcard, #stage .ivcard, #stage .panel, #stage .endcard');
+  for (var i = 0; i < cands.length; i++) { if (cands[i].getBoundingClientRect().bottom > 60) return cands[i]; }
+  return $('stage');
+}
+function applyFold(on, keep) {
+  var a = keep ? anchorEl() : null, before = a ? a.getBoundingClientRect().top : 0;
+  document.body.classList.toggle('folded', !!on);
+  if (a) {
+    var after = a.getBoundingClientRect().top;
+    if (after !== before) window.scrollTo({ top: Math.max(0, window.scrollY + after - before), behavior: 'instant' });
+  }
+}
+function applyZoom(z) { document.documentElement.style.setProperty('--z', String(ZOOMS[z] || 1)); }
+function zoomSegHtml(z) {
+  return '<div class="panel"><h3>글자 크기</h3><div class="seg">' + ZOOM_NAMES.map(function (n, i) {
+    return '<button type="button" class="seg-btn" data-act="zoom" data-v="' + i + '" aria-pressed="' + (z === i) + '">' + n + '</button>';
+  }).join('') + '</div></div>';
+}
+function openSheet(title, html) {
+  $('sheetTitle').textContent = title;
+  $('sheetBody').innerHTML = html;
+  document.body.classList.add('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'false');
+}
+function closeSheet() {
+  document.body.classList.remove('sheet-open');
+  $('sheet').setAttribute('aria-hidden', 'true');
+}
+function isSheetOpen() { return document.body.classList.contains('sheet-open'); }
+
+/* 문제집 화면(kind=quiz)과 목차·최종 점검 화면(kind=index) */
+(function () {
+  'use strict';
+  var IS_INDEX = CFG.kind === 'index';
+  var UI = LS.get('snr27:' + CFG.page + ':ui', {});
+  if (typeof UI !== 'object' || Array.isArray(UI)) UI = {};
+  UI.zoom = UI.zoom === 1 || UI.zoom === 2 ? UI.zoom : 0;
+  UI.view = UI.view === 'list' ? 'list' : 'one';
+  UI.pos = UI.pos && typeof UI.pos === 'object' ? UI.pos : {};
+  function saveUi() { LS.set('snr27:' + CFG.page + ':ui', UI); }
+
+  var STORES = {}, POOL = [];
+  CFG.sets.forEach(function (set) {
+    var st = STORES[set.key] = new SetStore(set.key);
+    set.areas.forEach(function (a, ai) {
+      a.questions.forEach(function (q, i) {
+        var qid = a.id + '_' + (i + 1);
+        POOL.push({ k: IS_INDEX ? set.key + ':' + qid : qid, qid: qid, set: set, ai: ai, i: i, area: a, q: q, st: st, ord: POOL.length });
+      });
+    });
+  });
+  var BYK = {}; POOL.forEach(function (it) { BYK[it.k] = it; });
+  var SET = CFG.sets[0], ST = SET ? STORES[SET.key] : null;
+  if (!IS_INDEX) UI.ai = UI.ai >= 0 && UI.ai < SET.areas.length ? UI.ai : 0;
+
+  function areaTag(a) { return a.no + '영역 · ' + a.label; }
+  function rowLabel(it) {
+    return (IS_INDEX ? it.set.no + ' · ' : '') + it.area.no + '영역 ' + it.area.label + ' · ' + (it.i + 1) + '번';
+  }
+  function chipsFor(it) {
+    return (IS_INDEX ? '<span class="chip chip-type">' + esc(it.set.no) + '번 ' + esc(it.set.short || '') + '</span>' : '') +
+      '<span class="chip chip-area">' + esc(areaTag(it.area)) + '</span>';
+  }
+
+  var FILTERS = [
+    { id: 'due', label: '복습할 문제', fn: function (r) { return isDue(r); } },
+    { id: 'star', label: '★ 헷갈림', fn: function (r) { return !!r.st; } },
+    { id: 'n1', label: '오답 1회 이상', fn: function (r) { return (r.n || 0) >= 1; } },
+    { id: 'n2', label: '2회 이상', fn: function (r) { return (r.n || 0) >= 2; } },
+    { id: 'n3', label: '3회 이상', fn: function (r) { return (r.n || 0) >= 3; } }
+  ];
+  if (IS_INDEX) FILTERS.unshift({ id: 'fin', label: '★ 또는 오답 2회 이상', fn: function (r) { return !!r.st || (r.n || 0) >= 2; } });
+
+  var RV = new Reviewer({
+    pool: POOL,
+    groups: IS_INDEX
+      ? CFG.sets.map(function (s) { return { id: s.key, label: s.no + '번 ' + (s.short || '') }; })
+      : SET.areas.map(function (a) { return { id: a.id, label: a.no + '. ' + a.label }; }),
+    groupOf: IS_INDEX ? function (it) { return it.set.key; } : function (it) { return it.area.id; },
+    filters: FILTERS,
+    defFilter: IS_INDEX ? 'fin' : 'due',
+    ui: UI, saveUi: saveUi, stage: $('stage'), navbar: Navbar,
+    chipsFor: chipsFor, rowLabel: rowLabel,
+    onChange: function () { renderTop(); },
+    homeTitle: IS_INDEX ? '🎯 시험 전날 최종 점검' : '🔁 오답 복습',
+    groupWord: IS_INDEX ? '문제집' : '영역',
+    emptyHtml: IS_INDEX
+      ? '아직 오답 기록이 없어요.<br>각 문제집에서 문제를 풀면 <b>틀린 문제</b>와 <b>★ 헷갈림</b> 표시가 여기로 모입니다.'
+      : '아직 틀린 문제가 없어요.<br><b>📘 학습하기</b>에서 문제를 풀면 틀린 문제가 여기에 모입니다.<br>헷갈린 문제는 <b>☆ 헷갈림</b>을 눌러 두세요.',
+    homePrev: IS_INDEX ? { label: '📋 목차', act: 'mode-main' } : { label: '📘 학습', act: 'mode-main' }
+  });
+
+  var MODE = 'main'; /* main = 학습하기(문제집) 또는 목차(index), rv = 오답 복습 또는 최종 점검 */
+  var hash = (location.hash || '').replace('#', '');
+  if (hash === 'review' || hash === 'final') MODE = 'rv';
+
+  /* ---------- 위쪽: 진행률 · 고정 막대 · 탭 ---------- */
+  function stat(items) {
+    var done = 0, ok = 0;
+    items.forEach(function (it) {
+      var a = it.st.ans[it.qid];
+      if (a !== undefined && a !== null) { done++; if (a === it.q.answer) ok++; }
+    });
+    return { total: items.length, done: done, ok: ok, no: done - ok };
+  }
+  function renderTop() {
+    var s = stat(POOL);
+    var rate = s.done ? Math.round(s.ok / s.done * 100) + '%' : '—';
+    $('overall').innerHTML = '<div class="overall-top"><span>' + (IS_INDEX ? '전체 문제집 ' : '') + s.total + '문제 중 <b>' + s.done + '</b>문제 풀이 · <span class="c-ok">정답 ' + s.ok +
+      '</span> · <span class="c-no">오답 ' + s.no + '</span></span><span class="overall-rate">정답률 ' + rate + '</span></div>' +
+      '<div class="bar"><i class="ok" style="width:' + (s.ok / Math.max(1, s.total) * 100) + '%"></i><i class="no" style="left:' + (s.ok / Math.max(1, s.total) * 100) +
+      '%;width:' + (s.no / Math.max(1, s.total) * 100) + '%"></i></div>';
+    var due = RV.dueCount();
+    var finN = 0;
+    if (IS_INDEX) POOL.forEach(function (it) { var r = it.st.wr[it.qid]; if (r && (r.st || (r.n || 0) >= 2)) finN++; });
+    $('modeSeg').innerHTML =
+      '<button type="button" class="seg-btn" data-act="mode-main" aria-pressed="' + (MODE === 'main') + '">' + (IS_INDEX ? '📋 목차' : '📘 학습하기') + '</button>' +
+      '<button type="button" class="seg-btn" data-act="mode-rv" aria-pressed="' + (MODE === 'rv') + '" id="rvModeBtn">' +
+      (IS_INDEX ? '🎯 최종 점검 <span class="cnt">(' + finN + ')</span>' : '🔁 오답 복습 <span class="cnt">(' + due + ')</span>') + '</button>';
+    if (!IS_INDEX) {
+      var th = '';
+      SET.areas.forEach(function (a, ai) {
+        var as = stat(POOL.filter(function (it) { return it.ai === ai; }));
+        th += '<button type="button" class="tab' + (ai === UI.ai ? ' active' : '') + '" data-act="area" data-v="' + ai + '">' +
+          '<span class="tab-name"><span class="no">' + a.no + '</span>' + esc(a.label) + (a.sub ? '<span class="sub">' + esc(a.sub) + '</span>' : '') + '</span>' +
+          '<span class="tab-stat">' + as.done + '/' + as.total + ' · ' + (as.done ? Math.round(as.ok / as.done * 100) + '%' : '—') + '</span></button>';
+      });
+      $('tabs').innerHTML = th;
+      $('tabs').hidden = MODE !== 'main';
+    }
+  }
+
+  /* ---------- 학습하기 ---------- */
+  function areaItems(ai) { return POOL.filter(function (it) { return it.ai === ai; }); }
+  function curIdx() { var n = SET.areas[UI.ai].questions.length; var p = UI.pos[UI.ai] | 0; return Math.max(0, Math.min(n - 1, p)); }
+  function introHtml(a) {
+    var h = '<details class="area-intro"><summary>' + esc(a.no + '영역 · ' + a.name) + '<span class="more">안내 보기 ▾</span></summary><div class="ai-body">';
+    if (a.desc) h += '<div>' + esc(a.desc) + '</div>';
+    if (a.tips && a.tips.length) h += '<ul>' + a.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    return h + '</div></details>';
+  }
+  function studyCard(it, inList) {
+    var a = it.st.ans[it.qid];
+    return cardHtml({
+      item: it, chosen: a, ctx: 'study', retry: true,
+      chips: '<span class="chip chip-area">' + esc(areaTag(it.area)) + '</span>',
+      countHtml: inList ? '<b>' + (it.i + 1) + '</b>번' : '문제 <b>' + (it.i + 1) + '</b> / ' + it.area.questions.length
+    });
+  }
+  function renderStudy(scroll) {
+    var a = SET.areas[UI.ai], items = areaItems(UI.ai), idx = curIdx();
+    var h = introHtml(a);
+    if (UI.view === 'list') {
+      h += items.map(function (it) { return studyCard(it, true); }).join('');
+    } else {
+      h += studyCard(items[idx], false);
+    }
+    $('stage').innerHTML = h;
+    var nA = SET.areas.length;
+    if (UI.view === 'list') {
+      Navbar.set({
+        prev: UI.ai > 0 ? { label: '← 이전 영역', act: 'area-prev' } : { label: '← 이전', act: 'noop', disabled: true },
+        pos: { top: areaTag(a), main: '목록 ' + items.length + '문제 ▾' },
+        next: UI.ai < nA - 1 ? { label: '다음 영역 →', act: 'area-next', primary: true } : { label: '오답 복습 →', act: 'mode-rv', primary: true }
+      });
+    } else {
+      var last = idx === items.length - 1;
+      Navbar.set({
+        prev: idx > 0 ? { label: '← 이전', act: 'prev' } : (UI.ai > 0 ? { label: '← 이전 영역', act: 'area-prev' } : { label: '← 이전', act: 'noop', disabled: true }),
+        pos: { top: areaTag(a), main: (idx + 1) + ' / ' + items.length + ' ▾' },
+        next: !last ? { label: '다음 →', act: 'next', primary: true }
+          : (UI.ai < nA - 1 ? { label: '다음 영역 →', act: 'area-next', primary: true } : { label: '오답 복습 →', act: 'mode-rv', primary: true })
+      });
+    }
+    if (scroll) scrollToStage();
+  }
+  function scrollToStage() {
+    var st = $('stage');
+    var top = st.getBoundingClientRect().top + window.scrollY - (document.body.classList.contains('folded') ? 52 : 78);
+    if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  }
+  function rerenderCard(it) {
+    var el = document.querySelector('#stage .qcard[data-k="' + cssq(it.k) + '"]');
+    if (!el) { render(); return; }
+    var inList = UI.view === 'list';
+    var tmp = document.createElement('div'); tmp.innerHTML = studyCard(it, inList);
+    el.parentNode.replaceChild(tmp.firstChild, el);
+  }
+  function cssq(s) { return String(s).replace(/["\\]/g, '\\$&'); }
+  function studySheet() {
+    var a = SET.areas[UI.ai], items = areaItems(UI.ai), idx = curIdx();
+    var h = '<div class="panel"><h3>영역 바꾸기</h3><div class="chips">' + SET.areas.map(function (x, ai) {
+      return '<button type="button" class="fchip" data-act="area" data-v="' + ai + '" aria-pressed="' + (ai === UI.ai) + '">' + x.no + '. ' + esc(x.label) + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="panel"><h3>' + esc(a.no + '영역 문제 번호') + '</h3><div class="numgrid">';
+    items.forEach(function (it, i) {
+      var an = it.st.ans[it.qid], r = it.st.wr[it.qid];
+      var cls = an === undefined || an === null ? '' : (an === it.q.answer ? ' correct' : ' wrong');
+      h += '<button type="button" class="bubble' + cls + (i === idx && UI.view === 'one' ? ' current' : '') + '" data-act="jump" data-i="' + i + '">' + (i + 1) +
+        (r && r.n > 0 ? '<sup>' + r.n + '</sup>' : '') + '</button>';
+    });
+    h += '</div><div class="legend"><span><i class="dot"></i>안 품</span><span><i class="dot correct"></i>정답</span><span><i class="dot wrong"></i>오답</span><span><sup style="color:var(--wrong);font-weight:800">2</sup> 틀린 횟수</span></div></div>';
+    h += '<div class="panel"><h3>보기 방식</h3><div class="seg">' +
+      '<button type="button" class="seg-btn" data-act="view" data-v="one" aria-pressed="' + (UI.view === 'one') + '">한 문제씩</button>' +
+      '<button type="button" class="seg-btn" data-act="view" data-v="list" aria-pressed="' + (UI.view === 'list') + '">목록 보기</button></div></div>';
+    h += zoomSegHtml(UI.zoom);
+    h += '<div class="panel stack"><button type="button" class="btn" data-act="clear-area">이 영역 풀이 기록 지우기</button>' +
+      '<p class="note">풀이(고른 답)만 지워요. 오답 기록과 ★ 표시는 그대로 남아요.</p>' +
+      '<button type="button" class="btn danger" data-act="clear-all">오답 기록까지 모두 지우기</button>' +
+      '<p class="note">이 문제집의 풀이·오답 기록·★ 표시를 모두 지워요. 되돌릴 수 없어요.</p></div>';
+    return h;
+  }
+
+  /* ---------- 목차 ---------- */
+  function setStats(sk) {
+    var items = POOL.filter(function (it) { return it.set.key === sk; });
+    var s = stat(items), due = 0, grad = 0;
+    items.forEach(function (it) { var r = it.st.wr[it.qid]; if (isDue(r)) due++; if (r && r.g) grad++; });
+    s.due = due; s.grad = grad; return s;
+  }
+  function href(key, frag) { var f = CFG.links[key]; return f ? encodeURI(f) + (frag || '') : '#'; }
+  function renderToc() {
+    var h = '';
+    CFG.toc.forEach(function (t) {
+      h += '<section class="panel setcard' + (t.ready ? '' : ' soon') + '" data-set="' + esc(t.key) + '"><div class="setcard-head"><div class="seal">' + esc(t.no) + '</div>' +
+        '<div class="titles"><h2>' + esc(t.title) + '</h2><p class="sc-sub">' + esc(t.subtitle || '') + '</p></div></div>';
+      if (!t.ready) {
+        h += '<span class="soon-tag">준비 중 — 곧 열려요</span>';
+      } else if (t.kind === 'iv') {
+        var iv = LS.get('snr27:s16:iv', {}); var items = (iv && iv.items) || {};
+        var prac = 0, re = 0, ok = 0;
+        Object.keys(items).forEach(function (k) { var x = items[k] || {}; if ((x.c || 0) > 0) prac++; if (x.k === 're') re++; if (x.k === 'ok') ok++; });
+        h += '<div class="sc-stats"><span>연습한 질문 <b class="iv-prac">' + prac + '</b> / ' + t.total + '</span><span class="grad">자신 있음 <b>' + ok + '</b></span><span class="due">다시 연습 <b class="iv-re">' + re + '</b></span></div>' +
+          '<div class="btn-row"><a class="btn primary" href="' + href(t.key) + '">질문 연습하기</a><a class="btn" href="' + href(t.key, '#retry') + '">다시 연습 (' + re + ')</a></div>';
+      } else {
+        var s = setStats(t.key);
+        h += '<div class="sc-stats"><span>풀이 <b class="sc-done">' + s.done + '</b> / ' + s.total + '</span><span class="due">복습할 문제 <b class="sc-due">' + s.due + '</b></span><span class="grad">졸업 <b class="sc-grad">' + s.grad + '</b></span></div>' +
+          '<div class="bar"><i class="ok" style="width:' + (s.ok / s.total * 100) + '%"></i><i class="no" style="left:' + (s.ok / s.total * 100) + '%;width:' + (s.no / s.total * 100) + '%"></i></div>' +
+          '<div class="btn-row"><a class="btn primary" href="' + href(t.key) + '">공부하기</a><a class="btn" href="' + href(t.key, '#review') + '">오답 복습 (' + s.due + ')</a></div>';
+      }
+      h += '</section>';
+    });
+    h += '<section class="panel"><h2>📅 3일 공부 계획 <span class="tag-rec">[권장]</span></h2><table class="plan"><tbody>' +
+      CFG.plan.map(function (p) { return '<tr><th>' + esc(p[0]) + '</th><td>' + esc(p[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="note">[권장] 표시는 참고용 계획이에요. 몸 상태에 맞춰 조절하세요.</p></section>';
+    h += '<section class="panel"><h2>🎯 시험 전날 최종 점검</h2><p style="margin:0;font-size:16px;word-break:keep-all">모든 문제집에서 <b>★ 헷갈림</b>을 달았거나 <b>2번 이상 틀린</b> 문제만 모아 한 번에 풀어 봅니다. 여기서 푼 결과도 각 문제집 오답 기록에 그대로 남아요.</p>' +
+      '<button type="button" class="btn primary big" data-act="mode-rv">🎯 최종 점검 열기</button></section>';
+    $('stage').innerHTML = h;
+    Navbar.set({ prev: null, pos: { top: '도구', main: '글자 크기 ▾' }, next: { label: '🎯 최종 점검', act: 'mode-rv', primary: true } });
+  }
+
+  /* ---------- 전체 그리기 ---------- */
+  function render(scroll) {
+    renderTop();
+    if (MODE === 'rv') { if (RV.ses) RV.renderSes(false); else RV.renderHome(); }
+    else if (IS_INDEX) renderToc();
+    else renderStudy(scroll);
+  }
+  function setMode(m) {
+    MODE = m; RV.ses = null;
+    try { history.replaceState(null, '', location.pathname + location.search + (m === 'rv' ? (IS_INDEX ? '#final' : '#review') : '')); } catch (e) {}
+    render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(d) {
+    var n = SET.areas[UI.ai].questions.length, idx = curIdx() + d;
+    if (idx < 0 || idx >= n) return;
+    UI.pos[UI.ai] = idx; saveUi(); renderStudy(true);
+  }
+  function setArea(ai, toEnd) {
+    UI.ai = ai; if (toEnd) UI.pos[ai] = SET.areas[ai].questions.length - 1;
+    else if (UI.pos[ai] == null) UI.pos[ai] = 0;
+    saveUi(); render(); window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function sheetFor() {
+    if (MODE === 'main' && !IS_INDEX) return openSheet(areaTag(SET.areas[UI.ai]) + ' · 이동·도구', studySheet());
+    if (MODE === 'rv' && RV.ses) return openSheet('오답 복습 · 이동·도구', RV.sheetHtml() + zoomSegHtml(UI.zoom));
+    openSheet('도구', zoomSegHtml(UI.zoom) + (IS_INDEX ? '' : '<div class="panel"><a class="btn" style="width:100%" href="' + href('index') + '">목차로 가기</a></div>'));
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var act = el.getAttribute('data-act');
+    var inSheet = !!el.closest('#sheet');
+    if (act === 'sheet') { sheetFor(); return; }
+    if (act === 'sheet-close') { closeSheet(); return; }
+    if (act === 'zoom') { UI.zoom = +el.getAttribute('data-v'); saveUi(); applyZoom(UI.zoom); sheetFor(); return; }
+    if (inSheet && act !== 'clear-area' && act !== 'clear-all') closeSheet();
+    if (act === 'fold') { UI.fold = 1; saveUi(); applyFold(true, true); return; }
+    if (act === 'unfold') { UI.fold = 0; saveUi(); applyFold(false, true); return; }
+    if (act === 'mode-main') { setMode('main'); return; }
+    if (act === 'mode-rv') { setMode('rv'); return; }
+    if (act === 'star') {
+      var it0 = BYK[el.getAttribute('data-k')]; if (!it0) return;
+      var on = it0.st.toggleStar(it0.qid);
+      toast(on ? '★ 헷갈림으로 표시했어요. 오답 복습에 나와요.' : '★ 표시를 뺐어요.');
+      if (MODE === 'rv' && RV.ses) RV.renderSes(false); else rerenderCard(it0);
+      renderTop(); return;
+    }
+    if (MODE === 'rv' && RV.handle(act, el)) return;
+    if (act === 'choose') {
+      var k = el.getAttribute('data-k'), o = +el.getAttribute('data-o');
+      if (MODE === 'rv') { RV.choose(k, o); return; }
+      var it = BYK[k]; if (!it) return;
+      var prev = it.st.ans[it.qid]; if (prev !== undefined && prev !== null) return;
+      it.st.ans[it.qid] = o; it.st.saveAns();
+      var ev = it.st.record(it.qid, o === it.q.answer, o);
+      if (ev === 'grad') toast('🎓 졸업! 복습할 문제에서 빠졌어요 (오답 기록은 남아요)');
+      if (o === it.q.answer && !IS_INDEX) {
+        if (ev !== 'grad') toast('⭕ 정답! 다음 문제로 넘어가요');
+        var an0 = UI.ai, ap0 = curIdx(), av0 = UI.view, ai0 = it.i;
+        setTimeout(function () {
+          if (MODE === 'rv' || UI.ai !== an0 || UI.view !== av0) return;
+          if (av0 === 'list') { var cs = document.querySelectorAll('#stage .qcard'), nx = cs[ai0 + 1]; if (nx) nx.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+          if (curIdx() !== ap0) return;
+          if (ap0 < SET.areas[UI.ai].questions.length - 1) go(1);
+          else if (UI.ai < SET.areas.length - 1) { UI.pos[UI.ai + 1] = 0; setArea(UI.ai + 1); }
+        }, 700);
+      }
+      rerenderCard(it); renderTop();
+      var fb = document.querySelector('.qcard[data-k="' + cssq(k) + '"] .feedback');
+      if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (act === 'retry') {
+      var itr = BYK[el.getAttribute('data-k')]; if (!itr) return;
+      delete itr.st.ans[itr.qid]; itr.st.saveAns(); rerenderCard(itr); renderTop(); return;
+    }
+    if (act === 'prev') { go(-1); return; }
+    if (act === 'next') { go(1); return; }
+    if (act === 'area') { setArea(+el.getAttribute('data-v')); return; }
+    if (act === 'area-next') { UI.pos[UI.ai + 1] = 0; setArea(UI.ai + 1); return; }
+    if (act === 'area-prev') { setArea(UI.ai - 1, UI.view === 'one'); return; }
+    if (act === 'jump') {
+      var i = +el.getAttribute('data-i');
+      UI.pos[UI.ai] = i; saveUi();
+      if (UI.view === 'list') {
+        var c = document.querySelectorAll('#stage .qcard')[i];
+        if (c) c.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else renderStudy(true);
+      return;
+    }
+    if (act === 'view') { UI.view = el.getAttribute('data-v'); saveUi(); render(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (act === 'clear-area') {
+      if (!confirm('이 영역의 풀이 기록(고른 답)을 지울까요?\n오답 기록과 ★ 표시는 그대로 남아요.')) return;
+      areaItems(UI.ai).forEach(function (x) { delete x.st.ans[x.qid]; });
+      ST.saveAns(); closeSheet(); UI.pos[UI.ai] = 0; saveUi(); render(); toast('이 영역 풀이 기록을 지웠어요.'); return;
+    }
+    if (act === 'clear-all') {
+      if (!confirm('이 문제집의 풀이와 오답 기록, ★ 표시를 모두 지울까요?')) return;
+      if (!confirm('정말 모두 지울까요? 틀린 횟수 기록도 사라지고 되돌릴 수 없어요.')) return;
+      ST.ans = {}; ST.wr = {}; ST.saveAns(); ST.saveWr(); UI.pos = {}; saveUi();
+      closeSheet(); render(); toast('모든 기록을 지웠어요.'); return;
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isSheetOpen()) closeSheet(); });
+  function refresh() {
+    Object.keys(STORES).forEach(function (k) { STORES[k].load(); });
+    if (MODE === 'rv' && RV.ses) renderTop(); else render();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', ''), m = (h === 'review' || h === 'final') ? 'rv' : 'main';
+    if (m !== MODE) { MODE = m; RV.ses = null; render(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+  });
+
+  applyZoom(UI.zoom);
+  applyFold(!!UI.fold, false);
+  render();
+})();
+
+</script>
+</body>
+</html>
