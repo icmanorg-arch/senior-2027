@@ -1237,11 +1237,13 @@ function isSheetOpen() { return document.body.classList.contains('sheet-open'); 
 .snr-mg-user .snr-btn { font-size: 15px; min-height: 44px; }
 .snr-badge { display: block; margin: 8px auto 0; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--navy, #1F3864); background: var(--card, #FFFCF4); color: var(--navy, #1F3864); font-size: 16px; font-weight: 700; cursor: pointer; }
 .snr-badge[hidden] { display: none; }
+.snr-dev { font-size: 15px; line-height: 1.5; margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--paper-2, #F1EBDD); color: var(--ink, #1C232D); }
 </style>
 <div class="snr-ug" id="snrGate" hidden role="dialog" aria-modal="true" aria-labelledby="snrGateTitle">
   <div class="snr-ug-box">
     <h2 id="snrGateTitle">누가 공부하나요?</h2>
     <p class="snr-sub">사용자마다 푼 문제·오답 노트·★표시가 따로 저장됩니다. (최대 2명)</p>
+    <p class="snr-dev" id="snrDev"></p>
     <div class="snr-ug-list" id="snrList"></div>
     <button type="button" class="snr-btn full" id="snrNew">＋ 새 사용자 만들기</button>
     <div class="snr-form" id="snrForm" hidden>
@@ -1275,6 +1277,18 @@ function isSheetOpen() { return document.body.classList.contains('sheet-open'); 
   function withPrefix(p) { return keys().filter(function (k) { return k && k.indexOf(p) === 0; }); }
   function legacy() { return withPrefix('snr27:'); }
   function legacyCount() { var n = 0; legacy().forEach(function (k) { if (/:ans$/.test(k)) { try { n += Object.keys(JSON.parse(R.get(k)) || {}).length; } catch (e) {} } }); return n; }
+  /* 기록 수 세기: 접두사 아래 문제집별 푼 문제 수와 ★ 수 */
+  function tally(p) {
+    var by = {}, tot = 0, star = 0;
+    withPrefix(p).forEach(function (k) {
+      var m = /^(s\d+):(ans|wr)$/.exec(k.slice(p.length)); if (!m) return;
+      var o; try { o = JSON.parse(R.get(k)) || {}; } catch (e) { return; }
+      if (m[2] === 'ans') { var n = Object.keys(o).length; if (n) { by[m[1]] = n; tot += n; } }
+      else Object.keys(o).forEach(function (q) { if (o[q] && o[q].st) star++; });
+    });
+    var parts = Object.keys(by).sort().map(function (s) { return s.slice(1) + '번 ' + by[s]; });
+    return { tot: tot, star: star, parts: parts };
+  }
   /* 처음 열 때 기존 기록 전체를 한 번 통째로 보관 (기존 키는 지우지 않음) */
   (function snapshot() {
     var lk = legacy(); if (!lk.length || withPrefix('snr27bak:legacy:').length) return;
@@ -1299,8 +1313,18 @@ function isSheetOpen() { return document.body.classList.contains('sheet-open'); 
   function render() {
     var a = users(), cur = R.get(SYS + 'cur'), h = '';
     a.forEach(function (u) {
-      h += '<button type="button" class="snr-ub' + (u.id === cur ? ' cur' : '') + '" data-snr-pick="' + esc(u.id) + '"><span>👤 ' + esc(u.name) + '</span><small>마지막 공부 ' + esc(u.last || '-') + '</small></button>';
+      var c = tally('snr27u:' + u.id + ':');
+      h += '<button type="button" class="snr-ub' + (u.id === cur ? ' cur' : '') + '" data-snr-pick="' + esc(u.id) + '"><span>👤 ' + esc(u.name) + '</span><small>푼 문제 ' + c.tot + '개 · ★ ' + c.star + '개 · 마지막 공부 ' + esc(u.last || '-') + '</small></button>';
     });
+    /* 이 기기(이 브라우저)에 사용자 구분 없이 남아 있는 예전 기록 — 있든 없든 항상 보여 준다 */
+    var lg = tally('snr27:'), to = R.get(SYS + 'legacy_to'), toU = a.filter(function (x) { return x.id === to; })[0];
+    var dv = '📱 이 기기(이 브라우저)에 전에 푼 기록: ';
+    if (!lg.tot && !lg.star) dv += '없음';
+    else {
+      dv += '푼 문제 ' + lg.tot + '개 · ★ ' + lg.star + '개' + (lg.parts.length ? ' (' + lg.parts.join(', ') + ')' : '');
+      dv += to ? (toU ? ' → ' + toU.name + ' 님에게 옮겨졌어요.' : ' → 옮긴 사용자가 지워졌어요. 원래 기록은 그대로 남아 있어요.') : ' → 새 사용자를 만들 때 옮길 수 있어요.';
+    }
+    $('snrDev').textContent = dv;
     if (!a.length) h = '<p class="snr-note">아직 사용자가 없어요. 아래에서 만들어 주세요.</p>';
     $('snrList').innerHTML = h;
     $('snrNew').hidden = a.length >= MAX;
